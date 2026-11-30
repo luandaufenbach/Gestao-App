@@ -275,6 +275,36 @@ node scripts/createIndexes.js --apply
 As cópias caem em `backend/backups/`, que está no `.gitignore`: são dados
 financeiros reais e não entram no repositório.
 
+#### Fazer o backup acontecer sozinho
+
+O script só protege se alguém o rodar. Três caminhos, e o primeiro **não**
+funciona:
+
+**Cron job no Render — não serve.** A documentação é explícita: *"Cron jobs
+can't provision or access a persistent disk."* O sistema de arquivos é efêmero,
+então o serviço geraria o arquivo e o descartaria ao terminar. Pior que não ter
+backup, porque parece que tem. Some-se que cron não tem plano gratuito: mínimo
+de US$ 1/mês. Só valeria com envio para armazenamento de objetos (S3, R2), o
+que exige mais uma conta, mais credenciais e mais código para manter.
+
+**Backup do próprio Atlas — é o caminho certo.** No painel, em *Backups*, a
+opção **Add daily backups** custa US$ 0,10/dia com teto de US$ 3/mês e mantém
+quatro snapshots diários. O cluster Flex (a partir de US$ 8/mês) já vem com
+backup automático que não se desliga. São *snapshots* de verdade, não uma
+exportação lógica — não têm a ressalva de consistência descrita no topo de
+`scripts/backup.js`, e a restauração é feita pelo próprio Atlas.
+
+**Agendar nesta máquina — grátis, enquanto o computador estiver ligado.** No
+Windows, uma tarefa diária às 3h:
+
+```powershell
+schtasks /create /tn "Backup Gestao App" /tr "node C:\Users\LUAND\Desktop\gestao_financeira\backend\scripts\backup.js" /sc daily /st 03:00
+```
+
+Confira depois com `schtasks /query /tn "Backup Gestao App"`. Vale como rede de
+segurança, não como plano principal: computador desligado é backup que não
+aconteceu.
+
 O script só age quando o usuário tem exatamente um cartão de crédito; com mais
 de um ele apenas relata, porque não há como adivinhar onde a compra foi feita.
 
