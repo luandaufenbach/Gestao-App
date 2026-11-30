@@ -70,6 +70,15 @@
       </li>
     </ul>
 
+    <!--
+      O card segue curto por padrao. Quem precisa conferir uma fatura antiga
+      — para achar um lancamento no ciclo errado — abre o historico aqui, sem
+      sair do painel.
+    -->
+    <button v-if="hasMoreToShow" type="button" class="inv__more" @click="toggleHistory">
+      {{ showingAll ? "Ver menos" : "Ver todas as faturas" }}
+    </button>
+
     <GaButton
       v-if="openInvoice && !needsCycleSetup"
       variant="primary"
@@ -180,11 +189,44 @@ const VISIBLE_INVOICES = 3;
  * propósito: cortando antes, um ciclo vazio no meio gastaria uma das três
  * vagas e o card mostraria menos faturas do que cabe.
  */
-const visibleInvoices = computed(() =>
-  invoices.value
-    .filter((invoice, index) => index === 0 || invoice.status !== "vazia")
-    .slice(0, VISIBLE_INVOICES)
+/**
+ * Teto do histórico, igual ao máximo que a rota aceita.
+ *
+ * Dois anos cobrem com folga o que alguém precisa conferir; pedir mais seria
+ * recusado pelo validador do backend.
+ */
+const HISTORY_LIMIT = 24;
+
+const showingAll = ref(false);
+
+/**
+ * Faturas vazias do futuro não interessam — só poluem a lista. Mas a fatura
+ * aberta atual aparece mesmo sem compras, para o usuário ver que está zerada.
+ *
+ * Expandido, o corte some: quem abriu o histórico quer justamente o que estava
+ * escondido, inclusive os ciclos sem compra — um mês vazio no meio pode ser a
+ * própria pista de que um lançamento foi parar na fatura errada.
+ */
+const relevantInvoices = computed(() =>
+  showingAll.value
+    ? invoices.value
+    : invoices.value.filter((invoice, index) => index === 0 || invoice.status !== "vazia")
 );
+
+const visibleInvoices = computed(() =>
+  showingAll.value ? relevantInvoices.value : relevantInvoices.value.slice(0, VISIBLE_INVOICES)
+);
+
+/** Só oferece expandir quando há de fato algo escondido. */
+const hasMoreToShow = computed(
+  () => showingAll.value || invoices.value.length > visibleInvoices.value.length
+);
+
+/** Expandir busca de novo, porque a lista atual foi pedida com teto de 6. */
+async function toggleHistory() {
+  showingAll.value = !showingAll.value;
+  await loadInvoices();
+}
 
 /** A fatura que ainda pode receber pagamento (a mais recente não quitada). */
 const openInvoice = computed(() =>
@@ -228,7 +270,7 @@ async function loadInvoices() {
 
   try {
     const data = await getCardInvoices(selectedCardId.value, {
-      limit: 6,
+      limit: showingAll.value ? HISTORY_LIMIT : 6,
       year: props.year,
       month: props.month,
     });
@@ -473,5 +515,22 @@ defineExpose({ refetch });
 	font: var(--type-caption);
 	color: var(--text-tertiary);
 	font-variant-numeric: tabular-nums;
+}
+.inv__more {
+  align-self: center;
+  margin-block-start: var(--space-2);
+  padding: var(--space-1) var(--space-2);
+  border: 0;
+  background: none;
+  font: var(--type-small);
+  color: var(--text-link);
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+.inv__more:focus-visible {
+  outline: none;
+  box-shadow: var(--ring-focus);
+  border-radius: var(--radius-xs);
 }
 </style>

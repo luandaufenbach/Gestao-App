@@ -9,6 +9,12 @@
         <p class="trow__meta">
           {{ formatDate(transaction.date) }} · {{ formatSource(transaction) }}
           <template v-if="showType"> · {{ formatType(transaction.type) }}</template>
+          <!--
+            Em qual fatura a compra caiu. É a única forma de alguém perceber
+            um lançamento na fatura errada antes da cobrança chegar — e de
+            entender que novembro cair em dezembro é a regra, não um defeito.
+          -->
+          <template v-if="faturaCurta"> · fatura {{ faturaCurta }}</template>
           <span v-if="transaction.installment?.total > 1" class="trow__installment">
             {{ transaction.installment.current }}/{{ transaction.installment.total }}
           </span>
@@ -97,6 +103,41 @@ const props = defineProps({
 });
 
 const emit = defineEmits(["edit", "delete"]);
+
+const MESES_CURTOS = [
+  "jan",
+  "fev",
+  "mar",
+  "abr",
+  "mai",
+  "jun",
+  "jul",
+  "ago",
+  "set",
+  "out",
+  "nov",
+  "dez",
+];
+
+/**
+ * A fatura em forma curta: "dez/2026".
+ *
+ * O backend manda o rótulo por extenso ("dezembro de 2026"), que é o certo
+ * para um título de fatura mas longo demais para a linha miúda, onde divide
+ * espaço com data, cartão, tipo e parcela. Aqui ela é um detalhe de conferência,
+ * não o assunto.
+ *
+ * Sai do `invoiceCycle` ("2026-12"), não de recalcular nada: a regra de qual
+ * fatura é do backend e precisa continuar sendo de um lugar só.
+ */
+const faturaCurta = computed(() => {
+  const cycle = props.transaction.invoiceCycle;
+  if (!cycle || !props.transaction.invoiceLabel) return "";
+
+  const [ano, mes] = cycle.split("-");
+
+  return `${MESES_CURTOS[Number(mes) - 1]}/${ano}`;
+});
 
 const { formatCurrency, formatDate, formatSource, formatType, amountSign, isInflow } =
   useFormatters();

@@ -9,7 +9,7 @@ const Goal = require("../models/Goal");
 const AppError = require("../utils/AppError");
 const asyncHandler = require("../utils/asyncHandler");
 const { getMonthRangeUTC, normalizeToUTCDay, addMonthsUTC } = require("../utils/date");
-const { cycleForPurchase, shiftCycle } = require("../utils/invoiceCycle");
+const { cycleForPurchase, shiftCycle, cycleLabel } = require("../utils/invoiceCycle");
 const { splitIntoInstallments } = require("../utils/money");
 
 const EXPENSE_TYPES = ["debit", "credit"];
@@ -242,7 +242,9 @@ const listTransactions = asyncHandler(async (req, res) => {
 
 	const transactions = await Transaction.find(query)
 		.populate("category", "name color icon")
-		.populate("bankCard", "name bank lastFourDigits color")
+		// closingDay e dueDay entram na projeção porque a fatura de cada compra é
+		// calculada a partir deles, logo abaixo.
+		.populate("bankCard", "name bank lastFourDigits color closingDay dueDay")
 		.populate("goal", "name color")
 		.sort({ date: -1, createdAt: -1 })
 		// Teto padrão: antes a rota devolvia a coleção inteira sem limite algum,
@@ -250,8 +252,36 @@ const listTransactions = asyncHandler(async (req, res) => {
 		.limit(limit ?? 500)
 		.lean();
 
-	return res.json(transactions);
+	return res.json(transactions.map(withInvoice));
 });
+
+/**
+ * Diz em qual fatura a compra caiu.
+ *
+ * MOTIVO: a fatura é nomeada pelo mês do VENCIMENTO, não pelo da compra — uma
+ * compra de 28 de setembro pode aparecer na "fatura de novembro" e estar
+ * certa. Sem a tela dizer isso, o usuário não tem como distinguir a regra
+ * funcionando de um lançamento no lugar errado, e um erro de fatura passa
+ * despercebido até a cobrança chegar.
+ *
+ * O cálculo mora AQUI e não no frontend de propósito. Esta regra já causou
+ * dois bugs (ver CLAUDE.md); tê-la em dois lugares seria o convite ao terceiro,
+ * e o sintoma seria a tela dizendo uma fatura e a cobrança usando outra.
+ *
+ * `invoiceCycle` gravado tem precedência sobre o cálculo pela data: nas compras
+ * parceladas é ele que corrige o encurtamento de dia nos meses curtos.
+ */
+function withInvoice(transaction) {
+	const card = transaction.bankCard;
+
+	if (transaction.type !== "credit" || card?.closingDay == null || card?.dueDay == null) {
+		return transaction;
+	}
+
+	const cycle = transaction.invoiceCycle ?? cycleForPurchase(transaction.date, card).cycle;
+
+	return { ...transaction, invoiceCycle: cycle, invoiceLabel: cycleLabel(cycle) };
+}
 
 const createTransaction = asyncHandler(async (req, res) => {
 	const { type, description, totalValueInCents, date, installments } = req.body;
