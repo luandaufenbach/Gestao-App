@@ -49,6 +49,48 @@ export function useTransactionForm(initialTransaction = null) {
 	const supportsGoal = computed(() => SAVINGS_TYPES.includes(type.value));
 
 	/**
+	 * Fotografia dos campos, para comparar depois.
+	 *
+	 * String simples e não objeto: o que interessa é só "mudou ou não", e
+	 * comparar duas strings é a forma mais barata e menos sujeita a engano de
+	 * referência que existe.
+	 */
+	function snapshot() {
+		return JSON.stringify([
+			type.value,
+			description.value,
+			amount.value,
+			date.value,
+			categoryId.value,
+			bankCardId.value,
+			goalId.value,
+			installments.value,
+		]);
+	}
+
+	const baseline = ref(snapshot());
+
+	/**
+	 * Marca o estado ATUAL como ponto de partida.
+	 *
+	 * Existe por causa da data: o modal de criar preenche o dia de hoje depois
+	 * de montar, e sem remarcar o ponto de partida o formulário já nasceria
+	 * "mexido" — a confirmação apareceria para quem não digitou nada.
+	 */
+	function markPristine() {
+		baseline.value = snapshot();
+	}
+
+	/**
+	 * Há algo que se perderia ao fechar?
+	 *
+	 * É comparação com o ponto de partida, não "tem conteúdo": no modal de
+	 * EDIÇÃO os campos já nascem cheios, e perguntar "descartar?" a quem só
+	 * abriu e fechou seria ruído puro.
+	 */
+	const isDirty = computed(() => snapshot() !== baseline.value);
+
+	/**
 	 * Carrega uma transação existente no formulário.
 	 *
 	 * `isNew` distingue criação de edição: só na edição faz sentido reconstruir
@@ -83,6 +125,10 @@ export function useTransactionForm(initialTransaction = null) {
 		amount.value = centsToInputValue(
 			transaction.installment?.totalValueInCents ?? transaction.valueInCents ?? 0
 		);
+
+		// O que veio do banco e o ponto de partida: quem so abriu a edicao e
+		// fechou nao mexeu em nada, e nao deve ser interrogado por isso.
+		markPristine();
 	}
 
 	if (initialTransaction) {
@@ -204,6 +250,8 @@ export function useTransactionForm(initialTransaction = null) {
 		goalId.value = "";
 		installments.value = 1;
 		errorMessage.value = "";
+
+		markPristine();
 	}
 
 	return {
@@ -225,6 +273,8 @@ export function useTransactionForm(initialTransaction = null) {
 		getUpdatePayload,
 		reset,
 		loadTransaction,
+		isDirty,
+		markPristine,
 		MAX_INSTALLMENTS,
 	};
 }

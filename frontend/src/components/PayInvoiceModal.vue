@@ -1,5 +1,5 @@
 <template>
-  <GaModal title="Registrar pagamento" size="md" @close="emit('close')">
+  <GaModal title="Registrar pagamento" size="md" :dirty="isDirty" @close="emit('close')">
     <div class="pay__summary">
       <p class="pay__summaryTitle">Fatura de {{ invoice.label }}</p>
       <p class="pay__summaryLine">
@@ -75,7 +75,7 @@
  *   apoio.
  * - "Registrar" era `bg-lime-400`; ação é cobalt.
  */
-import { ref } from "vue";
+import { ref, computed } from "vue";
 import GaButton from "@/design-system/components/GaButton.vue";
 import GaField from "@/design-system/components/GaField.vue";
 import GaModal from "@/design-system/components/GaModal.vue";
@@ -93,6 +93,14 @@ const { formatCurrency, formatDate, parseCurrencyToCents, centsToInputValue } = 
 
 // Sugere o que falta pagar e a data de hoje — os valores mais prováveis.
 const amount = ref(centsToInputValue(props.invoice.remainingInCents));
+
+/**
+ * O valor ja vem preenchido com o que falta pagar, entao "mexido" e ter
+ * mudado ESSE valor — nao ter um valor qualquer. Quem so abriu e fechou nao
+ * deve ser interrogado.
+ */
+const valorSugerido = amount.value;
+const isDirty = computed(() => amount.value !== valorSugerido);
 const date = ref(new Date().toISOString().slice(0, 10));
 // O banco identifica melhor o lançamento do que o apelido do cartão: na lista
 // de transações, "Fatura Nubank" diz o que "Fatura Luan D Oliveira" não dizia.

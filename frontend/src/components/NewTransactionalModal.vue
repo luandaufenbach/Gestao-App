@@ -1,5 +1,5 @@
 <template>
-  <GaModal title="Nova transação" size="lg" @close="closeModal">
+  <GaModal title="Nova transação" size="lg" :dirty="form.isDirty.value" @close="closeModal">
     <form id="new-transaction-form" class="newtx__form" @submit.prevent="saveTransaction">
       <TransactionFormFields ref="campos" :form="form" :categories="categories" />
 
@@ -102,6 +102,10 @@ onMounted(() => {
    * criado e destruído a cada abertura (v-if), definir no onMounted basta.
    */
   form.date.value = dataSugerida();
+
+  // A data sugerida é nossa, não da pessoa: o ponto de partida inclui ela,
+  // senão o modal nasceria "mexido" e perguntaria antes de fechar vazio.
+  form.markPristine();
 
   /**
    * O valor recebe o foco: é o único campo que todo lançamento digita, e no

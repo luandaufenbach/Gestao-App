@@ -1,5 +1,5 @@
 <template>
-  <GaModal title="Editar transação" size="lg" @close="closeModal">
+  <GaModal title="Editar transação" size="lg" :dirty="form.isDirty.value" @close="closeModal">
     <GaNote v-if="isInstallment" tone="warning" icon="info" class="edittx__note">
       Esta é a parcela {{ transaction.installment.current }} de
       {{ transaction.installment.total }}. Alterações são aplicadas a
