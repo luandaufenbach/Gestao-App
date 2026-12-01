@@ -49,6 +49,16 @@ import TransactionFormFields from "./TransactionFormFields.vue";
 const props = defineProps({
   year: Number,
   month: Number,
+  /**
+   * Tipo e meta já escolhidos por quem abriu o modal.
+   *
+   * Existe para o resgate: da tela de Metas, "Resgatar" já sabe que é um
+   * `withdrawal` e de qual meta. Sem isto, a pessoa que clicou num botão
+   * chamado "Resgatar" ainda teria que achar o tipo numa lista de seis e a
+   * meta noutra — e errar qualquer um dos dois tira dinheiro do lugar errado.
+   */
+  initialType: { type: String, default: "" },
+  initialGoalId: { type: String, default: "" },
 });
 
 const emit = defineEmits(["close", "transaction-created"]);
@@ -102,6 +112,12 @@ onMounted(() => {
    * criado e destruído a cada abertura (v-if), definir no onMounted basta.
    */
   form.date.value = dataSugerida();
+
+  // Tipo primeiro: um watch limpa a meta sempre que o tipo deixa de ser de
+  // reserva. Resgate é de reserva, entao a meta sobrevive — mas inverter a
+  // ordem deixaria isso dependendo do tipo que vier, e nao da escrita aqui.
+  if (props.initialType) form.type.value = props.initialType;
+  if (props.initialGoalId) form.goalId.value = props.initialGoalId;
 
   // A data sugerida é nossa, não da pessoa: o ponto de partida inclui ela,
   // senão o modal nasceria "mexido" e perguntaria antes de fechar vazio.
