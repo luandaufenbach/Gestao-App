@@ -2,7 +2,7 @@
 /**
  * Casca das telas de dentro da sessão (ROADMAP 1.4 — esqueleto de navegação).
  *
- * MOTIVO: Dashboard, Transações, Metas, Projeção e Conta repetiam o mesmo
+ * MOTIVO: Dashboard, Transações, Reserva, Projeção e Conta repetiam o mesmo
  * `div > Navbar + main` com CSS escopado quase igual — cinco cópias de
  * `min-height: 100vh`, `max-width: var(--content-max)`, `padding` e os dois
  * `@media (min-width: 768px)`. Cada tela nova era mais uma cópia, e qualquer
@@ -34,7 +34,7 @@
  * que a tarefa proíbe — e a skill não desenha barra de topo no desktop: o shell
  * dela é "sidebar 248px · content (max 1440, pad 28)", e o que ocupa o topo do
  * conteúdo é o `PageHeader` de cada tela, que estas telas já têm (o `<h1>` de
- * Metas, de Projeção e de Conta; a navegação de mês do Dashboard).
+ * Reserva, de Projeção e de Conta; a navegação de mês do Dashboard).
  *
  * Abaixo de 768px a barra de topo FICA, porque a skill a mantém ali de
  * propósito ("<768: top bar (wordmark · bell · avatar→settings)") e porque
@@ -90,7 +90,10 @@ const NewTransactionalModal = defineAsyncComponent(() => import("./NewTransactio
 const DESTINATIONS = [
   { to: "/dashboard", label: "Dashboard", icon: "layout-grid" },
   { to: "/transactions", label: "Transações", icon: "list" },
-  { to: "/goals", label: "Metas", icon: "target" },
+  // A tela mostra a reserva inteira, e a meta é uma etiqueta dentro dela: o
+  // dinheiro guardado sem destino não está em meta nenhuma e ficava sem nome
+  // na navegação. O caminho segue /goals, como o recurso da API.
+  { to: "/goals", label: "Reserva", icon: "target" },
   { to: "/projection", label: "Projeção", icon: "chart-column" },
   { to: "/reports", label: "Relatórios", icon: "trending-up" },
 ];

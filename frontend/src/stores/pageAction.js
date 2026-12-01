@@ -16,7 +16,7 @@ import { ref, onMounted, onUnmounted } from "vue";
  *
  * Dashboard e Transações: "Nova transação" — o mesmo modal do botão primário
  * que cada uma já tem no cabeçalho.
- * Metas: "Nova meta".
+ * Reserva: "Nova meta".
  * Projeção: não tem ação de criar própria, mas registra "Nova transação" aqui
  * porque criar um débito futuro MUDA a série que ela mostra, e ela precisa
  * recarregar depois.

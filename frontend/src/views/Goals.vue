@@ -1,9 +1,7 @@
 <template>
   <div class="goals">
     <header class="goals__head">
-      <h1 class="goals__title">
-        Metas <span class="goals__count">({{ goals.length }})</span>
-      </h1>
+      <h1 class="goals__title">Reserva</h1>
 
       <GaButton variant="primary" @click="openCreate">
         <template #icon>
@@ -56,6 +54,10 @@
       Suas metas somam mais do que há guardado. Isso costuma acontecer quando se
       resgata dinheiro sem reduzir a meta que o reservava.
     </GaNote>
+
+    <h2 v-if="!loading && !error && goals.length" class="goals__metasTitle">
+      Metas <span class="goals__count">({{ goals.length }})</span>
+    </h2>
 
     <p v-if="loading" class="goals__state">Carregando...</p>
 
@@ -215,7 +217,7 @@
 
 <script setup>
 /**
- * Metas.
+ * Reserva.
  *
  * MIGRADA para o design system gestaoApp (ROADMAP 1.4). Nenhuma requisição,
  * nenhum estado e nenhum evento mudou. O que mudou de significado:
@@ -436,6 +438,12 @@ onMounted(() => {
 	font: var(--type-page-title);
 	letter-spacing: var(--ls-heading);
 }
+/* Seção dentro da tela, não a tela: um degrau abaixo do `goals__title`. */
+.goals__metasTitle {
+	font: var(--type-title);
+	letter-spacing: var(--ls-heading);
+}
+
 .goals__count {
 	color: var(--text-tertiary);
 	font-variant-numeric: tabular-nums;
