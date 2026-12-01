@@ -70,6 +70,20 @@
       </li>
     </ul>
 
+    <!--
+      O histórico abre em modal, não aqui dentro: expandir o card esticava a
+      linha do grid e deixava um bloco branco ao recolher. Ver o comentário em
+      InvoiceHistoryModal.
+    -->
+    <button
+      v-if="currentCard && !needsCycleSetup && !loading"
+      type="button"
+      class="inv__history"
+      @click="emit('open-history', currentCard)"
+    >
+      Ver todas as faturas
+    </button>
+
     <GaButton
       v-if="openInvoice && !needsCycleSetup"
       variant="primary"
@@ -114,7 +128,7 @@ import { getCardInvoices } from "@/services/api";
 import { useBankCards } from "@/stores/bankCards";
 import { useFormatters } from "@/services/useFormatters";
 
-const emit = defineEmits(["open-invoice", "pay-invoice"]);
+const emit = defineEmits(["open-invoice", "pay-invoice", "open-history"]);
 
 /**
  * O card acompanha o mês do dashboard.
@@ -473,5 +487,21 @@ defineExpose({ refetch });
 	font: var(--type-caption);
 	color: var(--text-tertiary);
 	font-variant-numeric: tabular-nums;
+}
+.inv__history {
+  align-self: center;
+  padding: var(--space-1) var(--space-2);
+  border: 0;
+  background: none;
+  font: var(--type-small);
+  color: var(--text-link);
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+.inv__history:focus-visible {
+  outline: none;
+  box-shadow: var(--ring-focus);
+  border-radius: var(--radius-xs);
 }
 </style>

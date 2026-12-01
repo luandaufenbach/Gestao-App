@@ -60,6 +60,7 @@
             :month="selectedMonth"
             @open-invoice="openInvoice"
             @pay-invoice="openPayment"
+            @open-history="historyCard = $event"
           />
           <GoalsCard ref="goalsCard" />
         </div>
@@ -100,6 +101,13 @@
       :month="selectedMonth"
       @transaction-created="handleTransactionCreated"
       @close="showModal = false"
+    />
+
+    <InvoiceHistoryModal
+      v-if="historyCard"
+      :card="historyCard"
+      @close="historyCard = null"
+      @open-invoice="openInvoiceFromHistory"
     />
 
     <InvoiceDetailModal
@@ -150,6 +158,7 @@ import RecurringCard from "../components/cards/RecurringCard.vue";
 import TransactionsList from "../components/TransactionsList.vue";
 import NewTransactionalModal from "../components/NewTransactionalModal.vue";
 import OnboardingGuide from "../components/OnboardingGuide.vue";
+import InvoiceHistoryModal from "../components/InvoiceHistoryModal.vue";
 import ProInvite from "../components/ProInvite.vue";
 import { useMonthNavigation } from "../services/useMonthNavigation";
 import { definePageAction } from "../stores/pageAction";
@@ -171,6 +180,9 @@ const invoicesCard = useTemplateRef("invoicesCard");
 const goalsCard = useTemplateRef("goalsCard");
 const recurringCard = useTemplateRef("recurringCard");
 const pieChart = useTemplateRef("pieChart");
+/** Cartão cujo histórico de faturas está aberto, ou null. */
+const historyCard = ref(null);
+
 const onboarding = useTemplateRef("onboarding");
 const myCards = useTemplateRef("myCards");
 
@@ -215,6 +227,19 @@ function handleTransactionCreated() {
 
 function openInvoice(target) {
   detailTarget.value = target;
+}
+
+/**
+ * Do histórico direto para o detalhe da fatura escolhida.
+ *
+ * O histórico FECHA antes de o detalhe abrir: dois modais empilhados dividem
+ * o foco e deixam dois "fechar" na tela, e quem clicou numa fatura quer olhar
+ * aquela fatura, não voltar para a lista.
+ */
+function openInvoiceFromHistory(cycle) {
+  const card = historyCard.value;
+  historyCard.value = null;
+  detailTarget.value = { card, cycle };
 }
 
 function openPayment({ card, invoice }) {
