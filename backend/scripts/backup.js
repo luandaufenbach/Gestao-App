@@ -19,6 +19,11 @@
  *
  *   node scripts/backup.js                 (grava em ./backups/<data>)
  *   node scripts/backup.js --out /caminho  (grava onde você mandar)
+ *
+ * Ao final apaga as cópias vencidas, porque backup que só acumula vira dado
+ * pessoal parado de gente que talvez já tenha pedido exclusão. O prazo está em
+ * RETENCAO_DIAS e é o MESMO que a política de privacidade promete — mudar um
+ * sem o outro transforma o texto legal em mentira.
  */
 require("dotenv").config();
 
@@ -29,6 +34,15 @@ const { EJSON } = require("bson");
 const { mongoUri } = require("../src/config/env");
 const { applyDnsServers } = require("../src/database");
 
+/** Ver a nota sobre a política de privacidade no topo do arquivo. */
+const RETENCAO_DIAS = 30;
+
+/**
+ * Nome de pasta que ESTE script gera: carimbo UTC com os dois-pontos e o ponto
+ * trocados por hífen, porque o Windows os recusa em nome de arquivo.
+ */
+const PADRAO_CARIMBO = /^(\d{4}-\d{2}-\d{2})T(\d{2})-(\d{2})-(\d{2})-(\d{3})Z$/;
+
 function destino() {
 	const indice = process.argv.indexOf("--out");
 	const base =
@@ -36,17 +50,49 @@ function destino() {
 			? process.argv[indice + 1]
 			: path.join(__dirname, "..", "backups");
 
-	// Carimbo em UTC, sem os dois-pontos que o Windows recusa em nome de arquivo.
 	const carimbo = new Date().toISOString().replace(/[:.]/g, "-");
 
-	return path.join(base, carimbo);
+	return { base, pasta: path.join(base, carimbo) };
+}
+
+/**
+ * Apaga as cópias vencidas de dentro de `base`.
+ *
+ * A idade sai do NOME da pasta, não da data de modificação do sistema de
+ * arquivos: copiar ou sincronizar a pasta renova o mtime, e aí uma cópia de
+ * seis meses se passaria por nova e nunca venceria.
+ *
+ * Só remove o que casa com PADRAO_CARIMBO, e só diretório. É um apagamento
+ * recursivo sobre um caminho que pode vir do `--out` — o que não tiver a cara
+ * de uma cópia nossa fica onde está.
+ */
+function limpaVencidas(base) {
+	const limite = Date.now() - RETENCAO_DIAS * 24 * 60 * 60 * 1000;
+	let apagadas = 0;
+
+	for (const nome of fs.readdirSync(base)) {
+		const partes = PADRAO_CARIMBO.exec(nome);
+		if (!partes) continue;
+
+		const alvo = path.join(base, nome);
+		if (!fs.statSync(alvo).isDirectory()) continue;
+
+		const [, dia, hora, minuto, segundo, milissegundo] = partes;
+		const instante = Date.parse(`${dia}T${hora}:${minuto}:${segundo}.${milissegundo}Z`);
+		if (Number.isNaN(instante) || instante >= limite) continue;
+
+		fs.rmSync(alvo, { recursive: true, force: true });
+		apagadas += 1;
+	}
+
+	return apagadas;
 }
 
 async function main() {
 	applyDnsServers();
 	await mongoose.connect(mongoUri);
 
-	const pasta = destino();
+	const { base, pasta } = destino();
 	fs.mkdirSync(pasta, { recursive: true });
 
 	const colecoes = await mongoose.connection.db.listCollections().toArray();
@@ -66,6 +112,11 @@ async function main() {
 
 	console.log(`\n${total} documento(s) em ${colecoes.length} coleção(ões).`);
 	console.log(`Gravado em: ${pasta}`);
+
+	const apagadas = limpaVencidas(base);
+	if (apagadas > 0) {
+		console.log(`Retenção: ${apagadas} cópia(s) com mais de ${RETENCAO_DIAS} dias apagada(s).`);
+	}
 	console.log(`\nRestaure com: node scripts/restore.js --from "${pasta}" --uri <uri> --apply`);
 	console.log("A URI é obrigatória e nunca vem do .env — ver o topo de restore.js.");
 
