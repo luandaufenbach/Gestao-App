@@ -48,7 +48,7 @@ import LegalShell from "../components/LegalShell.vue";
       <li>
         Responsável: <span class="legal-todo">[PREENCHER: nome completo ou razão social]</span>
       </li>
-      <li>Contato: <span class="legal-todo">[PREENCHER: e-mail de contato do titular]</span></li>
+      <li>Contato: <a href="mailto:luan.daufenbach@gmail.com">luan.daufenbach@gmail.com</a></li>
     </ul>
     <p>
       Ao criar uma conta você concorda com estes termos. Se não concordar com algum ponto, o caminho
@@ -213,7 +213,7 @@ import LegalShell from "../components/LegalShell.vue";
     <h2>Contato</h2>
     <p>
       Dúvida sobre estes termos:
-      <span class="legal-todo">[PREENCHER: e-mail de contato do titular]</span>.
+      <a href="mailto:luan.daufenbach@gmail.com">luan.daufenbach@gmail.com</a>.
     </p>
   </LegalShell>
 </template>

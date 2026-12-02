@@ -61,7 +61,7 @@ import LegalShell from "../components/LegalShell.vue";
       </li>
       <li>
         Contato para assuntos de privacidade:
-        <span class="legal-todo">[PREENCHER: e-mail de contato do titular]</span>
+        <a href="mailto:luan.daufenbach@gmail.com">luan.daufenbach@gmail.com</a>
       </li>
     </ul>
     <p>
@@ -391,7 +391,7 @@ import LegalShell from "../components/LegalShell.vue";
     <h2>Contato</h2>
     <p>
       Dúvida, pedido ou reclamação sobre privacidade:
-      <span class="legal-todo">[PREENCHER: e-mail de contato do titular]</span>.
+      <a href="mailto:luan.daufenbach@gmail.com">luan.daufenbach@gmail.com</a>.
     </p>
   </LegalShell>
 </template>
