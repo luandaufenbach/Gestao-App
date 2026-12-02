@@ -49,6 +49,29 @@ export const forgotPassword = (payload) =>
 export const resetPassword = (payload) =>
 	http.post("/auth/reset-password", payload, { auth: false });
 
+/**
+ * Confirma o endereço de e-mail com o token que chegou por e-mail.
+ *
+ * `auth: false` porque quem autoriza é o token do CORPO, não a sessão. O link
+ * costuma abrir numa aba sem sessão — ou pior, numa aba logada em outra conta —,
+ * e em nenhum dos dois casos o cabeçalho de autorização é quem deve decidir de
+ * quem é o e-mail. Token inválido, expirado ou já usado vira 400 com a mesma
+ * mensagem, que chega no `displayMessage` do ApiError.
+ *
+ * @param {{ token: string }} payload
+ */
+export const verifyEmail = (payload) =>
+	http.post("/auth/verify-email", payload, { auth: false });
+
+/**
+ * Pede um e-mail de confirmação novo para a conta da sessão ATUAL.
+ *
+ * Esta exige sessão, ao contrário das outras rotas de e-mail: ela não recebe
+ * endereço nenhum no corpo, e é de propósito — um parâmetro de e-mail aqui
+ * viraria um jeito de disparar mensagem para endereço alheio.
+ */
+export const resendVerification = () => http.post("/auth/resend-verification");
+
 // ── Conta (LGPD) ──────────────────────────────────────────────
 /**
  * Baixa tudo o que a conta guarda, em um arquivo JSON.

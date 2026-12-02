@@ -17,10 +17,20 @@ O 0.2 é o único item desta lista com **aceite exercido contra produção**: em
 02/12/2026 uma senha foi perdida e recuperada de ponta a ponta pelo app, com
 e-mail entregue pelo Resend. Os outros continuam marcados por leitura de código.
 
-O 0.3 usa exatamente a mesma configuração e o mesmo `deliver`, então depende
-só do que já foi provado — mas o cadastro em si não foi exercido depois de o
-envio entrar no ar. É um teste de cinco minutos: criar uma conta e ver se o
-e-mail de confirmação chega.
+O 0.3 PARECIA depender só disso, e não dependia — esta linha dizia antes que
+faltava "um teste de cinco minutos". O envio sempre funcionou; quebrado estava
+o outro lado do fio. `/verify-email` não era uma rota declarada no router, então
+o link do e-mail caía no `catch-all`, era redirecionado para `/dashboard` e o
+token ia embora sem ser usado: parecia ter dado certo e não gravava nada.
+
+Sobreviveu escondido justamente pelo desenho descrito acima — como nenhuma rota
+da API recusa requisição por falta de verificação, nada quebrava visivelmente
+quando o estado não era gravado. E o frontend nunca lia `emailVerified`, então
+quem não confirmasse também nunca ficava sabendo que havia algo pendente.
+
+Rota, tela e aviso na interface foram ligados em 02/12/2026 e exercidos
+localmente de ponta a ponta — inclusive link cortado, token repetido e reenvio.
+Falta exercer uma vez em PRODUÇÃO, depois do deploy.
 
 O domínio `gestaoapp.app.br` foi comprado em 01/12/2026 e está **no ar**, com o
 DNS na Cloudflare e TLS emitido pelo Render nos três nomes (raiz, `www` e
@@ -35,7 +45,7 @@ Não houve registro a remover.
 | - | ---- | ------ |
 | 0.1 | Sair do plano gratuito do Render | **feito e verificado em produção** (02/12/2026) — `0.5c-512mb`; 22 min ocioso e a instância não dormiu (452ms na volta, uptime contínuo) |
 | 0.2 | Recuperação de senha por e-mail | **feito e verificado em produção** (02/12/2026) |
-| 0.3 | Verificação de e-mail no cadastro | configuração pronta (mesma do 0.2) — falta exercer o cadastro uma vez |
+| 0.3 | Verificação de e-mail no cadastro | **feito** (02/12/2026) — provado localmente; falta exercer uma vez em produção |
 | 0.4 | Monitoramento de erro (Sentry) | feito — falta configurar `SENTRY_DSN` |
 | 0.5 | Analytics de funil | feito — falta configurar `VITE_POSTHOG_KEY` |
 | 0.6 | LGPD: exportar e excluir conta | feito |

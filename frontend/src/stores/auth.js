@@ -139,6 +139,19 @@ async function restoreSession() {
 	}
 }
 
+/**
+ * Relê o retrato da conta no servidor, sem tocar no token.
+ *
+ * Existe por causa da confirmação de e-mail: o `user.emailVerified` do store é
+ * uma cópia do que veio no login, e depois de a pessoa confirmar ele fica
+ * velho. Sem reler, o aviso de "confirme seu e-mail" continuaria na tela de
+ * quem acabou de confirmar — que é o pior momento possível para duvidar dela.
+ */
+async function refreshUser() {
+	if (!token.value) return;
+	user.value = await getMe();
+}
+
 export function useAuth() {
 	async function login(credentials) {
 		loading.value = true;
@@ -171,5 +184,6 @@ export function useAuth() {
 		register,
 		logout,
 		restoreSession,
+		refreshUser,
 	};
 }

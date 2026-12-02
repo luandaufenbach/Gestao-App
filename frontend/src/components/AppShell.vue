@@ -43,16 +43,19 @@
  * Então a `navbar.vue` não foi apagada — virou a barra de topo SÓ do celular,
  * e o desktop ganhou os mesmos dois destinos no rodapé da sidebar.
  */
-import { defineAsyncComponent, ref } from "vue";
+import { computed, defineAsyncComponent, ref } from "vue";
 import { useRoute, useRouter } from "vue-router";
 import GaNavItem from "@/design-system/components/GaNavItem.vue";
 import GaNavSection from "@/design-system/components/GaNavSection.vue";
 import GaSidebar from "@/design-system/components/GaSidebar.vue";
 import GaTabBar from "@/design-system/components/GaTabBar.vue";
+import GaButton from "@/design-system/components/GaButton.vue";
+import GaNote from "@/design-system/components/GaNote.vue";
 import Navbar from "./navbar.vue";
 import { useAuth } from "../stores/auth";
 import { usePageAction } from "../stores/pageAction";
 import { useSidebar } from "../services/useSidebar";
+import { resendVerification } from "@/services/api";
 
 /**
  * Os quatro destinos do app, na ordem em que as abas de topo os mostravam.
@@ -100,9 +103,51 @@ const DESTINATIONS = [
 
 const router = useRouter();
 const route = useRoute();
-const { user, logout } = useAuth();
+const { user, logout, refreshUser } = useAuth();
 const { pageAction } = usePageAction();
 const { rail, toggle } = useSidebar();
+
+/**
+ * Aviso de e-mail não confirmado (ROADMAP 0.3).
+ *
+ * O estado `emailVerified` já vinha do `toPublicJSON` do User desde sempre, e
+ * nenhuma tela o lia — era por isso que quem não confirmasse nunca ficava
+ * sabendo que havia algo pendente. O e-mail era o único sinal, e e-mail que cai
+ * em spam torna o recurso inteiro invisível.
+ *
+ * `=== false` e não `!...`: enquanto o `restoreSession` não terminou, `user` é
+ * `null`, e a negação mostraria o aviso por um instante para todo mundo.
+ *
+ * CONTA ANTIGA aparece como não confirmada aqui, porque o documento foi criado
+ * antes de o campo existir (ver a nota de compatibilidade em
+ * controllers/authController.js). O botão de reenviar resolve conta por conta;
+ * dispensar a base toda exige um backfill, que não roda daqui.
+ */
+const verifyResending = ref(false);
+const verifyResent = ref(false);
+const verifyDismissed = ref(false);
+
+const showVerifyNotice = computed(
+  () => user.value?.emailVerified === false && !verifyDismissed.value
+);
+
+async function resendVerify() {
+  verifyResending.value = true;
+
+  try {
+    const response = await resendVerification();
+
+    // Já confirmado: reler a conta faz o aviso sumir sozinho, em vez de
+    // anunciar um envio que não aconteceu.
+    if (response?.emailVerified) await refreshUser();
+    else verifyResent.value = true;
+  } catch {
+    // Falha de envio não vira erro na tela: o aviso continua lá, e tentar de
+    // novo é o próprio botão. Barulho aqui atrapalha quem só queria usar o app.
+  } finally {
+    verifyResending.value = false;
+  }
+}
 
 function handleLogout() {
   logout();
@@ -171,6 +216,33 @@ function runPageAction() {
       <Navbar class="shell__topbar" />
 
       <main class="shell__main">
+        <GaNote
+          v-if="showVerifyNotice"
+          class="shell__verify"
+          :tone="verifyResent ? 'success' : 'warning'"
+          :icon="verifyResent ? 'mail' : 'triangle-alert'"
+          :title="verifyResent ? 'Enviamos outro e-mail' : 'Confirme seu e-mail'"
+        >
+          {{
+            verifyResent
+              ? "Abra a mensagem mais recente e clique no link. Ele vale por 24 horas."
+              : "Enviamos um link para " + (user?.email ?? "seu endereço") + ". Confirmar não é obrigatório para usar o app, mas é o que garante que você consiga recuperar a conta se esquecer a senha."
+          }}
+
+          <span class="shell__verifyActions">
+            <GaButton
+              v-if="!verifyResent"
+              variant="secondary"
+              size="sm"
+              :disabled="verifyResending"
+              @click="resendVerify"
+            >
+              {{ verifyResending ? "Enviando..." : "Enviar outro e-mail" }}
+            </GaButton>
+            <GaButton variant="ghost" size="sm" @click="verifyDismissed = true">Agora não</GaButton>
+          </span>
+        </GaNote>
+
         <slot />
       </main>
     </div>
@@ -264,6 +336,20 @@ function runPageAction() {
   max-width: var(--content-max);
   margin: 0 auto;
   padding: var(--space-6) var(--page-pad-mobile);
+}
+
+/* Separado do conteúdo pelo mesmo espaço que as seções usam entre si, para não
+   parecer o cabeçalho da primeira delas. */
+.shell__verify {
+  margin-bottom: var(--space-6);
+}
+/* As ações descem para a própria linha: ao lado de um parágrafo de três linhas
+   elas não cabem no celular, e quebrar no meio do texto fica pior que descer. */
+.shell__verifyActions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin-top: var(--space-3);
 }
 @media (min-width: 768px) {
   .shell__main {

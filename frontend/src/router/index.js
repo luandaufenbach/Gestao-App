@@ -34,6 +34,22 @@ const routes = [
 		 */
 		meta: { public: true, allowAuthenticated: true },
 	},
+	{
+		/**
+		 * Confirmação do e-mail pelo link da mensagem. O caminho e o nome do
+		 * parâmetro vêm do mailer: `${APP_URL}/verify-email?token=...`.
+		 *
+		 * `allowAuthenticated` aqui não é conveniência, é o conserto. O cadastro
+		 * já deixa a pessoa logada, então TODO mundo que clica neste link clica
+		 * com sessão aberta; sem a exceção, o guard desviaria para o dashboard
+		 * justamente quem veio confirmar. Era esse o efeito do defeito anterior,
+		 * quando a rota não existia e o `catch-all` engolia o token em silêncio.
+		 */
+		path: "/verify-email",
+		name: "verify-email",
+		component: () => import("../views/VerifyEmail.vue"),
+		meta: { public: true, allowAuthenticated: true },
+	},
 	/**
 	 * Documentos legais (ROADMAP 0.7).
 	 *
