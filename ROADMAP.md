@@ -33,7 +33,7 @@ Não houve registro a remover.
 
 | # | Item | Estado |
 | - | ---- | ------ |
-| 0.1 | Sair do plano gratuito do Render | **pendente** — painel do Render, não é código |
+| 0.1 | Sair do plano gratuito do Render | **feito** (02/12/2026) — `0.5c-512mb`, a instância não dorme mais |
 | 0.2 | Recuperação de senha por e-mail | **feito e verificado em produção** (02/12/2026) |
 | 0.3 | Verificação de e-mail no cadastro | configuração pronta (mesma do 0.2) — falta exercer o cadastro uma vez |
 | 0.4 | Monitoramento de erro (Sentry) | feito — falta configurar `SENTRY_DSN` |

@@ -11,7 +11,14 @@ services:
   - type: web
     name: gestao-app-api
     runtime: node
-    plan: free
+    # ID do plano, não o nome comercial: "starter" não existe aqui e o deploy
+    # falha. 0.5c-512mb é o pago mais barato (0,5 CPU, 512 MB) — a mesma RAM do
+    # gratuito. O que se compra é a instância PARAR DE DORMIR: no free ela
+    # desliga por inatividade e o primeiro acesso espera uns 50 segundos.
+    #
+    # Precisa bater com o painel. O blueprint é a fonte de verdade: se aqui
+    # voltar a dizer free, o próximo sync rebaixa o serviço sem avisar.
+    plan: 0.5c-512mb
     rootDir: backend
     buildCommand: npm ci
     startCommand: npm start
