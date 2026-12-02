@@ -20,8 +20,9 @@ sério exige SPF e DKIM publicados para remeter, e sem isso o e-mail é recusado
 ou cai em spam. Então o aceite do 0.2, "usuário sem acesso recupera a conta
 sozinho", **ainda não é verdade em produção**.
 
-O domínio `gestaoapp.app.br` foi comprado em 01/12/2026 e está com o DNS
-migrando para a Cloudflare. Note que o Registro.br cria todo domínio novo com
+O domínio `gestaoapp.app.br` foi comprado em 01/12/2026 e está **no ar**, com o
+DNS na Cloudflare e TLS emitido pelo Render nos três nomes (raiz, `www` e
+`api`). Note que o Registro.br cria todo domínio novo com
 `v=spf1 -all`, MX nulo e DMARC `p=reject` — ou seja, declarando que o domínio
 não envia e-mail nenhum. Esses três registros precisam mudar no passo do
 Resend, ou a configuração parecerá certa e nada chegará.

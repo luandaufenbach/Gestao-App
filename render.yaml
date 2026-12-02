@@ -29,13 +29,17 @@ services:
       # aqui nem pelo git.
       - key: JWT_SECRET
         generateValue: true
-      # ATENÇÃO: precisa ser a origem EXATA do frontend, conferida no painel
-      # depois que o site estático existir. O Render acrescenta um sufixo
-      # aleatório quando o subdomínio já pertence a outra conta — foi o que
-      # aconteceu com esta própria API, que virou ...-api-jpdi. Um valor
-      # chutado aqui só faz o navegador barrar as requisições por CORS.
+      # Precisa ser a origem EXATA do frontend: um valor chutado aqui só faz o
+      # navegador barrar as requisições por CORS.
+      #
+      # As DUAS origens ficam durante a transição para o domínio próprio, e não
+      # é redundância: o navegador de quem já estava com o app aberto continua
+      # executando o bundle antigo, que aponta para .onrender.com. Tirar essa
+      # origem junto com a troca cortaria essas sessões no meio. Sai depois, num
+      # commit só para isso, quando ninguém mais estiver carregando o bundle
+      # velho (o cache do service worker é o que segura por mais tempo).
       - key: CORS_ORIGINS
-        value: https://gestao-app-web.onrender.com
+        value: https://gestaoapp.app.br,https://gestao-app-web.onrender.com
       # Endereço público do FRONTEND, não desta API. É a base dos links que
       # saem por e-mail: APP_URL + /reset-password?token=...
       #
@@ -44,10 +48,11 @@ services:
       # recebeu. O defeito ficou invisível até agora só porque o envio de
       # e-mail nunca esteve ligado — ele apareceria na primeira senha perdida.
       #
-      # Anda junto com CORS_ORIGINS acima: as duas descrevem o mesmo endereço,
-      # e as duas mudam de uma vez no dia em que o domínio próprio entrar.
+      # Aqui vai UMA origem só, ao contrário do CORS_ORIGINS acima: isto não é
+      # uma permissão, é o endereço que a pessoa vai ver e clicar no e-mail.
+      # Tem que ser o domínio definitivo.
       - key: APP_URL
-        value: https://gestao-app-web.onrender.com
+        value: https://gestaoapp.app.br
 
   # ── Frontend ────────────────────────────────────────────────
   - type: web
@@ -57,14 +62,12 @@ services:
     buildCommand: npm ci && npm run build
     staticPublishPath: ./dist
     envVars:
-      # CONFIRA no painel depois do primeiro deploy: se o Render tiver
-      # acrescentado sufixo ao nome da API, este valor aponta para o serviço de
-      # outra pessoa — e o frontend mandaria as credenciais de login para lá.
-      #
       # Lida em tempo de BUILD pelo Vite e embutida no bundle: mudar este valor
-      # exige um novo deploy, não basta reiniciar.
+      # exige um novo deploy, não basta reiniciar. É também por isso que a
+      # origem antiga continua liberada no CORS_ORIGINS da API — ver o
+      # comentário de lá.
       - key: VITE_API_URL
-        value: https://gestao-app-api.onrender.com
+        value: https://api.gestaoapp.app.br
     routes:
       # O router usa createWebHistory, então /transactions é uma rota do
       # navegador, não um arquivo. Sem este rewrite, abrir a URL direto ou dar

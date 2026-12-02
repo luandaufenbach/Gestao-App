@@ -5,7 +5,7 @@ compras parceladas no cartão, categorias, metas de economia e um dashboard mens
 
 Multi-usuário, com autenticação por JWT — cada conta enxerga apenas os próprios dados.
 
-**[Acessar a aplicação](https://gestao-app-web.onrender.com)**
+**[Acessar a aplicação](https://gestaoapp.app.br)**
 
 > Hospedada no plano gratuito do Render, onde a API hiberna sem tráfego. A
 > primeira visita depois de um período parado espera cerca de 50 segundos
@@ -398,6 +398,28 @@ Depois do primeiro deploy, confira:
 
 `VITE_API_URL` é lida em tempo de **build** e embutida no bundle: depois de
 corrigi-la, refaça o deploy do frontend. Só reiniciar não adianta.
+
+### 4. Domínio próprio
+
+Em produção os três valores apontam para `gestaoapp.app.br`, não mais para
+`.onrender.com`. O DNS fica na Cloudflare, e **os CNAMEs precisam estar em
+"DNS only" (nuvem cinza)**: com o proxy ligado, o Render não consegue provar a
+posse do domínio e a emissão do certificado TLS fica pendente para sempre, sem
+mensagem de erro.
+
+| nome | tipo | destino |
+| ---- | ---- | ------- |
+| `@` | CNAME | `gestao-app-web.onrender.com` |
+| `www` | CNAME | `gestao-app-web.onrender.com` |
+| `api` | CNAME | `gestao-app-api.onrender.com` |
+
+A raiz é um CNAME porque a Cloudflare faz *flattening* e devolve o IP do Render
+na resposta. Num provedor sem esse recurso — o DNS do Registro.br, por exemplo —
+seria preciso cravar um registro `A`, que quebra no dia em que o Render trocar
+de IP.
+
+O `.onrender.com` segue habilitado nos dois serviços, de propósito: é por ele
+que responde o bundle antigo que já está no navegador de quem usava o app.
 
 ### O que esperar do plano gratuito
 
