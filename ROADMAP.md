@@ -13,13 +13,14 @@ Marcação lida do código e do histórico de commits, não de um teste de aceit
 rodado agora. Onde diz "falta configurar", o código está pronto e o que falta é
 uma conta ou uma chave fora do repositório.
 
-Atenção ao 0.2 e ao 0.3: o envio pelo Resend está implementado em
-`backend/src/utils/mailer.js` e o domínio já está **verificado no provedor**
-(DKIM e os dois CNAMEs de envio publicados, região São Paulo). Falta só a
-`MAIL_API_KEY`, que mora no painel do Render e não no repositório. Enquanto ela
-não existir, o aceite do 0.2 — "usuário sem acesso recupera a conta sozinho" —
-**ainda não é verdade em produção**: o mailer fica no modo de desenvolvimento e
-só escreve o link no log do servidor.
+O 0.2 é o único item desta lista com **aceite exercido contra produção**: em
+02/12/2026 uma senha foi perdida e recuperada de ponta a ponta pelo app, com
+e-mail entregue pelo Resend. Os outros continuam marcados por leitura de código.
+
+O 0.3 usa exatamente a mesma configuração e o mesmo `deliver`, então depende
+só do que já foi provado — mas o cadastro em si não foi exercido depois de o
+envio entrar no ar. É um teste de cinco minutos: criar uma conta e ver se o
+e-mail de confirmação chega.
 
 O domínio `gestaoapp.app.br` foi comprado em 01/12/2026 e está **no ar**, com o
 DNS na Cloudflare e TLS emitido pelo Render nos três nomes (raiz, `www` e
@@ -33,8 +34,8 @@ Não houve registro a remover.
 | # | Item | Estado |
 | - | ---- | ------ |
 | 0.1 | Sair do plano gratuito do Render | **pendente** — painel do Render, não é código |
-| 0.2 | Recuperação de senha por e-mail | **envio implementado (Resend)**, domínio verificado — falta só `MAIL_API_KEY` no painel do Render |
-| 0.3 | Verificação de e-mail no cadastro | mesma configuração do 0.2, nenhum código a mais |
+| 0.2 | Recuperação de senha por e-mail | **feito e verificado em produção** (02/12/2026) |
+| 0.3 | Verificação de e-mail no cadastro | configuração pronta (mesma do 0.2) — falta exercer o cadastro uma vez |
 | 0.4 | Monitoramento de erro (Sentry) | feito — falta configurar `SENTRY_DSN` |
 | 0.5 | Analytics de funil | feito — falta configurar `VITE_POSTHOG_KEY` |
 | 0.6 | LGPD: exportar e excluir conta | feito |
