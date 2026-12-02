@@ -54,6 +54,27 @@ services:
       - key: APP_URL
         value: https://gestaoapp.app.br
 
+      # ── E-mail transacional ────────────────────────────────
+      # Sem estas três o mailer fica no modo de desenvolvimento: o link só é
+      # escrito no log do servidor e nada sai. O defeito não aparece no deploy,
+      # aparece na primeira senha perdida.
+      - key: MAIL_PROVIDER
+        value: resend
+      # Remetente. O domínio precisa estar verificado no Resend, com o DKIM
+      # publicado no DNS; sem isso a API aceita a chave e recusa o envio.
+      #
+      # O endereço vai no APEX de propósito. É `gestaoapp.app.br` que o DKIM
+      # assina (seletor `resend._domainkey`), e é contra o apex que o DMARC
+      # alinha. Um remetente em @send.gestaoapp.app.br passaria no SPF, mas
+      # quebraria o alinhamento e cairia no `p=reject` do próprio domínio.
+      - key: MAIL_FROM
+        value: "Gestão App <nao-responda@gestaoapp.app.br>"
+      # sync: false = o Render pergunta o valor e não o grava no repositório,
+      # mesmo critério do MONGO_URI. É credencial de envio: vazada, deixa
+      # qualquer um mandar e-mail assinado por este domínio.
+      - key: MAIL_API_KEY
+        sync: false
+
   # ── Frontend ────────────────────────────────────────────────
   - type: web
     name: gestao-app-web

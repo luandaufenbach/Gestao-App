@@ -13,24 +13,27 @@ Marcação lida do código e do histórico de commits, não de um teste de aceit
 rodado agora. Onde diz "falta configurar", o código está pronto e o que falta é
 uma conta ou uma chave fora do repositório.
 
-Atenção ao 0.2 e ao 0.3: o envio pelo Resend está implementado e testado em
-`backend/src/utils/mailer.js`, mas **ainda não foi exercido contra o provedor
-real**. Falta a chave e, principalmente, o domínio verificado — todo provedor
-sério exige SPF e DKIM publicados para remeter, e sem isso o e-mail é recusado
-ou cai em spam. Então o aceite do 0.2, "usuário sem acesso recupera a conta
-sozinho", **ainda não é verdade em produção**.
+Atenção ao 0.2 e ao 0.3: o envio pelo Resend está implementado em
+`backend/src/utils/mailer.js` e o domínio já está **verificado no provedor**
+(DKIM e os dois CNAMEs de envio publicados, região São Paulo). Falta só a
+`MAIL_API_KEY`, que mora no painel do Render e não no repositório. Enquanto ela
+não existir, o aceite do 0.2 — "usuário sem acesso recupera a conta sozinho" —
+**ainda não é verdade em produção**: o mailer fica no modo de desenvolvimento e
+só escreve o link no log do servidor.
 
 O domínio `gestaoapp.app.br` foi comprado em 01/12/2026 e está **no ar**, com o
 DNS na Cloudflare e TLS emitido pelo Render nos três nomes (raiz, `www` e
-`api`). Note que o Registro.br cria todo domínio novo com
-`v=spf1 -all`, MX nulo e DMARC `p=reject` — ou seja, declarando que o domínio
-não envia e-mail nenhum. Esses três registros precisam mudar no passo do
-Resend, ou a configuração parecerá certa e nada chegará.
+`api`). O Registro.br cria todo domínio novo com `v=spf1 -all`, MX nulo e DMARC
+`p=reject`, declarando que o domínio não envia nem recebe e-mail. Esses três
+**ficaram como estavam**, ao contrário do que esta linha dizia antes: o Resend
+pede tudo em subdomínio (`resend._domainkey`, `rsend` e `send`), o DKIM assina
+com `d=gestaoapp.app.br` e é o alinhamento do DKIM que satisfaz o `p=reject`.
+Não houve registro a remover.
 
 | # | Item | Estado |
 | - | ---- | ------ |
 | 0.1 | Sair do plano gratuito do Render | **pendente** — painel do Render, não é código |
-| 0.2 | Recuperação de senha por e-mail | **envio implementado (Resend)** — falta `MAIL_API_KEY`, `MAIL_FROM` e o domínio verificado no provedor |
+| 0.2 | Recuperação de senha por e-mail | **envio implementado (Resend)**, domínio verificado — falta só `MAIL_API_KEY` no painel do Render |
 | 0.3 | Verificação de e-mail no cadastro | mesma configuração do 0.2, nenhum código a mais |
 | 0.4 | Monitoramento de erro (Sentry) | feito — falta configurar `SENTRY_DSN` |
 | 0.5 | Analytics de funil | feito — falta configurar `VITE_POSTHOG_KEY` |
