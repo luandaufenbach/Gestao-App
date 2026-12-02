@@ -46,7 +46,7 @@ import LegalShell from "../components/LegalShell.vue";
     <h2>Quem oferece o serviço</h2>
     <ul>
       <li>
-        Responsável: <span class="legal-todo">[PREENCHER: nome completo ou razão social]</span>
+        Responsável: Luan Daufembach de Oliveira
       </li>
       <li>Contato: <a href="mailto:luan.daufenbach@gmail.com">luan.daufenbach@gmail.com</a></li>
     </ul>
