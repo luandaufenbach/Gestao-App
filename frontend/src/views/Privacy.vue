@@ -276,11 +276,18 @@ import LegalShell from "../components/LegalShell.vue";
       </li>
     </ul>
     <p>
-      Uma ressalva honesta sobre o que "imediata" quer dizer aqui: no plano de banco de dados usado
-      hoje <strong>não existe cópia de segurança do provedor</strong>. Nenhum retrato automático do
-      banco é guardado em outro lugar. A exclusão é definitiva de verdade — não há de onde
-      restaurar, nem para você nem para nós. É também o motivo de o app insistir em
-      <strong>Exportar meus dados</strong>: a única cópia dos seus dados é a que você baixar.
+      Uma ressalva honesta sobre o que "imediata" quer dizer aqui. O provedor do banco de dados não
+      guarda cópia de segurança própria no plano usado hoje — nenhum retrato automático fica com
+      ele. Existe, porém, uma <strong>cópia diária feita por nós</strong>, guardada fora dos
+      provedores, sob a guarda do responsável indicado no começo desta página, e
+      <strong>mantida por até 30 dias</strong>. Ela serve a uma coisa só: repor o banco se ele for
+      perdido ou corrompido. Na prática, a exclusão é imediata no banco em uso, mas um registro seu
+      pode sobreviver nessa cópia até ela vencer — depois disso, não há mais de onde restaurar.
+    </p>
+    <p>
+      Essa cópia não é um serviço de recuperação à sua disposição: não dá para pedir a restauração
+      de um lançamento apagado por engano. A cópia que é sua de verdade, que você abre, guarda e
+      leva embora, é a de <strong>Exportar meus dados</strong>.
     </p>
 
     <h2>Cookies e o que fica no seu navegador</h2>
