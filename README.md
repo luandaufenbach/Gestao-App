@@ -249,6 +249,9 @@ node scripts/backfillCreditCard.js          # simula
 node scripts/backfillCreditCard.js --apply  # grava
 ```
 
+O script só age quando o usuário tem exatamente um cartão de crédito; com mais
+de um ele apenas relata, porque não há como adivinhar onde a compra foi feita.
+
 ### Operação do banco
 
 Todos simulam por padrão; nenhum grava sem `--apply`. O `.env` aponta para
@@ -287,12 +290,14 @@ backup, porque parece que tem. Some-se que cron não tem plano gratuito: mínimo
 de US$ 1/mês. Só valeria com envio para armazenamento de objetos (S3, R2), o
 que exige mais uma conta, mais credenciais e mais código para manter.
 
-**Backup do próprio Atlas — é o caminho certo.** No painel, em *Backups*, a
-opção **Add daily backups** custa US$ 0,10/dia com teto de US$ 3/mês e mantém
-quatro snapshots diários. O cluster Flex (a partir de US$ 8/mês) já vem com
-backup automático que não se desliga. São *snapshots* de verdade, não uma
-exportação lógica — não têm a ressalva de consistência descrita no topo de
-`scripts/backup.js`, e a restauração é feita pelo próprio Atlas.
+**Backup do próprio Atlas — é o caminho certo quando houver receita.** O
+cluster está no tier **M0 (gratuito)**, que não tem backup nenhum; a opção só
+existe saindo dele. **O preço desta linha estava desatualizado:** a MongoDB
+substituiu os tiers compartilhados pelo **Flex**, e fontes de terceiros se
+contradizem sobre o que o Flex inclui. Confira na aba *Backup* do próprio
+painel, que é a única fonte autoritativa. Vale pagar porque são *snapshots* de
+verdade, não uma exportação lógica — não têm a ressalva de consistência descrita
+no topo de `scripts/backup.js`, e a restauração é feita pelo próprio Atlas.
 
 **Agendar nesta máquina — grátis, enquanto o computador estiver ligado.** No
 Windows, uma tarefa diária às 3h:
@@ -304,9 +309,6 @@ schtasks /create /tn "Backup Gestao App" /tr "node C:\Users\LUAND\Desktop\gestao
 Confira depois com `schtasks /query /tn "Backup Gestao App"`. Vale como rede de
 segurança, não como plano principal: computador desligado é backup que não
 aconteceu.
-
-O script só age quando o usuário tem exatamente um cartão de crédito; com mais
-de um ele apenas relata, porque não há como adivinhar onde a compra foi feita.
 
 **Saldo do mês significa dinheiro disponível**, não resultado contábil: recebeu
 R$ 500 e guardou R$ 200 → saldo R$ 300, porque os R$ 200 saíram da conta corrente.
