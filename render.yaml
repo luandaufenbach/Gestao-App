@@ -36,6 +36,18 @@ services:
       # chutado aqui só faz o navegador barrar as requisições por CORS.
       - key: CORS_ORIGINS
         value: https://gestao-app-web.onrender.com
+      # Endereço público do FRONTEND, não desta API. É a base dos links que
+      # saem por e-mail: APP_URL + /reset-password?token=...
+      #
+      # Sem esta variável o backend cai no padrão http://localhost:5173 e o
+      # link de redefinição de senha chega apontando para o computador de quem
+      # recebeu. O defeito ficou invisível até agora só porque o envio de
+      # e-mail nunca esteve ligado — ele apareceria na primeira senha perdida.
+      #
+      # Anda junto com CORS_ORIGINS acima: as duas descrevem o mesmo endereço,
+      # e as duas mudam de uma vez no dia em que o domínio próprio entrar.
+      - key: APP_URL
+        value: https://gestao-app-web.onrender.com
 
   # ── Frontend ────────────────────────────────────────────────
   - type: web

@@ -31,26 +31,86 @@ function buildEmailVerificationUrl(token) {
 }
 
 /**
+ * Teto de espera do provedor, em milissegundos.
+ *
+ * Não é precaução genérica: `sendEmailVerification` é chamado DENTRO de
+ * POST /auth/register. Sem teto, um provedor que aceita a conexão e não
+ * responde pendura o cadastro — e o `catch` de quem chama nunca roda, porque
+ * esperar não lança. O erro viraria lentidão, que é mais difícil de ver.
+ */
+const MAIL_TIMEOUT_MS = 10_000;
+
+/**
+ * Envio pelo Resend (MAIL_PROVIDER=resend).
+ *
+ * Documentação: https://resend.com/docs — POST /emails, autenticado por
+ * `Authorization: Bearer`, com { from, to, subject, text }.
+ *
+ * O corpo vai em TEXTO PURO, e é de propósito: é o que os dois e-mails deste
+ * arquivo montam, e um link de redefinição não ganha nada com HTML — ganha
+ * peso e pontuação de spam.
+ *
+ * O domínio de `MAIL_FROM` precisa estar verificado no Resend, com os
+ * registros SPF e DKIM publicados no DNS. Sem isso a API aceita a chave e
+ * recusa o envio: é o 403 mais comum ao configurar.
+ */
+async function deliverViaResend({ to, subject, text }) {
+	if (!mailApiKey || !mailFrom) {
+		// Falha explícita em vez de uma requisição que o Resend recusaria com
+		// 401: a causa real é configuração ausente, e a mensagem precisa dizer
+		// qual. Mesmo critério do cliente do Asaas.
+		throw new Error(
+			"MAIL_PROVIDER=resend exige MAIL_API_KEY e MAIL_FROM" +
+				(mailApiKey ? "" : " (MAIL_API_KEY está vazia)") +
+				(mailFrom ? "" : " (MAIL_FROM está vazia)")
+		);
+	}
+
+	let response;
+
+	try {
+		response = await fetch("https://api.resend.com/emails", {
+			method: "POST",
+			headers: {
+				Authorization: `Bearer ${mailApiKey}`,
+				"Content-Type": "application/json",
+			},
+			body: JSON.stringify({ from: mailFrom, to, subject, text }),
+			signal: AbortSignal.timeout(MAIL_TIMEOUT_MS),
+		});
+	} catch (error) {
+		// Rede fora do ar e estouro do teto chegam os dois aqui, como exceção.
+		// A `cause` preserva o erro original: a mensagem resumida vai para o log
+		// de quem chama, e o stack de rede continua disponível para depurar.
+		throw new Error(`Resend inacessível: ${error?.message ?? error}`, { cause: error });
+	}
+
+	if (!response.ok) {
+		/**
+		 * O erro vem como { name, message }. A mensagem é o que distingue chave
+		 * inválida de domínio não verificado de remetente recusado — as três
+		 * coisas que de fato acontecem na configuração, e que sem ela virariam
+		 * um "falhou" indistinguível no log.
+		 */
+		const payload = await response.json().catch(() => null);
+
+		throw new Error(
+			`Resend respondeu ${response.status}` + (payload?.message ? `: ${payload.message}` : "")
+		);
+	}
+
+	return { delivered: true, provider: "resend" };
+}
+
+/**
  * PONTO DE EXTENSÃO — envio real.
  *
- * Para plugar um provedor, implemente o case correspondente e nada mais.
- * Exemplo com Resend (MAIL_PROVIDER=resend, MAIL_API_KEY, MAIL_FROM):
- *
- *   if (mailProvider === "resend") {
- *     const response = await fetch("https://api.resend.com/emails", {
- *       method: "POST",
- *       headers: {
- *         Authorization: `Bearer ${mailApiKey}`,
- *         "Content-Type": "application/json",
- *       },
- *       body: JSON.stringify({ from: mailFrom, to, subject, html }),
- *     });
- *     if (!response.ok) throw new Error(`Resend respondeu ${response.status}`);
- *     return;
- *   }
+ * Para plugar outro provedor, acrescente o ramo correspondente e nada mais:
+ * nem o controller nem as rotas sabem qual provedor é. O `resend` acima é o
+ * modelo — uma requisição, um teto de espera, um contrato de erro.
  *
  * O mesmo vale para SES (via @aws-sdk/client-ses) ou SMTP (via nodemailer):
- * um case novo aqui, mais as variáveis de ambiente em config/env.js.
+ * uma função nova aqui, mais as variáveis de ambiente em config/env.js.
  *
  * Contrato: lançar em caso de falha. Quem chama trata (ver sendPasswordResetEmail).
  */
@@ -68,13 +128,12 @@ async function deliver({ to, subject, text }) {
 		return { delivered: false, reason: "sem-provedor" };
 	}
 
-	// Nenhum provedor implementado ainda. Falhar explicitamente é melhor que
-	// fingir envio: uma configuração errada em produção precisa aparecer no log.
-	throw new Error(
-		`MAIL_PROVIDER="${mailProvider}" não tem implementação em utils/mailer.js` +
-			(mailApiKey ? "" : " (MAIL_API_KEY também está vazia)") +
-			(mailFrom ? "" : " (MAIL_FROM também está vazia)")
-	);
+	if (mailProvider === "resend") return deliverViaResend({ to, subject, text });
+
+	// Provedor configurado mas não implementado. Falhar explicitamente é melhor
+	// que fingir envio: um MAIL_PROVIDER escrito errado em produção precisa
+	// aparecer no log, não virar silêncio.
+	throw new Error(`MAIL_PROVIDER="${mailProvider}" não tem implementação em utils/mailer.js`);
 }
 
 /**
