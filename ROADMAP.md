@@ -28,9 +28,9 @@ da API recusa requisição por falta de verificação, nada quebrava visivelment
 quando o estado não era gravado. E o frontend nunca lia `emailVerified`, então
 quem não confirmasse também nunca ficava sabendo que havia algo pendente.
 
-Rota, tela e aviso na interface foram ligados em 02/12/2026 e exercidos
-localmente de ponta a ponta — inclusive link cortado, token repetido e reenvio.
-Falta exercer uma vez em PRODUÇÃO, depois do deploy.
+Rota, tela e aviso na interface foram ligados em 02/12/2026, exercidos
+localmente de ponta a ponta — inclusive link cortado, token repetido e reenvio —
+e confirmados em produção no mesmo dia, com um cadastro real.
 
 O domínio `gestaoapp.app.br` foi comprado em 01/12/2026 e está **no ar**, com o
 DNS na Cloudflare e TLS emitido pelo Render nos três nomes (raiz, `www` e
@@ -45,7 +45,7 @@ Não houve registro a remover.
 | - | ---- | ------ |
 | 0.1 | Sair do plano gratuito do Render | **feito e verificado em produção** (02/12/2026) — `0.5c-512mb`; 22 min ocioso e a instância não dormiu (452ms na volta, uptime contínuo) |
 | 0.2 | Recuperação de senha por e-mail | **feito e verificado em produção** (02/12/2026) |
-| 0.3 | Verificação de e-mail no cadastro | **feito** (02/12/2026) — provado localmente; falta exercer uma vez em produção |
+| 0.3 | Verificação de e-mail no cadastro | **feito e verificado em produção** (02/12/2026) |
 | 0.4 | Monitoramento de erro (Sentry) | feito — falta configurar `SENTRY_DSN` |
 | 0.5 | Analytics de funil | feito — falta configurar `VITE_POSTHOG_KEY` |
 | 0.6 | LGPD: exportar e excluir conta | feito |
