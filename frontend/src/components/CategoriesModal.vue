@@ -1,5 +1,5 @@
 <template>
-  <GaModal title="Gerenciar categorias" size="xl" @close="closeModal">
+  <GaModal title="Gerenciar categorias" size="xl" :dirty="isDirty" @close="closeModal">
     <section class="cats__create">
       <h3 class="cats__createTitle">Criar nova categoria</h3>
 
@@ -107,6 +107,7 @@ import GaIcon from "@/design-system/components/GaIcon.vue";
 import GaModal from "@/design-system/components/GaModal.vue";
 import { useCategories } from "../stores/categories";
 import { useDeleteConfirmation } from "../services/useDeleteConfirmation";
+import { useDirtyGuard } from "../services/useDirtyGuard";
 import { useFormatters } from "../services/useFormatters";
 import ConfirmDialog from "./ConfirmDialog.vue";
 
@@ -130,6 +131,11 @@ const saving = ref(false);
 const errorMessage = ref("");
 
 const form = reactive({ name: "", color: "#64748b" });
+
+// A pergunta que o GaModal faz antes de fechar. Aqui nao precisa remarcar o
+// ponto de partida: o pai monta este componente com v-if, entao cada abertura
+// recomeca do zero, e saveCategory devolve os campos exatamente ao padrao.
+const { isDirty } = useDirtyGuard(() => JSON.stringify(form));
 
 onMounted(load);
 

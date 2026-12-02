@@ -1,5 +1,6 @@
 import { ref, computed, watch } from "vue";
 import { useFormatters } from "./useFormatters";
+import { useDirtyGuard } from "./useDirtyGuard";
 
 const EXPENSE_TYPES = ["debit", "credit"];
 /** Movimentam a reserva — os únicos que podem apontar para uma meta. */
@@ -68,27 +69,13 @@ export function useTransactionForm(initialTransaction = null) {
 		]);
 	}
 
-	const baseline = ref(snapshot());
-
 	/**
-	 * Marca o estado ATUAL como ponto de partida.
-	 *
-	 * Existe por causa da data: o modal de criar preenche o dia de hoje depois
-	 * de montar, e sem remarcar o ponto de partida o formulário já nasceria
-	 * "mexido" — a confirmação apareceria para quem não digitou nada.
+	 * O porquê de remarcar o ponto de partida está em `useDirtyGuard`. Aqui a
+	 * chamada existe por causa da data: o modal de criar preenche o dia de hoje
+	 * depois de montar, e sem remarcar o formulário já nasceria "mexido" — a
+	 * confirmação apareceria para quem não digitou nada.
 	 */
-	function markPristine() {
-		baseline.value = snapshot();
-	}
-
-	/**
-	 * Há algo que se perderia ao fechar?
-	 *
-	 * É comparação com o ponto de partida, não "tem conteúdo": no modal de
-	 * EDIÇÃO os campos já nascem cheios, e perguntar "descartar?" a quem só
-	 * abriu e fechou seria ruído puro.
-	 */
-	const isDirty = computed(() => snapshot() !== baseline.value);
+	const { isDirty, markPristine } = useDirtyGuard(snapshot);
 
 	/**
 	 * Carrega uma transação existente no formulário.

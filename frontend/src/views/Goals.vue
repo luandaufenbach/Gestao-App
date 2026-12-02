@@ -177,6 +177,7 @@
       v-if="showModal"
       :title="editingId ? 'Editar meta' : 'Nova meta'"
       size="lg"
+      :dirty="isDirty"
       @close="closeModal"
     >
       <form id="goal-form" class="goals__form" @submit.prevent="saveGoal">
@@ -256,6 +257,7 @@ import { getTotalSavedMoney } from "@/services/api";
 import { useGoals } from "../services/useGoals";
 import { useFormatters } from "../services/useFormatters";
 import { useDeleteConfirmation } from "../services/useDeleteConfirmation";
+import { useDirtyGuard } from "../services/useDirtyGuard";
 import { definePageAction } from "../stores/pageAction";
 
 const { goals, loading, error, loadGoals, createNew, update, remove } = useGoals();
@@ -327,6 +329,10 @@ const form = reactive({
   color: "#22c55e",
 });
 
+// A pergunta que o GaModal faz antes de fechar. O ponto de partida e remarcado
+// nas DUAS portas que abrem este formulario: openCreate e startEdit.
+const { isDirty, markPristine } = useDirtyGuard(() => JSON.stringify(form));
+
 const progress = (goal) => calculateProgress(goal.currentAmountInCents, goal.targetAmountInCents);
 
 function resetForm() {
@@ -343,6 +349,7 @@ function resetForm() {
 
 function openCreate() {
   resetForm();
+  markPristine();
   showModal.value = true;
 }
 
@@ -361,6 +368,7 @@ function startEdit(goal) {
     color: goal.color ?? "#22c55e",
   });
   formError.value = "";
+  markPristine();
   showModal.value = true;
 }
 
