@@ -68,8 +68,7 @@ defineProps({
         <header class="legal__head">
           <h1 class="legal__title">{{ title }}</h1>
           <p class="legal__meta">
-            Vigência a partir de
-            <span class="legal-todo">[PREENCHER: data de vigência]</span>
+            Vigência a partir de 2 de dezembro de 2026
           </p>
         </header>
 
@@ -84,9 +83,7 @@ defineProps({
         <GaNote tone="warning" icon="triangle-alert" title="Precisa de revisão jurídica">
           Este texto foi redigido a partir do funcionamento real do sistema — do código que trata
           seus dados — e não por um advogado. Ele serve para você entender exatamente o que o app
-          faz, mas ainda precisa de revisão jurídica antes de valer como documento legal. Os trechos
-          marcados em laranja dependem de informações do responsável pelo app e serão preenchidos
-          antes da publicação.
+          faz, mas ainda precisa de revisão jurídica antes de valer como documento legal.
         </GaNote>
 
         <div class="legal__prose">
@@ -236,25 +233,6 @@ defineProps({
 	text-underline-offset: 3px;
 }
 
-/*
- * Lacuna a preencher pelo responsável do app.
- *
- * Marcada com fundo, fio e a própria palavra "PREENCHER" — não só com cor,
- * porque cor sozinha não chega a quem não distingue laranja de cinza. Sai do
- * documento no dia em que a informação entrar.
- */
-.legal-todo,
-.legal__prose :deep(.legal-todo) {
-	display: inline-block;
-	padding: 0 var(--space-1);
-	border: 1px dashed var(--feedback-warning);
-	border-radius: var(--radius-xs);
-	background: var(--feedback-warning-bg);
-	color: var(--feedback-warning);
-	font: var(--fw-medium) var(--fs-small) / 1.4 var(--font-ui);
-	/* Quebra dentro do colchete em 375px, em vez de estourar a coluna. */
-	overflow-wrap: anywhere;
-}
 
 .legal__foot {
 	padding-top: var(--space-5);

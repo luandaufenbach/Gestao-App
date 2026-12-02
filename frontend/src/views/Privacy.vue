@@ -276,13 +276,11 @@ import LegalShell from "../components/LegalShell.vue";
       </li>
     </ul>
     <p>
-      Uma ressalva honesta: os provedores de infraestrutura mantêm cópias de segurança próprias do
-      banco de dados por alguns dias, como qualquer serviço gerenciado faz. Isso significa que,
-      embora a exclusão seja imediata no banco em uso, um registro pode sobreviver nessas cópias
-      técnicas até elas vencerem — depois disso, não.
-      <span class="legal-todo"
-        >[PREENCHER: prazo de retenção das cópias de segurança no plano contratado]</span
-      >
+      Uma ressalva honesta sobre o que "imediata" quer dizer aqui: no plano de banco de dados usado
+      hoje <strong>não existe cópia de segurança do provedor</strong>. Nenhum retrato automático do
+      banco é guardado em outro lugar. A exclusão é definitiva de verdade — não há de onde
+      restaurar, nem para você nem para nós. É também o motivo de o app insistir em
+      <strong>Exportar meus dados</strong>: a única cópia dos seus dados é a que você baixar.
     </p>
 
     <h2>Cookies e o que fica no seu navegador</h2>
