@@ -48,7 +48,6 @@ import LegalShell from "../components/LegalShell.vue";
       <li>
         Responsável: <span class="legal-todo">[PREENCHER: nome completo ou razão social]</span>
       </li>
-      <li>CNPJ: <span class="legal-todo">[PREENCHER: CNPJ, ou remover se pessoa física]</span></li>
       <li>Contato: <span class="legal-todo">[PREENCHER: e-mail de contato do titular]</span></li>
     </ul>
     <p>
