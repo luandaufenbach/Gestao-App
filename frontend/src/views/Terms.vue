@@ -208,9 +208,6 @@ import LegalShell from "../components/LegalShell.vue";
       Marco Civil da Internet (Lei 12.965/2014) e a Lei Geral de Proteção de Dados (Lei
       13.709/2018). Eventual disputa pode ser levada ao foro do seu domicílio, como assegura o
       Código de Defesa do Consumidor.
-      <span class="legal-todo"
-        >[PREENCHER: cidade e estado do responsável, se houver preferência]</span
-      >
     </p>
 
     <h2>Contato</h2>
