@@ -276,7 +276,9 @@ node scripts/createIndexes.js --apply
 ```
 
 As cópias caem em `backend/backups/`, que está no `.gitignore`: são dados
-financeiros reais e não entram no repositório.
+financeiros reais e não entram no repositório. O script apaga sozinho as
+cópias com mais de 30 dias — o mesmo prazo que a política de privacidade
+promete, e mudar um sem o outro torna o texto legal falso.
 
 #### Fazer o backup acontecer sozinho
 
@@ -290,25 +292,31 @@ backup, porque parece que tem. Some-se que cron não tem plano gratuito: mínimo
 de US$ 1/mês. Só valeria com envio para armazenamento de objetos (S3, R2), o
 que exige mais uma conta, mais credenciais e mais código para manter.
 
-**Backup do próprio Atlas — é o caminho certo quando houver receita.** O
-cluster está no tier **M0 (gratuito)**, que não tem backup nenhum; a opção só
-existe saindo dele. **O preço desta linha estava desatualizado:** a MongoDB
-substituiu os tiers compartilhados pelo **Flex**, e fontes de terceiros se
-contradizem sobre o que o Flex inclui. Confira na aba *Backup* do próprio
-painel, que é a única fonte autoritativa. Vale pagar porque são *snapshots* de
-verdade, não uma exportação lógica — não têm a ressalva de consistência descrita
-no topo de `scripts/backup.js`, e a restauração é feita pelo próprio Atlas.
+**Backup do próprio Atlas — quando houver receita.** O cluster está no tier **M0
+(gratuito)**, que não tem backup nenhum. Existe um *Free Cluster Backup* pago,
+em *private preview*, mas **a aba Backup deste projeto não o oferece**
+(conferido em 02/12/2026): os dois botões de lá são "Upgrade cluster", isto é,
+trocar de tier. O Flex (US$ 8–30/mês) dá *snapshots* diários retidos por 8 dias,
+e eles são melhores que esta exportação lógica — não têm a ressalva de
+consistência descrita no topo de `scripts/backup.js`, e a restauração é feita
+pelo próprio Atlas. Mas sair do M0 **não é um clique**: exige sincronização
+inicial, a documentação manda parar as escritas durante a operação, e a
+*connection string* pode mudar — o que obriga a atualizar `MONGO_URI` no Render
+na mesma janela, ou a API fica apontando para um cluster que não existe mais.
 
-**Agendar nesta máquina — grátis, enquanto o computador estiver ligado.** No
-Windows, uma tarefa diária às 3h:
+**Agendar nesta máquina — é o que está no ar hoje.** Existe a tarefa
+**"Gestao App - backup diario"**, diária às 12:00, verificada rodando
+(`LastTaskResult: 0`). Foi criada com `Register-ScheduledTask`, e não com
+`schtasks`, por causa de **`StartWhenAvailable`**: num desktop, sem essa opção,
+o dia em que a máquina estiver desligada às 12:00 simplesmente não tem backup.
 
 ```powershell
-schtasks /create /tn "Backup Gestao App" /tr "node C:\Users\LUAND\Desktop\gestao_financeira\backend\scripts\backup.js" /sc daily /st 03:00
+Get-ScheduledTaskInfo -TaskName "Gestao App - backup diario" | Select-Object LastRunTime, LastTaskResult
 ```
 
-Confira depois com `schtasks /query /tn "Backup Gestao App"`. Vale como rede de
-segurança, não como plano principal: computador desligado é backup que não
-aconteceu.
+Continua sendo rede de segurança, não plano principal — e agora com um prazo
+embutido: computador desligado por mais de 30 dias seguidos é backup que venceu
+sozinho, porque a retenção apaga por idade, não por contagem.
 
 **Saldo do mês significa dinheiro disponível**, não resultado contábil: recebeu
 R$ 500 e guardou R$ 200 → saldo R$ 300, porque os R$ 200 saíram da conta corrente.

@@ -49,10 +49,10 @@ Não houve registro a remover.
 | 0.4 | Monitoramento de erro (Sentry) | feito — falta configurar `SENTRY_DSN` |
 | 0.5 | Analytics de funil | feito — falta configurar `VITE_POSTHOG_KEY` |
 | 0.6 | LGPD: exportar e excluir conta | feito |
-| 0.7 | Termos de uso e política de privacidade | telas feitas — falta preencher os dados do responsável e a revisão jurídica |
+| 0.7 | Termos de uso e política de privacidade | telas feitas e **preenchidas** — responsável, contato e vigência no lugar, zero marcadores; falta só a revisão jurídica |
 | 0.8 | Zerar `npm audit` | feito — 0 críticas e 0 altas nos dois pacotes; sobram moderadas só em ferramenta de desenvolvimento |
 | 0.9 | Refresh token com revogação | feito — acesso de 15 min, sessão de 30 dias revogável, com rotação |
-| 0.10 | Backup do Mongo com restauração testada | **parcial** — cópia e restauração provadas; a rotina depende de uma DECISÃO sua (backup do Atlas, US$ 3/mês), não de código — cron no Render não serve, ver README |
+| 0.10 | Backup do Mongo com restauração testada | **feito** — tarefa diária "Gestao App - backup diario" (12:00, `StartWhenAvailable`), verificada rodando; retenção de 30 dias dentro do próprio script; restauração já provada em banco separado. Ressalva honesta: depende da máquina ligada, não é cron em nuvem |
 | 1.1 | Projeção de caixa futura | feito |
 | 1.2 | Relatórios de 3 a 12 meses | feito |
 | 1.3 | Tokens, fontes e ícones do design system | feito |
@@ -110,11 +110,15 @@ funcionalidade existir.
 
 **Já coberto, não vira item.** O limite de tentativas no login, no cadastro e na
 recuperação existe (`authLimiter`, 10 por 15 minutos em `routes/auth.js`), e a
-exclusão da conta com os dados é o 0.6. O que falta de segurança são o 0.9 e o 0.10.
+exclusão da conta com os dados é o 0.6.
 
-**O 0.10 é o mais urgente dos dois**, e não depende de código: já existem dados
-financeiros de gente real no Atlas. Backup que nunca foi restaurado não é backup,
-é crença — por isso o aceite exige a restauração feita, não só ativada.
+**O 0.9 e o 0.10 eram o que faltava de segurança, e os dois estão feitos.** O
+0.10 era o mais urgente porque já existem dados financeiros de gente real no
+Atlas e não havia cópia nenhuma — e o aceite exigia a restauração executada, não
+só o backup ativado, porque backup que nunca foi restaurado é crença. **Uma
+linha anterior daqui dizia que ele "não depende de código": dependia.** Faltava
+a retenção; sem ela a cópia vira um acúmulo indefinido de dado pessoal de gente
+que talvez já tenha pedido exclusão.
 
 **O 0.9 troca um prazo ruim nos dois sentidos.** O JWT de hoje vale sete dias:
 token roubado continua válido por uma semana sem revogação possível, e quem não
@@ -254,7 +258,8 @@ vender. O cupom fiscal (3.1) entra depois da cobrança porque é o recurso mais 
 construir e o que mais pode falhar na validação.
 
 O backup (0.10) subiu para o segundo lugar porque o risco já existe: há dados reais
-no banco agora, e a ordem anterior o deixava para depois do anúncio.
+no banco agora, e a ordem anterior o deixava para depois do anúncio. Feito em
+02/12/2026, com 413 documentos de 11 usuários na primeira cópia.
 
 O onboarding (1.5) e o lançamento no celular (1.6) entram depois do 1.1 e antes do
 paywall. O motivo é o mesmo nos dois: tráfego pago que chega a um dashboard vazio, ou
