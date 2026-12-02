@@ -206,13 +206,13 @@ import LegalShell from "../components/LegalShell.vue";
       </li>
       <li>
         <strong>Provedor de envio de e-mail</strong>:
-        <span class="legal-todo">[PREENCHER: nome do provedor de e-mail]</span>. Recebe o seu
+        Resend. Recebe o seu
         endereço e o texto da mensagem, só para entregar a confirmação de cadastro e o link de
         recuperação de senha. Não enviamos e-mail de propaganda.
       </li>
       <li>
         <strong>Sentry</strong>
-        <span class="legal-todo">[PREENCHER: razão social do Sentry]</span> — monitoramento de
+        (Functional Software, Inc., que opera como Sentry) — monitoramento de
         erro. Recebe só as falhas inesperadas do servidor: a mensagem técnica, o rastro de pilha e o
         <strong>identificador interno da sua conta</strong>. Não recebe o corpo da requisição, nem
         cabeçalhos, nem cookies — ou seja, não recebe o conteúdo dos seus lançamentos. Erro previsto,
@@ -220,7 +220,7 @@ import LegalShell from "../components/LegalShell.vue";
       </li>
       <li>
         <strong>PostHog</strong>
-        <span class="legal-todo">[PREENCHER: razão social do PostHog]</span> — medição de uso.
+        (PostHog, Inc.) — medição de uso.
         Serve para uma pergunta só: de cada cem pessoas que chegam ao app, quantas criam conta e
         quantas chegam a lançar a primeira transação. Recebe o <strong>caminho da tela</strong> que
         você abriu, sem nada do que vem depois do <code>?</code> no endereço, três marcos de uso
@@ -238,12 +238,14 @@ import LegalShell from "../components/LegalShell.vue";
 
     <h2>Transferência internacional</h2>
     <p>
-      As empresas acima têm servidores fora do Brasil, então seus dados podem ser armazenados e
-      processados em outro país — o que a LGPD permite nas hipóteses do seu artigo 33, aqui a de
-      transferência necessária à execução do contrato. A região em uso hoje é
-      <span class="legal-todo"
-        >[PREENCHER: região do cluster MongoDB Atlas e do serviço Render]</span
-      >.
+      A infraestrutura fica em mais de um país, e vale ser específico sobre cada parte. O
+      <strong>banco de dados</strong> (MongoDB Atlas) e o <strong>provedor de e-mail</strong>
+      (Resend) operam em <strong>São Paulo, no Brasil</strong>. Já o
+      <strong>servidor da aplicação</strong> (Render) fica em
+      <strong>Oregon, nos Estados Unidos</strong>, e é por ele que seus dados passam a cada
+      requisição; Sentry e PostHog também processam fora do Brasil. Essa transferência
+      internacional é permitida pela LGPD nas hipóteses do seu artigo 33, aqui a de transferência
+      necessária à execução do contrato.
     </p>
 
     <h2>Quanto tempo guardamos</h2>
