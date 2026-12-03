@@ -127,7 +127,18 @@ const router = useRouter();
 const route = useRoute();
 const { login, register, loading } = useAuth();
 
-const mode = ref("login");
+/**
+ * `?mode=register` abre direto no formulário de criar conta.
+ *
+ * Quem chega pela landing page já clicou em "Criar conta grátis": abrir no modo
+ * de ENTRAR obrigaria a pessoa a procurar o botão que troca de modo, um passo a
+ * mais no exato ponto em que a página de apresentação existe para não ter passo
+ * nenhum. Mesma convenção de `?reset=1` e `?deleted=1`, logo abaixo.
+ *
+ * Só o valor exato "register" muda o modo; qualquer outra coisa cai no login,
+ * que é o destino seguro.
+ */
+const mode = ref(route.query.mode === "register" ? "register" : "login");
 const errorMessage = ref("");
 
 const isRegister = computed(() => mode.value === "register");
