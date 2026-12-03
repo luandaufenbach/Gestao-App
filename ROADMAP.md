@@ -53,6 +53,7 @@ Não houve registro a remover.
 | 0.8 | Zerar `npm audit` | feito — 0 críticas e 0 altas nos dois pacotes; sobram moderadas só em ferramenta de desenvolvimento |
 | 0.9 | Refresh token com revogação | feito — acesso de 15 min, sessão de 30 dias revogável, com rotação |
 | 0.10 | Backup do Mongo com restauração testada | **feito** — tarefa diária "Gestao App - backup diario" (12:00, `StartWhenAvailable`), verificada rodando; retenção de 30 dias dentro do próprio script; restauração já provada em banco separado. Ressalva honesta: depende da máquina ligada, não é cron em nuvem |
+| 0.11 | Página de entrada pública | **feito** — `/` deixou de redirecionar para o login; projeção interativa no topo, painel do app com dados de exemplo e os CTAs em `/login?mode=register` |
 | 1.1 | Projeção de caixa futura | feito |
 | 1.2 | Relatórios de 3 a 12 meses | feito |
 | 1.3 | Tokens, fontes e ícones do design system | feito |
@@ -103,10 +104,18 @@ Nada aqui é funcionalidade. É o que impede a verba de anúncio de ser desperdi
 | 0.8 | Zerar `npm audit` | 0 vulnerabilidades altas nos dois pacotes | `seguranca-lgpd` |
 | 0.9 | Refresh token com revogação | Token de acesso curto, sessão renovada sem novo login e revogada no logout | `seguranca-lgpd` |
 | 0.10 | Backup do Mongo com restauração testada | Backup automático ativo e uma restauração já executada em banco separado | — |
+| 0.11 | Página de entrada pública | Visitante sem conta entende o que o app faz e cria conta sem passar por formulário de senha | `frontend-vue` |
 
 **O 0.1 vem primeiro.** Hoje a aplicação dorme e a primeira visita espera cerca de
 50 segundos. Anúncio que cai em tela parada perde o visitante antes de qualquer
 funcionalidade existir.
+
+**O 0.11 nasceu de um buraco que nenhum item cobria.** Os dez primeiros itens
+preparam a infraestrutura para receber tráfego pago, mas `/` redirecionava para
+`/dashboard` — e o guard mandava quem não tinha sessão para `/login`. O anúncio
+mais bem feito do mundo entregaria o visitante a um formulário pedindo a senha
+de uma conta que ele não tinha. Não adianta a instância não dormir (0.1) se a
+tela que ela serve rápido é a errada.
 
 **Já coberto, não vira item.** O limite de tentativas no login, no cadastro e na
 recuperação existe (`authLimiter`, 10 por 15 minutos em `routes/auth.js`), e a
