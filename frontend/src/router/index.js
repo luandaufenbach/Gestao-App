@@ -75,7 +75,24 @@ const routes = [
 		component: () => import("../views/Privacy.vue"),
 		meta: { public: true, allowAuthenticated: true },
 	},
-	{ path: "/", redirect: "/dashboard" },
+	/**
+	 * A raiz é a página de apresentação, não mais um redirecionamento.
+	 *
+	 * Antes era `redirect: "/dashboard"`, e como o dashboard é privado, o guard
+	 * mandava todo visitante sem sessão para `/login`. Quem chegasse por um
+	 * anúncio era recebido por um formulário pedindo a senha de uma conta que
+	 * ainda não existia.
+	 *
+	 * `public` SEM `allowAuthenticated` é deliberado: o guard já desvia quem tem
+	 * sessão para `/dashboard`, então quem usa o app não perde a raiz e esta
+	 * página não precisa saber nada sobre autenticação.
+	 */
+	{
+		path: "/",
+		name: "landing",
+		component: () => import("../views/Landing.vue"),
+		meta: { public: true },
+	},
 	{
 		path: "/dashboard",
 		name: "dashboard",
