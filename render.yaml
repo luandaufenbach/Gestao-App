@@ -82,6 +82,23 @@ services:
       - key: MAIL_API_KEY
         sync: false
 
+      # ── Monitoramento de erro (ROADMAP 0.4) ────────────────
+      # Sem esta variável o monitoramento fica INERTE: nenhuma chamada de rede,
+      # nenhum efeito (ver config/monitoring.js). O código já está pronto e
+      # testado; é só o endereço que falta.
+      #
+      # Precisa estar declarada AQUI, e não só no painel do Render: o Blueprint
+      # é a fonte da verdade, e a próxima sincronização apaga variável que exista
+      # apenas no painel. O alerta sumiria sem ninguém perceber — que é o pior
+      # defeito possível num monitoramento, porque o silêncio parece sucesso.
+      #
+      # sync: false pelo mesmo critério do MAIL_API_KEY. O DSN não dá acesso de
+      # leitura aos eventos, mas permite ESCREVER neles: vazado num repositório
+      # público, qualquer um enche a cota gratuita de lixo e os erros de verdade
+      # param de chegar.
+      - key: SENTRY_DSN
+        sync: false
+
   # ── Frontend ────────────────────────────────────────────────
   - type: web
     name: gestao-app-web
