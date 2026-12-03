@@ -6,6 +6,13 @@
         <p class="lp__marca">Gestão App</p>
 
         <nav class="lp__topoAcoes" aria-label="Acesso">
+          <!--
+            Âncora da própria página, e não RouterLink: o destino é uma seção
+            desta mesma rota. Some abaixo de 640px, onde os quatro itens não
+            cabem na barra — e onde a página é lida rolando de cima a baixo,
+            passando pela seção de preço de qualquer jeito.
+          -->
+          <a href="#precos" class="lp__topoLink">Preços</a>
           <RouterLink to="/login" class="ga-btn ga-btn--ghost ga-btn--sm">Entrar</RouterLink>
           <RouterLink :to="CRIAR_CONTA" class="ga-btn ga-btn--primary ga-btn--sm">
             Criar conta grátis
@@ -97,7 +104,14 @@
               <span class="lp__cardIcone" aria-hidden="true">
                 <GaIcon :name="item.icone" :size="20" />
               </span>
-              <h3 class="lp__cardTitulo">{{ item.titulo }}</h3>
+              <h3 class="lp__cardTitulo">
+                {{ item.titulo }}
+                <!--
+                  O selo nao é enfeite: sem ele esta lista promete de graça um
+                  recurso que é pago, e a pessoa só descobre depois de cadastrar.
+                -->
+                <span v-if="item.pago" class="lp__selo">Pro</span>
+              </h3>
               <p class="lp__cardTexto">{{ item.texto }}</p>
             </li>
           </ul>
@@ -152,22 +166,62 @@
       </section>
 
       <!-- ── Preço ───────────────────────────────────────────────── -->
-      <section class="lp__secao lp__secao--marca">
-        <div class="lp__container lp__estreito">
+      <section id="precos" class="lp__secao lp__secao--marca">
+        <div class="lp__container">
           <h2 class="lp__h2 lp__h2--inverso">
-            Grátis hoje.
-            <em>E avisado antes, se isso mudar.</em>
+            O essencial é grátis.
+            <em>O que olha para frente é pago.</em>
           </h2>
 
-          <p class="lp__texto lp__texto--inverso">
-            Não existe cobrança no sistema: nenhuma tela de pagamento, nenhum cartão pedido. Se um
-            dia houver plano pago, o preço e a data serão informados
-            <strong>antes</strong> de passarem a valer — e exportar ou apagar os seus dados continua
-            de graça em qualquer cenário.
+          <p class="lp__texto lp__texto--inverso lp__texto--centro">
+            Anotar, organizar e fechar o mês não custa nada, e não tem teto de lançamentos. O
+            <strong>Pro</strong> abre o que projeta o futuro e compara o passado.
           </p>
 
-          <p class="lp__texto lp__texto--inverso">
-            Isso não é promessa de página de vendas: está escrito nos
+          <div class="lp__planos">
+            <article class="lp__plano">
+              <p class="lp__planoNome">Grátis</p>
+              <!--
+                "R$ 0" escrito, e não formatCurrency(0): isto é um rótulo, não uma
+                quantia calculada, e o formatador devolveria "R$ 0,00" — que parece
+                preço quebrado ao lado de R$ 24,90. É o mesmo texto que o cartão do
+                gratuito já usa na tela /plans.
+              -->
+              <p class="lp__planoPreco">R$ 0</p>
+              <p class="lp__planoNota">para sempre, sem cartão de crédito</p>
+
+              <ul class="lp__planoLista">
+                <li v-for="item in PLANO_GRATIS" :key="item">
+                  <GaIcon name="check" :size="16" />
+                  {{ item }}
+                </li>
+              </ul>
+            </article>
+
+            <article class="lp__plano lp__plano--pro">
+              <p class="lp__planoNome">Pro</p>
+              <p class="lp__planoPreco">
+                {{ formatCurrency(PRO_MENSAL_IN_CENTS) }}<small>/mês</small>
+              </p>
+              <p class="lp__planoNota">
+                ou {{ formatCurrency(PRO_ANUAL_IN_CENTS) }} por ano — sai a
+                {{ formatCurrency(proAnualPorMesInCents) }} por mês, {{ descontoAnual }}% menos
+              </p>
+
+              <ul class="lp__planoLista">
+                <li v-for="item in PLANO_PRO" :key="item">
+                  <GaIcon name="check" :size="16" />
+                  {{ item }}
+                </li>
+              </ul>
+            </article>
+          </div>
+
+          <p class="lp__texto lp__texto--inverso lp__texto--centro">
+            <strong>Nada é cobrado sem você contratar.</strong> Você cria a conta, usa o grátis pelo
+            tempo que quiser e só assina se a projeção fizer falta. Baixar os seus dados e apagar a
+            conta <strong>nunca</strong> ficam atrás do pagamento — isso é direito seu pela LGPD, e
+            está nos
             <RouterLink to="/terms" class="lp__linkInverso">termos de uso</RouterLink>, que valem
             como contrato.
           </p>
@@ -279,8 +333,11 @@
  * garantem — se um mudar, o outro tem que mudar junto.
  */
 import GaIcon from "@/design-system/components/GaIcon.vue";
+import { useFormatters } from "@/services/useFormatters";
 import PainelDemo from "../components/landing/PainelDemo.vue";
 import ProjecaoInterativa from "../components/landing/ProjecaoInterativa.vue";
+
+const { formatCurrency } = useFormatters();
 
 /**
  * O destino de TODO botão principal.
@@ -295,10 +352,61 @@ const CRIAR_CONTA = { path: "/login", query: { mode: "register" } };
 /**
  * A linha de quebra de objeção, colada embaixo de cada botão.
  *
- * As três afirmações são verificáveis: não há cobrança no backend, nenhum
- * campo de cartão existe, e a exclusão definitiva está em Minha conta.
+ * As três afirmações são verificáveis: criar conta e usar o plano gratuito não
+ * custa nada, nenhum campo de cartão de crédito existe em lugar nenhum do app
+ * (o Pro é cobrado por Pix), e a exclusão definitiva está em Minha conta.
+ *
+ * Ela dizia só "Grátis.", o que era falso: existe plano pago, e esconder isso
+ * até depois do cadastro é o oposto do que esta página se propõe a ser.
  */
-const RISCO = "Grátis. Sem cartão de crédito. Você apaga tudo quando quiser.";
+const RISCO = "Criar conta é grátis. Sem cartão de crédito. Você apaga tudo quando quiser.";
+
+/**
+ * Os preços do Pro, em centavos.
+ *
+ * ── Por que estão COPIADOS aqui ───────────────────────────────────────────
+ *
+ * A fonte da verdade é `backend/src/config/plans.js`, e o catálogo de verdade
+ * chega por `GET /subscriptions` — que exige sessão, como toda rota do app.
+ * Esta página é pública: quem a lê ainda não tem conta, então não há como
+ * consultar o catálogo daqui.
+ *
+ * Logo, estes dois números são uma cópia, e cópia de preço que envelhece é
+ * propaganda enganosa. Mudar o preço no backend OBRIGA a mudar aqui. Quem já
+ * entrou vê o catálogo real em /plans, que nunca escreve preço no código.
+ */
+const PRO_MENSAL_IN_CENTS = 2490;
+const PRO_ANUAL_IN_CENTS = 17900;
+
+/** Em centavos, como todo o resto: dividir em reais traria fração de centavo. */
+const proAnualPorMesInCents = Math.round(PRO_ANUAL_IN_CENTS / 12);
+
+const descontoAnual = Math.round((1 - PRO_ANUAL_IN_CENTS / (PRO_MENSAL_IN_CENTS * 12)) * 100);
+
+/**
+ * A divisão entre grátis e pago.
+ *
+ * Não é escolha de marketing: é o que o backend faz. O grátis é a lista de
+ * tudo que nenhum middleware barra; o Pro é exatamente o que `requirePaidPlan`
+ * protege (projeção, relatórios de 3 a 12 meses) mais os ciclos futuros de
+ * fatura, filtrados item a item em `bankCardController`.
+ *
+ * Em uma frase: grátis é o presente, pago é o futuro e o passado.
+ */
+const PLANO_GRATIS = [
+	"Lançamentos à vontade, sem teto",
+	"Categorias, cartões e metas",
+	"O mês corrente e a fatura do ciclo atual",
+	"As cobranças que se repetem, detectadas sozinhas",
+	"Baixar seus dados e apagar a conta",
+];
+
+const PLANO_PRO = [
+	"Tudo o que está no grátis",
+	"A projeção dos próximos meses",
+	"Relatórios de 3 a 12 meses",
+	"As faturas dos ciclos que ainda vão fechar",
+];
 
 const NAO_FAZ = [
 	"Não pede a senha nem o token do seu banco",
@@ -317,6 +425,7 @@ const CAPACIDADES = [
 	{
 		icone: "trending-up",
 		titulo: "O que ainda vai sair",
+		pago: true,
 		texto:
 			"Seis meses à frente, somando faturas em aberto e as parcelas que você já assumiu. O gasto de hoje que só dói em abril aparece em abril.",
 	},
@@ -343,7 +452,12 @@ const DUVIDAS = [
 	{
 		pergunta: "É grátis mesmo? Onde está a pegadinha?",
 		resposta:
-			"É grátis, e não há cobrança nenhuma no sistema hoje. Se um dia existir plano pago, o preço e a data serão avisados antes de valer, e você continuará podendo exportar e apagar seus dados de graça. Está nos termos de uso.",
+			"Não tem pegadinha, mas tem parte paga, e é melhor você saber agora. Lançar, organizar e fechar o mês é grátis para sempre, sem teto de lançamentos e sem pedir cartão. O plano Pro custa R$ 24,90 por mês e abre o que olha para frente e para trás: a projeção dos próximos meses, os relatórios de 3 a 12 meses e as faturas dos ciclos que ainda vão fechar. Nada é cobrado sem você contratar.",
+	},
+	{
+		pergunta: "Se eu parar de pagar o Pro, perco os meus dados?",
+		resposta:
+			"Não. A conta volta para o plano gratuito e todos os seus lançamentos continuam lá, inteiros. O que você deixa de ver são as telas do Pro — a projeção, os relatórios longos e as faturas futuras. Baixar os seus dados e apagar a conta são gratuitos em qualquer plano, sempre.",
 	},
 	{
 		pergunta: "Preciso lançar tudo, todo dia?",
@@ -418,10 +532,27 @@ const DUVIDAS = [
 	gap: var(--space-2);
 }
 
+.lp__topoLink {
+	display: inline-flex;
+	align-items: center;
+	height: var(--control-sm);
+	padding: 0 var(--space-2);
+	font: var(--fw-medium) var(--fs-caption) / 1 var(--font-ui);
+	color: var(--text-secondary);
+	text-decoration: none;
+	border-radius: var(--radius-control);
+}
+
+.lp__topoLink:hover {
+	color: var(--text-link);
+}
+
 /* ── Seções ────────────────────────────────────────────────────── */
 
 .lp__secao {
 	padding: clamp(var(--space-12), 8vw, var(--space-20)) 0;
+	/* O topo é sticky: sem isto a âncora de #precos para o título embaixo dele. */
+	scroll-margin-top: var(--topbar-height);
 }
 
 .lp__secao--clara {
@@ -610,6 +741,100 @@ const DUVIDAS = [
 	color: var(--text-secondary);
 }
 
+.lp__selo {
+	display: inline-block;
+	margin-left: var(--space-2);
+	padding: 2px var(--space-2);
+	border-radius: var(--radius-pill);
+	background: var(--brand-primary);
+	color: var(--text-on-brand);
+	font: var(--fw-semibold) var(--fs-caption) / 1.4 var(--font-ui);
+	letter-spacing: 0.02em;
+	/* O titulo é maior; sem isto o selo estica a linha do cabeçalho. */
+	vertical-align: middle;
+}
+
+/* ── Preço: os dois planos ─────────────────────────────────────── */
+
+.lp__planos {
+	display: grid;
+	gap: var(--space-4);
+	margin-bottom: var(--space-8);
+	/* 320px para os dois cartões caberem lado a lado nos 1080px do container e
+	   empilharem sozinhos no celular, sem media query. */
+	grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+}
+
+.lp__plano {
+	display: flex;
+	flex-direction: column;
+	gap: var(--space-1);
+	padding: var(--space-6);
+	border-radius: var(--radius-panel);
+	/*
+	  Cartão branco sobre o cobalt chapado da seção, e não vidro: a skill
+	  reserva o vidro para cima da IMAGEM de marca, e aqui o fundo é cor
+	  sólida. Branco translúcido também deixaria o preço com pouco contraste,
+	  que é justamente o número que precisa ser lido sem esforço.
+	*/
+	background: var(--surface-card);
+	color: var(--text-primary);
+}
+
+/* O pago é o recomendado: aro de destaque, sem mudar a cor de fundo. */
+.lp__plano--pro {
+	box-shadow: 0 0 0 2px var(--accent);
+}
+
+.lp__planoNome {
+	margin: 0;
+	font: var(--type-body-strong);
+	color: var(--text-secondary);
+	text-transform: uppercase;
+	letter-spacing: 0.08em;
+}
+
+.lp__planoPreco {
+	margin: 0;
+	font: var(--fw-semibold) clamp(32px, 5vw, 44px) / 1.1 var(--font-display);
+	letter-spacing: var(--ls-display);
+	color: var(--text-primary);
+}
+
+.lp__planoPreco small {
+	font: var(--type-body);
+	color: var(--text-secondary);
+}
+
+.lp__planoNota {
+	margin: 0 0 var(--space-4);
+	font: var(--type-small);
+	color: var(--text-tertiary);
+}
+
+.lp__planoLista {
+	display: grid;
+	gap: var(--space-3);
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.lp__planoLista li {
+	display: flex;
+	align-items: flex-start;
+	gap: var(--space-3);
+	font: var(--type-body);
+	color: var(--text-primary);
+}
+
+.lp__planoLista :deep(svg) {
+	flex: none;
+	/* Alinha o traço do visto com a primeira linha do texto, não com o topo. */
+	margin-top: 4px;
+	color: var(--feedback-success);
+}
+
 /* ── Fatura: duas colunas ──────────────────────────────────────── */
 
 .lp__duas {
@@ -754,6 +979,10 @@ const DUVIDAS = [
 @media (max-width: 640px) {
 	.lp__container {
 		padding: 0 var(--page-pad-mobile);
+	}
+
+	.lp__topoLink {
+		display: none;
 	}
 
 	.lp__acoes :deep(.ga-btn),

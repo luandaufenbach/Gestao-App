@@ -14,7 +14,9 @@
  *   - limites de uso ......... backend/src/app.js, routes/auth.js,
  *                              routes/account.js
  *   - exportar e excluir ..... backend/src/controllers/accountController.js
- *   - gratuito hoje .......... não existe nenhuma rota de cobrança no backend
+ *   - planos e preços ........ backend/src/config/plans.js e
+ *                              middlewares/requirePaidPlan.js (o que o Pro
+ *                              abre é exatamente o que esse middleware barra)
  *
  * Cuidado ao prometer: tudo o que este texto afirma sobre disponibilidade,
  * cópia de segurança e preço precisa continuar verdadeiro depois de cada
@@ -113,11 +115,30 @@ import LegalShell from "../components/LegalShell.vue";
 
     <h2>Preço</h2>
     <p>
-      Hoje o uso é <strong>gratuito</strong> e não há nenhuma forma de cobrança no sistema. Se no
-      futuro existir um plano pago, o preço, o que ele inclui e a data de início serão informados
-      <strong>antes</strong> de passarem a valer, e nada será cobrado de você sem que você contrate
-      explicitamente. Recurso que hoje é gratuito e passe a ser pago será avisado com antecedência
-      razoável, e você continuará podendo exportar e apagar seus dados de graça em qualquer cenário.
+      Existe um <strong>plano gratuito</strong> e um <strong>plano pago</strong>, chamado Pro. No
+      gratuito você lança quanto quiser, sem teto, organiza por categoria, cadastra cartões e metas
+      e acompanha o mês corrente e a fatura do ciclo atual. O Pro acrescenta a projeção dos próximos
+      meses, os relatórios de 3 a 12 meses e as faturas dos ciclos que ainda vão fechar. O preço em
+      vigor e o que cada plano inclui ficam na tela de planos, dentro do app.
+    </p>
+    <p>
+      <strong>Nada é cobrado sem que você contrate explicitamente.</strong> O Pro é uma assinatura
+      paga por <strong>Pix</strong>: o app não pede nem guarda cartão de crédito, e não existe
+      débito automático na sua conta. Enquanto a assinatura estiver ativa, uma cobrança nova é
+      emitida a cada ciclo, e cada uma delas só é paga quando você paga o Pix. Se um recurso que
+      hoje é gratuito passar a ser pago, você será avisado com antecedência razoável, antes de a
+      mudança valer para a sua conta.
+    </p>
+    <p>
+      Você cancela quando quiser, pelo próprio app. O cancelamento encerra a recorrência e as
+      cobranças que ainda não venceram; <strong>o período que você já pagou continua valendo até o
+      fim</strong>, mesmo que o cancelamento aconteça no dia seguinte ao pagamento.
+    </p>
+    <p>
+      Parar de pagar não apaga nada. A conta volta para o plano gratuito e os seus lançamentos
+      continuam todos lá; o que deixa de abrir são as telas do Pro.
+      <strong>Exportar os seus dados e excluir a sua conta são gratuitos em qualquer plano</strong>
+      — isso é direito seu pela Lei Geral de Proteção de Dados e não depende de assinatura.
     </p>
 
     <h2>O que você não pode fazer</h2>
