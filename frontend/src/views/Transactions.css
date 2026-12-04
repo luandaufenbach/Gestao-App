@@ -1,0 +1,120 @@
+/*
+ * Folha da tela de lançamentos. Fora do `.vue` por tamanho: eram 114 das
+ * 382 linhas do arquivo.
+ *
+ * Continua `scoped` — quem importa é `<style scoped src>`, que o compilador
+ * de SFC trata como se o conteúdo estivesse inline.
+ */
+
+/*
+ * A casca saiu: `min-height`, fundo, cor, `max-width`, `margin` e os dois
+ * `padding` com breakpoint moram no `AppShell`. Só o empilhamento do conteúdo
+ * desta tela ficou.
+ */
+.tx {
+	display: flex;
+	flex-direction: column;
+	gap: var(--space-6);
+}
+
+/* ── Filtros e ações ───────────────────────────────────────────────────── */
+.tx__bar {
+	display: flex;
+	flex-direction: column;
+	gap: var(--space-3);
+}
+@media (min-width: 1024px) {
+	.tx__bar {
+		flex-direction: row;
+		align-items: center;
+		justify-content: space-between;
+	}
+}
+
+/*
+ * Em 375px os quatro filtros vão dois por linha: um por linha deixaria a tela
+ * com quatro faixas de 44px antes da primeira transação, e em quatro colunas
+ * cada campo ficaria com 78px — menos que "Todas as categorias" precisa.
+ */
+.tx__filters {
+	display: grid;
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+	gap: var(--space-2);
+}
+@media (min-width: 640px) {
+	.tx__filters {
+		grid-template-columns: repeat(4, minmax(0, 1fr));
+	}
+}
+@media (min-width: 1024px) {
+	.tx__filters {
+		display: flex;
+		flex-wrap: wrap;
+	}
+	.tx__filters > * {
+		width: 150px;
+	}
+}
+
+.tx__actions {
+	display: flex;
+	gap: var(--space-2);
+}
+.tx__actions > * {
+	flex: 1;
+}
+@media (min-width: 1024px) {
+	.tx__actions > * {
+		flex: none;
+	}
+}
+
+/* ── Card da lista ─────────────────────────────────────────────────────── */
+/* `.ga-card` da skill, igual ao card de últimas transações do dashboard. */
+.tx__list {
+	display: flex;
+	flex-direction: column;
+	gap: var(--space-4);
+	min-width: 0;
+	padding: var(--card-pad);
+	border: 1px solid var(--border-subtle);
+	border-radius: var(--radius-card);
+	background: var(--surface-card);
+	box-shadow: var(--shadow-xs);
+}
+
+.tx__listHead {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: var(--space-3);
+}
+.tx__label,
+.tx__total {
+	font: var(--type-label);
+	letter-spacing: var(--ls-label);
+	text-transform: uppercase;
+	color: var(--text-tertiary);
+}
+.tx__total {
+	font-variant-numeric: tabular-nums;
+}
+
+.tx__state {
+	padding: var(--space-4) 0;
+	text-align: center;
+	font: var(--type-small);
+	color: var(--text-tertiary);
+}
+.tx__state--error {
+	color: var(--feedback-danger);
+}
+
+.tx__items {
+	display: flex;
+	flex-direction: column;
+	gap: var(--space-2);
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}

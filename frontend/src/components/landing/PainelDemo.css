@@ -1,0 +1,230 @@
+/*
+ * Folha do painel de demonstração da landing. Fora do `.vue` por tamanho: eram 224 das
+ * 392 linhas do arquivo.
+ *
+ * Continua `scoped` — quem importa é `<style scoped src>`, que o compilador
+ * de SFC trata como se o conteúdo estivesse inline.
+ */
+
+.demo {
+	margin: 0;
+	display: flex;
+	flex-direction: column;
+	gap: var(--space-3);
+}
+
+.demo__janela {
+	overflow: hidden;
+	border: 1px solid var(--border-default);
+	border-radius: var(--radius-panel);
+	background: var(--surface-card);
+	box-shadow: var(--shadow-xl);
+}
+
+.demo__barra {
+	display: flex;
+	align-items: center;
+	gap: var(--space-3);
+	padding: var(--space-3) var(--space-4);
+	border-bottom: 1px solid var(--border-subtle);
+	background: var(--surface-sunken);
+}
+
+.demo__pontos {
+	display: inline-flex;
+	gap: var(--space-1-5);
+}
+
+.demo__pontos i {
+	width: 10px;
+	height: 10px;
+	border-radius: var(--radius-pill);
+	background: var(--border-strong);
+}
+
+.demo__endereco {
+	font: var(--type-caption);
+	color: var(--text-tertiary);
+}
+
+.demo__tela {
+	padding: var(--space-4);
+	background: var(--bg-app);
+}
+
+.demo__grade {
+	display: grid;
+	gap: var(--space-3);
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.demo__card {
+	display: flex;
+	flex-direction: column;
+	gap: var(--space-3);
+	padding: var(--card-pad-sm);
+	border: 1px solid var(--border-subtle);
+	border-radius: var(--radius-card);
+	background: var(--surface-card);
+}
+
+.demo__card--donut {
+	align-items: center;
+}
+
+.demo__rotulo {
+	margin: 0;
+	font: var(--type-label);
+	letter-spacing: var(--ls-label);
+	text-transform: uppercase;
+	color: var(--text-tertiary);
+}
+
+.demo__valor {
+	margin: 0;
+	font: var(--type-stat);
+	letter-spacing: var(--ls-heading);
+	color: var(--feedback-success);
+}
+
+.demo__quebra {
+	display: flex;
+	flex-direction: column;
+	gap: var(--space-1-5);
+	margin: 0;
+}
+
+.demo__quebraItem {
+	display: flex;
+	justify-content: space-between;
+	gap: var(--space-3);
+	font: var(--type-small);
+}
+
+.demo__quebraItem dt {
+	color: var(--text-secondary);
+}
+
+.demo__quebraItem dd {
+	margin: 0;
+	font-weight: var(--fw-medium);
+}
+
+.demo__mais {
+	color: var(--feedback-success);
+}
+
+.demo__menos {
+	color: var(--text-primary);
+}
+
+.demo__faturas,
+.demo__transacoes {
+	display: flex;
+	flex-direction: column;
+	gap: var(--space-2-5);
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.demo__fatura {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: var(--space-3);
+}
+
+.demo__faturaMes {
+	display: flex;
+	flex-direction: column;
+	font: var(--type-body-strong);
+	color: var(--text-primary);
+}
+
+.demo__faturaMes small {
+	font: var(--type-caption);
+	color: var(--text-tertiary);
+}
+
+.demo__faturaDireita {
+	display: flex;
+	align-items: center;
+	gap: var(--space-2);
+	font: var(--type-body-strong);
+}
+
+.demo__selo {
+	padding: 2px var(--space-2);
+	border-radius: var(--radius-pill);
+	font: var(--type-micro);
+	letter-spacing: var(--ls-label);
+	text-transform: uppercase;
+}
+
+.demo__selo--aberta {
+	background: var(--feedback-info-bg);
+	color: var(--feedback-info);
+}
+
+.demo__selo--paga {
+	background: var(--feedback-success-bg);
+	color: var(--feedback-success);
+}
+
+.demo__transacao {
+	display: flex;
+	align-items: center;
+	gap: var(--space-3);
+}
+
+.demo__ponto {
+	flex: none;
+	width: 8px;
+	height: 8px;
+	border-radius: var(--radius-pill);
+}
+
+.demo__transacaoTexto {
+	display: flex;
+	min-width: 0;
+	flex: 1;
+	flex-direction: column;
+}
+
+.demo__transacaoTexto strong {
+	font: var(--type-body-strong);
+	color: var(--text-primary);
+}
+
+.demo__transacaoTexto small {
+	overflow: hidden;
+	font: var(--type-caption);
+	color: var(--text-tertiary);
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+.demo__transacaoValor {
+	font: var(--type-body-strong);
+	color: var(--text-primary);
+	white-space: nowrap;
+}
+
+.demo__legenda {
+	font: var(--type-small);
+	color: var(--text-tertiary);
+	text-align: center;
+}
+
+@media (max-width: 760px) {
+	.demo__grade {
+		grid-template-columns: minmax(0, 1fr);
+	}
+
+	/* No celular, a lista longa é a primeira coisa a sair: o argumento é o
+	   saldo e a fatura, não o extrato. */
+	.demo__card--lista {
+		display: none;
+	}
+}

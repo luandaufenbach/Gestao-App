@@ -1,0 +1,231 @@
+/*
+ * Folha do card de faturas do painel. Fora do `.vue` por tamanho: eram 225 das
+ * 508 linhas do arquivo.
+ *
+ * Continua `scoped` — quem importa é `<style scoped src>`, que o compilador
+ * de SFC trata como se o conteúdo estivesse inline.
+ */
+
+.inv {
+	display: flex;
+	flex-direction: column;
+	gap: var(--space-4);
+	min-width: 0;
+	padding: var(--card-pad);
+	border: 1px solid var(--border-subtle);
+	border-radius: var(--radius-card);
+	background: var(--surface-card);
+	box-shadow: var(--shadow-xs);
+	color: var(--text-primary);
+}
+
+.inv__head {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: var(--space-3);
+}
+.inv__label {
+	font: var(--type-label);
+	letter-spacing: var(--ls-label);
+	text-transform: uppercase;
+	color: var(--text-tertiary);
+}
+
+/*
+ * Só a largura máxima fica aqui.
+ *
+ * O resto era uma caixa inventada em cima do `<select>` nativo: raio
+ * `--radius-sm` (6px, que é o raio de TAG no sistema, não de controle),
+ * `--space-1`/`--space-2` de respiro, texto em `--type-caption` e o foco
+ * copiado à mão. Nada disso era o `.ga-input`: o campo era o único controle
+ * de formulário do app fora do padrão mesmo FECHADO. Agora é o `GaSelect`, em
+ * `size="sm"` — a variante de 32px (`--control-sm`) que o `Select.jsx` da
+ * skill já prevê e que o `forms.css` já trazia copiada.
+ */
+.inv__select {
+	max-width: 50%;
+}
+.inv__cardName {
+	font: var(--fw-medium) var(--fs-caption) / 1.4 var(--font-ui);
+	color: var(--text-secondary);
+}
+
+.inv__empty,
+.inv__setup,
+.inv__error {
+	margin: 0;
+	font: var(--type-small);
+}
+.inv__empty {
+	padding: var(--space-6) 0;
+	text-align: center;
+	color: var(--text-tertiary);
+}
+.inv__setup {
+	display: flex;
+	flex-direction: column;
+	gap: var(--space-2);
+	padding: var(--space-4) 0;
+	color: var(--text-secondary);
+}
+.inv__setup p {
+	margin: 0;
+}
+.inv__setupHint {
+	font: var(--type-caption);
+	color: var(--text-tertiary);
+}
+.inv__error {
+	padding: var(--space-6) 0;
+	text-align: center;
+	color: var(--feedback-danger);
+}
+
+.inv__list {
+	display: flex;
+	flex-direction: column;
+	gap: var(--space-2);
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+/* Linha clicável, no padrão `.ga-task` da skill: raio 12 e fio que escurece no
+   hover, em vez de fundo cinza. */
+.inv__row {
+	display: block;
+	width: 100%;
+	padding: var(--space-2-5) var(--space-3);
+	border: 1px solid var(--border-subtle);
+	border-radius: 12px;
+	background: var(--surface-card);
+	text-align: left;
+	cursor: pointer;
+	transition:
+		border-color var(--dur-fast) var(--ease-out),
+		box-shadow var(--dur-fast) var(--ease-out);
+}
+.inv__row:hover {
+	border-color: var(--border-default);
+	box-shadow: var(--shadow-sm);
+}
+.inv__row:focus-visible {
+	outline: none;
+	border-color: var(--border-focus);
+	box-shadow: var(--ring-focus);
+}
+
+.inv__rowTop,
+.inv__rowBottom {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: var(--space-2);
+}
+.inv__rowBottom {
+	margin-top: var(--space-1);
+}
+
+.inv__month {
+	font: var(--type-body-strong);
+	color: var(--text-primary);
+	min-width: 0;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+.inv__month::first-letter {
+	text-transform: uppercase;
+}
+.inv__total {
+	font: var(--fw-semibold) var(--fs-body) / 1.45 var(--font-ui);
+	color: var(--text-primary);
+	font-variant-numeric: tabular-nums;
+	white-space: nowrap;
+}
+.inv__dates {
+	font: var(--type-caption);
+	color: var(--text-tertiary);
+}
+
+/* `.ga-badge--sm` da skill: pílula de 18px, 11px de texto. A caixa alta e o
+   tracking de +8% são a regra de micro-rótulo. */
+.inv__badge {
+	display: inline-flex;
+	align-items: center;
+	height: 18px;
+	padding: 0 var(--space-1-5);
+	flex-shrink: 0;
+	border-radius: var(--radius-pill);
+	font: var(--type-micro);
+	letter-spacing: var(--ls-label);
+	text-transform: uppercase;
+	white-space: nowrap;
+}
+/* ── Cor que comunica: um sinal por estado de fatura ───────────────────── */
+.inv__badge--aberta {
+	background: var(--feedback-info-bg);
+	color: var(--feedback-info);
+}
+.inv__badge--parcial {
+	background: var(--feedback-warning-bg);
+	color: var(--feedback-warning);
+}
+.inv__badge--paga {
+	background: var(--feedback-success-bg);
+	color: var(--feedback-success);
+}
+.inv__badge--vencida {
+	background: var(--feedback-danger-bg);
+	color: var(--feedback-danger);
+}
+.inv__badge--vazia {
+	background: var(--status-todo-bg);
+	color: var(--text-secondary);
+}
+
+.inv__progressWrap {
+	margin-top: var(--space-2);
+}
+/* `.ga-progress` da skill. */
+.inv__progress {
+	width: 100%;
+	height: 6px;
+	border-radius: var(--radius-pill);
+	background: var(--ink-100);
+	overflow: hidden;
+}
+/*
+ * O preenchimento fica laranja, igual ao selo "parcial": a barra só aparece
+ * nesse estado, e as duas marcas precisam dizer a mesma coisa. Era
+ * `bg-amber-400`.
+ */
+.inv__progressFill {
+	height: 100%;
+	border-radius: inherit;
+	background: var(--orange-500);
+	transition: width var(--dur-slow) var(--ease-out);
+}
+.inv__progressText {
+	margin: var(--space-1) 0 0;
+	font: var(--type-caption);
+	color: var(--text-tertiary);
+	font-variant-numeric: tabular-nums;
+}
+.inv__history {
+  align-self: center;
+  padding: var(--space-1) var(--space-2);
+  border: 0;
+  background: none;
+  font: var(--type-small);
+  color: var(--text-link);
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+.inv__history:focus-visible {
+  outline: none;
+  box-shadow: var(--ring-focus);
+  border-radius: var(--radius-xs);
+}

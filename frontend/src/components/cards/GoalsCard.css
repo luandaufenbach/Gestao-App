@@ -1,0 +1,287 @@
+/*
+ * Folha do card de metas do painel. Fora do `.vue` por tamanho: eram 281 das
+ * 502 linhas do arquivo.
+ *
+ * Continua `scoped` — quem importa é `<style scoped src>`, que o compilador
+ * de SFC trata como se o conteúdo estivesse inline.
+ */
+
+.goals {
+	display: flex;
+	flex-direction: column;
+	gap: var(--space-4);
+	min-width: 0;
+	padding: var(--card-pad);
+	border: 1px solid var(--border-subtle);
+	border-radius: var(--radius-card);
+	background: var(--surface-card);
+	box-shadow: var(--shadow-xs);
+	color: var(--text-primary);
+}
+@media (min-width: 768px) {
+	.goals {
+		height: 100%;
+	}
+}
+
+.goals__head {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: var(--space-3);
+}
+.goals__nav {
+	display: flex;
+	align-items: center;
+	gap: var(--space-1);
+}
+
+/*
+ * `.ga-iconbtn--soft.ga-iconbtn--circle` da skill.
+ *
+ * O desenho continua com 28px; no celular o `::after` estica a área clicável
+ * para os 44px que a skill exige, sem engordar o cabeçalho do card.
+ */
+.goals__arrow {
+	position: relative;
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	width: 28px;
+	height: 28px;
+	flex-shrink: 0;
+	border: 0;
+	border-radius: 50%;
+	background: var(--surface-sunken);
+	color: var(--text-secondary);
+	cursor: pointer;
+	transition:
+		background var(--dur-fast) var(--ease-out),
+		color var(--dur-fast) var(--ease-out),
+		transform var(--dur-fast) var(--ease-out);
+}
+.goals__arrow:hover {
+	background: var(--ink-100);
+	color: var(--text-primary);
+}
+.goals__arrow:active {
+	transform: scale(0.94);
+}
+.goals__arrow:focus-visible {
+	outline: none;
+	box-shadow: var(--ring-focus);
+}
+@media (max-width: 767px) {
+	.goals__arrow::after {
+		content: "";
+		position: absolute;
+		inset: -8px;
+	}
+}
+
+.goals__counter {
+	font: var(--type-label);
+	color: var(--text-tertiary);
+	font-variant-numeric: tabular-nums;
+}
+
+.goals__label {
+	font: var(--type-label);
+	letter-spacing: var(--ls-label);
+	text-transform: uppercase;
+	color: var(--text-tertiary);
+}
+
+.goals__slide {
+	display: flex;
+	flex-direction: column;
+	gap: var(--space-3);
+}
+.goals__fill {
+	display: flex;
+	flex-direction: column;
+	gap: var(--space-2);
+}
+@media (min-width: 768px) {
+	.goals__slide,
+	.goals__fill {
+		flex: 1;
+		min-height: 0;
+	}
+}
+
+.goals__total {
+	display: flex;
+	flex-direction: column;
+	gap: var(--space-1);
+}
+/*
+ * O total é um stat, não um sinal: tinta, 32px, Outfit 500 — `--type-stat` da
+ * skill. Era verde 30px em peso 700.
+ */
+.goals__totalValue {
+	margin: 0;
+	font: var(--type-stat);
+	letter-spacing: -0.02em;
+	color: var(--text-primary);
+	font-variant-numeric: tabular-nums;
+}
+/*
+ * A quebra do total guardado.
+ *
+ * Substituiu a dica que dizia "Disponível na sua reserva" sobre um número que
+ * inclui o comprometido com metas. Meta é etiqueta dentro da mesma reserva,
+ * não pote ao lado: quem somasse o total com a meta contava o mesmo dinheiro
+ * duas vezes.
+ */
+.goals__totalSplit {
+	display: flex;
+	flex-wrap: wrap;
+	gap: var(--space-1) var(--space-4);
+	margin: 0;
+	font: var(--type-small);
+	color: var(--text-tertiary);
+}
+.goals__totalSplit > div {
+	display: flex;
+	gap: var(--space-1);
+}
+.goals__totalSplit dd {
+	margin: 0;
+	color: var(--text-secondary);
+	font-variant-numeric: tabular-nums;
+}
+.goals__totalSplitValue--alerta {
+	color: var(--feedback-warning);
+}
+
+.goals__more {
+	display: inline-flex;
+	align-items: center;
+	gap: var(--space-1);
+	font: var(--type-body-strong);
+	color: var(--text-secondary);
+	text-decoration: none;
+	transition: color var(--dur-fast) var(--ease-out);
+}
+.goals__more:hover {
+	color: var(--text-link);
+}
+.goals__more:focus-visible {
+	outline: none;
+	border-radius: var(--radius-sm);
+	box-shadow: var(--ring-focus);
+}
+
+.goals__list {
+	display: flex;
+	flex-direction: column;
+	gap: var(--space-2);
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+@media (min-width: 768px) {
+	.goals__list {
+		flex: 1;
+		min-height: 0;
+		overflow: hidden;
+	}
+}
+
+.goals__deposit {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: var(--space-2);
+	padding: var(--space-2) var(--space-3);
+	border: 1px solid var(--border-subtle);
+	border-radius: 12px;
+}
+.goals__depositMeta {
+	min-width: 0;
+}
+.goals__depositName {
+	margin: 0;
+	font: var(--type-body-strong);
+	color: var(--text-primary);
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+.goals__depositDate {
+	margin: 0;
+	font: var(--type-caption);
+	color: var(--text-tertiary);
+}
+/* Cor que comunica: dinheiro indo para a reserva, igual à linha "Guardado" do
+   card de saldo do mês. */
+.goals__depositValue {
+	font: var(--fw-semibold) var(--fs-body) / 1.45 var(--font-ui);
+	color: var(--violet-600);
+	white-space: nowrap;
+	font-variant-numeric: tabular-nums;
+}
+
+.goals__goal {
+	display: flex;
+	flex-direction: column;
+	gap: var(--space-1-5);
+	padding: var(--space-2) var(--space-3);
+	border: 1px solid var(--border-subtle);
+	border-radius: 12px;
+}
+.goals__goalTop {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: var(--space-2);
+}
+.goals__goalName {
+	font: var(--type-body-strong);
+	color: var(--text-primary);
+	min-width: 0;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+.goals__goalPercent {
+	font: var(--type-caption);
+	color: var(--text-secondary);
+	white-space: nowrap;
+	font-variant-numeric: tabular-nums;
+}
+.goals__goalRange {
+	display: flex;
+	justify-content: space-between;
+	font: var(--type-caption);
+	color: var(--text-tertiary);
+	font-variant-numeric: tabular-nums;
+}
+
+/* `.ga-progress` da skill, 8px de altura como a barra que já existia. */
+.goals__bar {
+	width: 100%;
+	height: 8px;
+	border-radius: var(--radius-pill);
+	background: var(--ink-100);
+	overflow: hidden;
+}
+.goals__barFill {
+	height: 100%;
+	border-radius: inherit;
+	transition: width var(--dur-slow) var(--ease-out);
+}
+
+.goals__empty {
+	padding: var(--space-5) 0;
+	text-align: center;
+	font: var(--type-small);
+	color: var(--text-tertiary);
+}
+
+.goals__error {
+	margin: 0;
+	font: var(--type-caption);
+	color: var(--feedback-danger);
+}

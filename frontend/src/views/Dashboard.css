@@ -1,0 +1,159 @@
+/*
+ * Folha do painel. Fora do `.vue` por tamanho: eram 153 das
+ * 416 linhas do arquivo.
+ *
+ * Continua `scoped` — quem importa é `<style scoped src>`, que o compilador
+ * de SFC trata como se o conteúdo estivesse inline.
+ */
+
+/*
+ * A casca saiu: `min-height`, fundo, cor, `max-width`, `margin` e os dois
+ * `padding` com breakpoint eram iguais em cinco telas e agora moram no
+ * `AppShell`. O que sobra aqui é o conteúdo do dashboard.
+ */
+/*
+ * O `margin-bottom: var(--space-8)` que separava o cabeçalho da grade virou o
+ * `gap` daqui — mesmos 32px, agora no container, como nas outras telas.
+ */
+.dash {
+	display: flex;
+	flex-direction: column;
+	gap: var(--space-8);
+}
+
+.dash__head {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	justify-content: space-between;
+	gap: var(--space-3);
+}
+
+.dash__month {
+	display: flex;
+	align-items: center;
+	gap: var(--space-3);
+}
+
+/* `.ga-iconbtn--outline` da skill. */
+.dash__arrow {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	width: var(--control-md);
+	height: var(--control-md);
+	flex-shrink: 0;
+	border: 1px solid var(--border-default);
+	border-radius: var(--radius-md);
+	background: var(--surface-card);
+	color: var(--text-primary);
+	box-shadow: var(--shadow-xs);
+	cursor: pointer;
+	transition:
+		background var(--dur-fast) var(--ease-out),
+		border-color var(--dur-fast) var(--ease-out),
+		transform var(--dur-fast) var(--ease-out);
+}
+.dash__arrow:hover {
+	background: var(--surface-hover);
+	border-color: var(--border-strong);
+}
+.dash__arrow:active {
+	transform: scale(0.94);
+}
+.dash__arrow:focus-visible {
+	outline: none;
+	border-color: var(--border-focus);
+	box-shadow: var(--ring-focus);
+}
+/* Alvo mínimo de 44px no celular. Cabe: 44 + 112 + 44 + dois espaços de 12
+   somam 224 dos 343px da linha, e o botão de nova transação leva 44. */
+@media (max-width: 767px) {
+	.dash__arrow {
+		width: var(--hit-min);
+		height: var(--hit-min);
+	}
+}
+
+.dash__monthLabel {
+	min-width: 112px;
+	text-align: center;
+	font: var(--type-title);
+	letter-spacing: var(--ls-title);
+	color: var(--text-primary);
+}
+/*
+ * `::first-letter`, e não a classe `capitalize`: o rótulo é "novembro 2026" e
+ * `capitalize` maiusculiza CADA palavra. Com mês de duas palavras no futuro —
+ * ou com o ano escrito — viraria "Novembro De 2026".
+ */
+.dash__monthLabel::first-letter {
+	text-transform: uppercase;
+}
+@media (min-width: 640px) {
+	.dash__monthLabel {
+		min-width: 128px;
+	}
+}
+
+.dash__new {
+	margin-left: auto;
+}
+/*
+ * Abaixo de 640px o botão primário fica só com o ícone. `gap: 0` junto do
+ * `padding: 0`: sem zerar o gap, o espaço de 8px que separaria o ícone do
+ * rótulo continuaria contando no centro do botão e o "+" ficaria 4px à
+ * esquerda do meio.
+ */
+@media (max-width: 639px) {
+	.dash__newLabel {
+		display: none;
+	}
+	.dash__new {
+		gap: 0;
+		padding: 0;
+		min-width: var(--hit-min);
+	}
+}
+
+.dash__grid {
+	display: grid;
+	grid-template-columns: 1fr;
+	gap: var(--space-6);
+}
+@media (min-width: 1280px) {
+	.dash__grid {
+		grid-template-columns: repeat(4, minmax(0, 1fr));
+	}
+	.dash__col {
+		grid-column: span 3;
+	}
+}
+
+.dash__col {
+	display: flex;
+	flex-direction: column;
+	gap: var(--space-6);
+	min-width: 0;
+}
+
+.dash__stats,
+.dash__pair {
+	display: grid;
+	grid-template-columns: 1fr;
+	gap: var(--grid-gap);
+}
+@media (min-width: 768px) {
+	.dash__stats {
+		grid-template-columns: repeat(3, minmax(0, 1fr));
+	}
+	.dash__pair {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+		align-items: stretch;
+	}
+}
+
+.dash__side {
+	align-self: start;
+	min-width: 0;
+}

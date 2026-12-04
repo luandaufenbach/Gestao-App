@@ -1,0 +1,197 @@
+/*
+ * Folha da linha de lançamento. Fora do `.vue` por tamanho: eram 191 das
+ * 376 linhas do arquivo.
+ *
+ * Continua `scoped` — quem importa é `<style scoped src>`, que o compilador
+ * de SFC trata como se o conteúdo estivesse inline.
+ */
+
+/* `.ga-task--stacked` da skill: raio 12, fio que escurece no hover. */
+.trow {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: var(--space-3);
+	min-height: var(--row-height);
+	padding: var(--space-2-5) var(--space-3);
+	border: 1px solid var(--border-subtle);
+	border-radius: 12px;
+	background: var(--surface-card);
+	transition:
+		border-color var(--dur-fast) var(--ease-out),
+		box-shadow var(--dur-fast) var(--ease-out);
+}
+.trow:hover {
+	border-color: var(--border-default);
+	box-shadow: var(--shadow-sm);
+}
+
+.trow__main {
+	display: flex;
+	align-items: center;
+	gap: var(--space-3);
+	min-width: 0;
+}
+
+/* Quadradinho tingido do padrão `.ga-stat__icon`, redondo como já era. */
+.trow__tile {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	width: 32px;
+	height: 32px;
+	flex-shrink: 0;
+	border-radius: 50%;
+}
+.trow__flip {
+	transform: rotate(180deg);
+}
+
+/* ── Cor que comunica: a natureza do movimento ─────────────────────────── */
+.trow__tile--in {
+	background: var(--green-50);
+	color: var(--green-600);
+}
+.trow__tile--out {
+	background: var(--red-50);
+	color: var(--red-600);
+}
+.trow__tile--card {
+	background: var(--orange-50);
+	color: var(--orange-700);
+}
+.trow__tile--saved {
+	background: var(--violet-50);
+	color: var(--violet-600);
+}
+.trow__tile--withdrawn {
+	background: var(--sky-50);
+	color: var(--sky-600);
+}
+.trow__tile--neutral {
+	background: var(--surface-sunken);
+	color: var(--text-tertiary);
+}
+
+.trow__text {
+	min-width: 0;
+}
+/*
+ * ALTURA INTEIRA, DE PROPÓSITO — não é capricho tipográfico.
+ *
+ * `useFitToHeight` decide quantas linhas cabem no card dividindo a altura
+ * disponível pela altura da PRIMEIRA linha, lida com `offsetHeight`, que é
+ * arredondado para inteiro. Com as entrelinhas relativas do sistema
+ * (14 × 1,45 + 12 × 1,4) a linha media 58,7px e o `offsetHeight` devolvia 59:
+ * um pixel a mais do que o passo real. A cada medição a conta perdia uma
+ * linha — 5, 4, 3, 2 — até o card mostrar UMA transação só no celular, onde
+ * a altura do container vem do próprio conteúdo e a medição se realimenta.
+ *
+ * Com 20px e 16px a linha fecha em 58px cravados (20 de padding + 36 de
+ * texto + 2 de borda), `offsetHeight` bate com o passo real e a conta fica
+ * estável. Os tamanhos de fonte continuam os do sistema; só a entrelinha é
+ * declarada em pixel.
+ */
+.trow__desc {
+	margin: 0;
+	font: var(--fw-medium) var(--fs-body) / 20px var(--font-ui);
+	color: var(--text-primary);
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+.trow__meta {
+	margin: 0;
+	font: var(--fw-regular) var(--fs-caption) / 16px var(--font-ui);
+	color: var(--text-tertiary);
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+/*
+ * O contador de parcela era `text-blue-600`: destaque, não sinal — não diz
+ * entrada nem saída, diz "esta compra tem continuação". Destaque no sistema é
+ * cobalt.
+ */
+.trow__installment {
+	margin-left: var(--space-1);
+	font-weight: var(--fw-semibold);
+	color: var(--text-brand);
+	font-variant-numeric: tabular-nums;
+}
+
+.trow__end {
+	display: flex;
+	align-items: center;
+	gap: var(--space-2);
+	flex-shrink: 0;
+}
+
+/* ── O par que carrega o significado central da lista ──────────────────── */
+.trow__amount {
+	font: var(--fw-semibold) var(--fs-body) / 1.45 var(--font-ui);
+	font-variant-numeric: tabular-nums;
+	white-space: nowrap;
+}
+.trow__amount--in {
+	color: var(--feedback-success);
+}
+.trow__amount--out {
+	color: var(--feedback-danger);
+}
+
+.trow__actions {
+	display: flex;
+	align-items: center;
+}
+
+/*
+ * `.ga-iconbtn--ghost` da skill, no tamanho de linha densa.
+ *
+ * ALVO DE TOQUE: o desenho tem 32px, e o `::after` estica a área clicável
+ * para os 44px de altura que a skill exige no celular, sem ocupar espaço no
+ * layout. A largura fica nos 32: são DOIS botões lado a lado numa linha de
+ * 302px, e levar os dois a 44 de largura espremeria a descrição da transação
+ * de 52px para 28px — medido. O espaço para isso aparece quando a segunda
+ * metade da etapa trouxer o padrão de linha do celular.
+ */
+.trow__action {
+	position: relative;
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	width: 32px;
+	height: 32px;
+	flex-shrink: 0;
+	border: 0;
+	border-radius: var(--radius-md);
+	background: transparent;
+	color: var(--text-tertiary);
+	cursor: pointer;
+	transition:
+		background var(--dur-fast) var(--ease-out),
+		color var(--dur-fast) var(--ease-out),
+		transform var(--dur-fast) var(--ease-out);
+}
+.trow__action:hover {
+	background: var(--surface-sunken);
+	color: var(--text-primary);
+}
+.trow__action:active {
+	transform: scale(0.94);
+}
+.trow__action--danger:hover {
+	background: var(--feedback-danger-bg);
+	color: var(--feedback-danger);
+}
+.trow__action:focus-visible {
+	outline: none;
+	box-shadow: var(--ring-focus);
+}
+@media (max-width: 767px) {
+	.trow__action::after {
+		content: "";
+		position: absolute;
+		inset: -6px 0;
+	}
+}
