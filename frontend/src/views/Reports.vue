@@ -115,21 +115,11 @@
             mesma escala, isolar uma das duas é o jeito de ler o mês em que a
             despesa encostou na receita.
           -->
-          <div class="gx-card__legend">
-            <div class="gx-legend">
-              <button
-                v-for="item in evolutionSeries"
-                :key="item.key"
-                type="button"
-                class="gx-legend__item"
-                :aria-pressed="!evolutionHidden.includes(item.key)"
-                @click="toggle(evolutionHidden, item.key)"
-              >
-                <span class="gx-legend__sw" :style="{ '--c': item.color }"></span>
-                <span class="gx-legend__label">{{ item.label }}</span>
-              </button>
-            </div>
-          </div>
+          <SeriesLegend
+            :series="evolutionSeries"
+            :hidden="evolutionHidden"
+            @toggle="toggle(evolutionHidden, $event)"
+          />
 
           <div class="gx-card__body">
             <GxColumnChart
@@ -155,23 +145,12 @@
           <template v-if="chartCategories.length">
             <!-- Esta legenda carrega também o total da janela de cada
                  categoria, que o gráfico não mostra — é o `gx-legend__val`. -->
-            <div class="gx-card__legend">
-              <div class="gx-legend">
-                <button
-                  v-for="item in categorySeries"
-                  :key="item.key"
-                  type="button"
-                  class="gx-legend__item"
-                  :aria-pressed="!categoryHidden.includes(item.key)"
-                  @click="toggle(categoryHidden, item.key)"
-                >
-                  <!-- A cor é da categoria, escolhida pelo usuário: é dado. -->
-                  <span class="gx-legend__sw" :style="{ '--c': item.color }"></span>
-                  <span class="gx-legend__label">{{ item.label }}</span>
-                  <span class="gx-legend__val">{{ formatCurrency(item.totalInCents) }}</span>
-                </button>
-              </div>
-            </div>
+            <SeriesLegend
+              :series="categorySeries"
+              :hidden="categoryHidden"
+              show-total
+              @toggle="toggle(categoryHidden, $event)"
+            />
 
             <div class="gx-card__body">
               <GxColumnChart
@@ -292,14 +271,16 @@
  * categoria cadastrada pelo usuário, e é isso que casa a faixa da barra com a
  * bolinha da legenda.
  */
-import { ref, computed, onMounted } from "vue";
+import { ref, onMounted } from "vue";
 import GaIcon from "@/design-system/components/GaIcon.vue";
 import GaNote from "@/design-system/components/GaNote.vue";
 import GxColumnChart from "@/design-system/graficos/GxColumnChart.vue";
 import NewTransactionalModal from "../components/NewTransactionalModal.vue";
 import PaywallNotice from "../components/PaywallNotice.vue";
+import SeriesLegend from "../components/reports/SeriesLegend.vue";
 import { useFormatters } from "../services/useFormatters";
 import { useReports, REPORT_WINDOWS } from "../services/useReports";
+import { useReportsView } from "../services/useReportsView";
 import { definePageAction } from "../stores/pageAction";
 
 const { formatCurrency, formatCompactCurrency } = useFormatters();
@@ -318,6 +299,24 @@ const {
   setMonths,
 } = useReports();
 
+const {
+  currentMonth,
+  evolutionSummary,
+  categoriesSummary,
+  evolutionRows,
+  evolutionSeries,
+  categorySeries,
+  categoryRows,
+  evolutionHidden,
+  categoryHidden,
+  toggle,
+  barPercent,
+  resultClass,
+  deltaClass,
+  deltaLabel,
+  summaryLine,
+} = useReportsView({ series, chartCategories, peakExpenseInCents });
+
 /** Modal de "Nova transação", aberto só pelo FAB da barra inferior. */
 const showNewTransaction = ref(false);
 
@@ -331,505 +330,8 @@ function handleTransactionCreated() {
   load();
 }
 
-/**
- * Mês corrente em UTC, no formato do campo `month` da resposta.
- *
- * Em UTC pelo motivo de sempre: no fuso local todo dia 1º cai no mês anterior
- * e a marca "(mês atual)" iria para a linha errada.
- */
-const currentMonth = computed(() => {
-  const now = new Date();
-  return `${now.getUTCFullYear()}-${String(now.getUTCMonth() + 1).padStart(2, "0")}`;
-});
-
-/**
- * Rótulo curto do eixo: "nov/26".
- *
- * O `label` que vem do backend é "novembro de 2026" — doze desses no eixo não
- * cabem em 375px de jeito nenhum. Mesmo abreviado, o `GxColumnChart` desenha um
- * rótulo a cada dois no celular quando a janela passa de seis meses.
- */
-const MONTH_ABBR = [
-  "jan",
-  "fev",
-  "mar",
-  "abr",
-  "mai",
-  "jun",
-  "jul",
-  "ago",
-  "set",
-  "out",
-  "nov",
-  "dez",
-];
-
-function shortLabel(month) {
-  const [year, monthNumber] = String(month).split("-");
-  return `${MONTH_ABBR[Number(monthNumber) - 1] ?? month}/${year.slice(2)}`;
-}
-
-/* O rótulo do eixo agora vai dentro de cada linha de dados, em `label` — o
-   `GxColumnChart` lê do próprio dado, não de uma lista paralela. */
-
-const evolutionSummary = computed(() =>
-  series.value
-    .map(
-      (item) =>
-        `${item.label}: receita ${formatCurrency(item.incomeInCents)}, despesa ${formatCurrency(
-          item.expenseInCents
-        )}, resultado ${formatCurrency(item.netResultInCents)}`
-    )
-    .join(". ")
-);
-
-const categoriesSummary = computed(() =>
-  chartCategories.value
-    .map((item) => `${item.category}: ${formatCurrency(item.totalInCents)} no período`)
-    .join(", ")
-);
-
-/**
- * ── Formatação dos eixos ──────────────────────────────────────────────────
- *
- * Os formatos nomeados do `chartCore` (`currency`, `currencyCompact`) esperam
- * REAIS, e aqui tudo trafega em centavos. Por isso vão funções: a divisão por
- * 100 continua acontecendo num lugar só, no `useFormatters`.
- *
- * O eixo usa o compacto e o tooltip o valor cheio — o `GxColumnChart` aceita
- * um formato por série justamente para isso.
- */
-const evolutionRows = computed(() =>
-  series.value.map((item) => ({
-    label: shortLabel(item.month),
-    receita: item.incomeInCents,
-    despesa: item.expenseInCents,
-  }))
-);
-
-/**
- * Verde e vermelho aqui significam BOM e RUIM, não direção — é a regra de
- * cores semânticas da skill. Receita que entra é positiva, despesa é negativa,
- * e por isso os tokens são `--chart-positive` e `--chart-negative`, e não duas
- * cores da paleta categórica.
- */
-const evolutionSeries = [
-  { key: "receita", label: "Receita", color: "var(--chart-positive)", format: formatCurrency },
-  { key: "despesa", label: "Despesa", color: "var(--chart-negative)", format: formatCurrency },
-];
-
-/**
- * Comparativo por categoria, EMPILHADO: a altura da coluna é a despesa total
- * do mês, e cada faixa é uma categoria. Lado a lado, doze meses × seis
- * categorias dariam 72 barras de dois pixels em 375px.
- *
- * As chaves são posicionais (`c0`, `c1`…) porque o nome da categoria pode
- * conter qualquer coisa e viraria chave de objeto frágil.
- */
-const categorySeries = computed(() =>
-  chartCategories.value.map((item, index) => ({
-    key: `c${index}`,
-    label: item.category,
-    // Cor da categoria, escolhida pelo usuário: é dado, não token da paleta.
-    color: item.color,
-    format: formatCurrency,
-    // Só a legenda usa: é o total da categoria na janela inteira, que o
-    // gráfico não mostra porque lá cada faixa é de um mês.
-    totalInCents: item.totalInCents,
-  }))
-);
-
-/**
- * Séries escondidas pela legenda, uma lista por gráfico.
- *
- * Ficam aqui e não dentro do `GxColumnChart` porque a legenda é da TELA — o
- * componente recebe `hidden` e desenha o que sobrou, sem saber quem clicou.
- * É o mesmo contrato do `ColumnChart` da skill.
- */
-const evolutionHidden = ref([]);
-const categoryHidden = ref([]);
-
-/**
- * Recebe o ARRAY, não o ref: no template o ref já chega desembrulhado, e
- * `list.value` seria `undefined`. Mutar o array direto é reativo, porque o
- * `ref` embrulha o conteúdo também.
- */
-function toggle(list, key) {
-  const index = list.indexOf(key);
-  if (index >= 0) list.splice(index, 1);
-  else list.push(key);
-}
-
-const categoryRows = computed(() =>
-  series.value.map((item, monthIndex) => {
-    const row = { label: shortLabel(item.month) };
-
-    // `monthlyInCents` já vem alinhado posição por posição com a série, então
-    // o índice do mês serve direto, sem procurar por chave.
-    chartCategories.value.forEach((category, index) => {
-      row[`c${index}`] = category.monthlyInCents[monthIndex] ?? 0;
-    });
-
-    return row;
-  })
-);
-
-/** Largura da barra do mês, de 0 a 100, relativa ao mês de maior despesa. */
-function barPercent(item) {
-  const expense = item?.expenseInCents ?? 0;
-  if (peakExpenseInCents.value <= 0 || expense <= 0) return 0;
-
-  // Piso de 2%: sem ele, um mês pequeno ao lado de um mês muito grande
-  // arredonda para largura zero, visualmente igual a "não gastei nada".
-  return Math.max(2, Math.round((expense / peakExpenseInCents.value) * 100));
-}
-
-const resultClass = (value) => (value > 0 ? "rep__value--up" : value < 0 ? "rep__value--down" : "");
-
-/** Gasto que subiu é ruim; gasto que caiu é bom. */
-const deltaClass = (value) =>
-  value > 0 ? "rep__delta--worse" : value < 0 ? "rep__delta--better" : "rep__delta--flat";
-
-/**
- * Rótulo da variação da despesa.
- *
- * O percentual vem `null` quando o mês anterior foi zero — não existe
- * percentual a partir de zero. Nesse caso mostramos o valor, que é o dado que
- * existe, em vez de um "+100%" inventado.
- */
-function deltaLabel(change) {
-  const value = change?.expenseInCents ?? 0;
-
-  if (value === 0) return "sem mudança";
-
-  const signal = value > 0 ? "+" : "−";
-  const percent = change?.expensePercent;
-
-  if (percent === null || percent === undefined) {
-    return `${signal}${formatCurrency(Math.abs(value))}`;
-  }
-
-  return `${signal}${Math.abs(percent).toLocaleString("pt-BR", { maximumFractionDigits: 1 })}%`;
-}
-
-/** Resumo miúdo da linha: de onde veio o número daquele mês. */
-function summaryLine(item) {
-  const parts = [`receita ${formatCurrency(item.incomeInCents)}`];
-
-  if (item.creditExpenseInCents > 0) {
-    parts.push(`crédito ${formatCurrency(item.creditExpenseInCents)}`);
-  }
-  if (item.debitExpenseInCents > 0) {
-    parts.push(`débito ${formatCurrency(item.debitExpenseInCents)}`);
-  }
-
-  parts.push(`resultado ${formatCurrency(item.netResultInCents)}`);
-
-  return parts.join(" · ");
-}
 
 onMounted(load);
 </script>
 
-<style scoped>
-/*
- * Tela nova, já no design system gestaoApp: os tokens, os cards e o ritmo
- * vieram da Projeção, que é a vizinha mais próxima — mesma casca (`AppShell`),
- * mesmo cabeçalho, mesmo card de total, mesma barra de proporção.
- */
-.rep {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-6);
-}
-
-/* ── Cabeçalho e seletor de janela ─────────────────────────────────────── */
-.rep__head {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-4);
-}
-@media (min-width: 768px) {
-  .rep__head {
-    flex-direction: row;
-    align-items: flex-start;
-    justify-content: space-between;
-    gap: var(--space-6);
-  }
-}
-
-.rep__headText {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-1);
-}
-.rep__title {
-  font: var(--type-page-title);
-  letter-spacing: var(--ls-heading);
-}
-.rep__subtitle {
-  font: var(--type-small);
-  color: var(--text-secondary);
-}
-
-/* Controle segmentado. Em 375px os três botões dividem a largura inteira. */
-.rep__windows {
-  display: flex;
-  flex-shrink: 0;
-  gap: var(--space-1);
-  padding: var(--space-1);
-  border: 1px solid var(--border-subtle);
-  border-radius: var(--radius-pill);
-  background: var(--surface-card);
-}
-.rep__window {
-  flex: 1;
-  /* 36px de alvo mínimo; com o padding do grupo a linha passa dos 44. */
-  min-height: 36px;
-  padding: 0 var(--space-3);
-  border: 0;
-  border-radius: var(--radius-pill);
-  background: transparent;
-  color: var(--text-secondary);
-  font: var(--type-small);
-  white-space: nowrap;
-  cursor: pointer;
-  transition:
-    background var(--dur-fast) var(--ease-out),
-    color var(--dur-fast) var(--ease-out);
-}
-.rep__window:hover {
-  background: var(--surface-hover);
-}
-.rep__window:focus-visible {
-  outline: none;
-  box-shadow: var(--ring-focus);
-}
-.rep__window--active {
-  background: var(--brand-primary);
-  color: var(--text-on-brand);
-  font-weight: var(--fw-medium);
-}
-.rep__window--active:hover {
-  background: var(--brand-primary-hover);
-}
-
-.rep__state {
-  padding: var(--space-10) 0;
-  text-align: center;
-  font: var(--type-small);
-  color: var(--text-tertiary);
-}
-.rep__state--error {
-  color: var(--feedback-danger);
-}
-
-/* ── Cards ─────────────────────────────────────────────────────────────── */
-.rep__total,
-.rep__empty,
-.rep__card {
-  padding: var(--card-pad);
-  border: 1px solid var(--border-subtle);
-  border-radius: var(--radius-card);
-  background: var(--surface-card);
-  box-shadow: var(--shadow-xs);
-}
-.rep__total {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-3);
-}
-.rep__card {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-4);
-  /* Sem isto, o gráfico alarga o card no celular em vez de caber nele. */
-  min-width: 0;
-}
-
-.rep__totalHead,
-.rep__cardHead {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: var(--space-3);
-}
-.rep__label {
-  font: var(--type-label);
-  letter-spacing: var(--ls-label);
-  text-transform: uppercase;
-  color: var(--text-tertiary);
-}
-/* Quadradinho tingido do padrão `.ga-stat__icon`. */
-.rep__labelIcon {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 28px;
-  height: 28px;
-  flex-shrink: 0;
-  border-radius: var(--radius-sm);
-  background: var(--brand-primary-soft);
-  color: var(--brand-primary);
-}
-
-.rep__totalValue {
-  font: var(--fw-medium) 28px / 1 var(--font-display);
-  letter-spacing: -0.02em;
-  font-variant-numeric: tabular-nums;
-}
-/* Resultado é o único número da tela que tem sinal: sobrou ou faltou. */
-.rep__value--up {
-  color: var(--feedback-success);
-}
-.rep__value--down {
-  color: var(--feedback-danger);
-}
-.rep__totalCaption {
-  font: var(--type-caption);
-  color: var(--text-tertiary);
-}
-
-.rep__lines {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-0-5);
-  font: var(--type-caption);
-  color: var(--text-secondary);
-}
-.rep__line {
-  display: flex;
-  justify-content: space-between;
-  gap: var(--space-3);
-}
-.rep__line dd {
-  font-weight: var(--fw-medium);
-  font-variant-numeric: tabular-nums;
-}
-
-/* ── Estado vazio ──────────────────────────────────────────────────────── */
-.rep__empty {
-  padding: var(--space-8) var(--card-pad);
-  text-align: center;
-}
-.rep__emptyTitle {
-  font: var(--type-body-strong);
-  color: var(--text-primary);
-}
-.rep__emptyText {
-  max-width: 44ch;
-  margin: var(--space-2) auto 0;
-  font: var(--type-small);
-  color: var(--text-tertiary);
-}
-
-/*
- * As legendas dos dois gráficos agora são as do sistema (`gx-legend`), que
- * vêm de `graficos/charts.css` e já tratam o estado clicado com
- * `aria-pressed`. As classes `.rep__legend*`, `.rep__swatch*` e `.rep__dot`
- * que existiam aqui saíram junto com a marcação que as usava.
- *
- * A altura do gráfico mora no `GxColumnChart` (240px, prop `height`) e a
- * largura ele mede sozinho com ResizeObserver.
- */
-
-/* ── Variação mês a mês ────────────────────────────────────────────────── */
-.rep__months {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-4);
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-.rep__monthTop {
-  display: flex;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: var(--space-3);
-}
-.rep__monthLabel {
-  min-width: 0;
-  font: var(--type-body-strong);
-  color: var(--text-primary);
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
-/* `::first-letter` e não `capitalize`: o rótulo é "novembro de 2026", e
-   `capitalize` maiusculiza cada palavra — viraria "Novembro De 2026". */
-.rep__monthLabel::first-letter {
-  text-transform: uppercase;
-}
-.rep__currentTag {
-  font: var(--type-caption);
-  color: var(--text-tertiary);
-}
-
-.rep__monthEnd {
-  display: flex;
-  flex-shrink: 0;
-  align-items: baseline;
-  gap: var(--space-2);
-}
-.rep__monthValue {
-  font: var(--fw-semibold) var(--fs-body-lg) / 1.3 var(--font-ui);
-  color: var(--text-primary);
-  font-variant-numeric: tabular-nums;
-}
-/* Zero continua sendo informação, só não é o assunto. */
-.rep__monthValue--zero {
-  color: var(--text-tertiary);
-}
-
-/* `.ga-badge--sm` da skill. */
-.rep__delta {
-  display: inline-flex;
-  align-items: center;
-  height: 18px;
-  padding: 0 var(--space-1-5);
-  border-radius: var(--radius-pill);
-  font: var(--type-micro);
-  letter-spacing: var(--ls-label);
-  white-space: nowrap;
-}
-.rep__delta--worse {
-  background: var(--feedback-danger-bg);
-  color: var(--feedback-danger);
-}
-.rep__delta--better {
-  background: var(--feedback-success-bg);
-  color: var(--feedback-success);
-}
-.rep__delta--flat {
-  background: var(--status-todo-bg);
-  color: var(--text-tertiary);
-}
-
-/* `.ga-progress` da skill, na cor do gasto. */
-.rep__bar {
-  width: 100%;
-  height: 8px;
-  margin-top: var(--space-2);
-  border-radius: var(--radius-pill);
-  background: var(--ink-100);
-  overflow: hidden;
-}
-.rep__barFill {
-  height: 100%;
-  border-radius: inherit;
-  background: var(--red-500);
-  transition: width var(--dur-slow) var(--ease-out);
-}
-
-.rep__monthSummary {
-  margin-top: var(--space-1-5);
-  font: var(--type-caption);
-  color: var(--text-tertiary);
-}
-
-.rep__nothing {
-  font: var(--type-small);
-  color: var(--text-tertiary);
-}
-</style>
+<style scoped src="./Reports.css"></style>
