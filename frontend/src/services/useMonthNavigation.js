@@ -16,6 +16,41 @@ export const MONTH_NAMES = [
 ];
 
 /**
+ * Os mesmos doze meses, abreviados, para o eixo dos gráficos.
+ *
+ * O `label` que vem do backend é "novembro de 2026", e doze desses no eixo não
+ * cabem em 375px de jeito nenhum.
+ *
+ * Derivado de MONTH_NAMES em vez de escrito à mão: uma segunda lista de doze
+ * strings é uma segunda lista para alguém errar.
+ *
+ * Mora aqui, e não na tela, porque relatórios e projeção carregavam cópias
+ * idênticas desta lista e da função abaixo. Abreviação de mês que diverge
+ * entre duas telas do mesmo app é o defeito que ninguém reporta e todo mundo
+ * estranha.
+ */
+export const MONTH_ABBR = MONTH_NAMES.map((nome) => nome.slice(0, 3));
+
+/** Rótulo curto do eixo a partir de "AAAA-MM": "nov/26". */
+export function shortMonthLabel(month) {
+	const [year, monthNumber] = String(month).split("-");
+
+	return `${MONTH_ABBR[Number(monthNumber) - 1] ?? month}/${year.slice(2)}`;
+}
+
+/**
+ * O mês corrente como "AAAA-MM", em UTC.
+ *
+ * Em UTC pelo motivo de sempre: no fuso local todo dia 1º cai no mês anterior,
+ * e a marca "(mês atual)" iria para a linha errada.
+ */
+export function currentMonthUtc() {
+	const now = new Date();
+
+	return `${now.getUTCFullYear()}-${String(now.getUTCMonth() + 1).padStart(2, "0")}`;
+}
+
+/**
  * Navegação de mês/ano.
  *
  * MUDANÇA (A5): o callback `onChange` foi removido. Ele existia para o

@@ -271,7 +271,7 @@
  * categoria cadastrada pelo usuário, e é isso que casa a faixa da barra com a
  * bolinha da legenda.
  */
-import { ref, onMounted } from "vue";
+import { onMounted } from "vue";
 import GaIcon from "@/design-system/components/GaIcon.vue";
 import GaNote from "@/design-system/components/GaNote.vue";
 import GxColumnChart from "@/design-system/graficos/GxColumnChart.vue";
@@ -281,7 +281,7 @@ import SeriesLegend from "../components/reports/SeriesLegend.vue";
 import { useFormatters } from "../services/useFormatters";
 import { useReports, REPORT_WINDOWS } from "../services/useReports";
 import { useReportsView } from "../services/useReportsView";
-import { definePageAction } from "../stores/pageAction";
+import { useNewTransactionAction } from "../stores/pageAction";
 
 const { formatCurrency, formatCompactCurrency } = useFormatters();
 
@@ -317,18 +317,7 @@ const {
   summaryLine,
 } = useReportsView({ series, chartCategories, peakExpenseInCents });
 
-/** Modal de "Nova transação", aberto só pelo FAB da barra inferior. */
-const showNewTransaction = ref(false);
-
-definePageAction({
-  label: "Nova transação",
-  run: () => (showNewTransaction.value = true),
-});
-
-function handleTransactionCreated() {
-  showNewTransaction.value = false;
-  load();
-}
+const { showNewTransaction, handleTransactionCreated } = useNewTransactionAction(load);
 
 
 onMounted(load);

@@ -55,3 +55,28 @@ export function definePageAction(action) {
 export function usePageAction() {
 	return { pageAction };
 }
+
+/**
+ * A ação de FAB mais comum: abrir o modal de "Nova transação" e reler a tela
+ * depois que uma for criada.
+ *
+ * Existe porque `Reports.vue` e `Projection.vue` carregavam este bloco letra
+ * por letra — o ref, o registro da ação e o handler. Duas cópias do mesmo fio
+ * entre o FAB e o `load()` divergem na primeira vez que alguém mexer em uma
+ * só, e o sintoma seria a tela mostrar o número velho depois de criar um
+ * lançamento: parece defeito de backend, e não é.
+ *
+ * Recebe o `load` da tela porque é a tela que sabe o que precisa ser relido.
+ */
+export function useNewTransactionAction(reload) {
+	const showNewTransaction = ref(false);
+
+	definePageAction({ label: "Nova transação", run: () => (showNewTransaction.value = true) });
+
+	function handleTransactionCreated() {
+		showNewTransaction.value = false;
+		reload();
+	}
+
+	return { showNewTransaction, handleTransactionCreated };
+}

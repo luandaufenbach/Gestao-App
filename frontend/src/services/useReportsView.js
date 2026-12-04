@@ -1,5 +1,6 @@
 import { ref, computed } from "vue";
 import { useFormatters } from "./useFormatters";
+import { currentMonthUtc, shortMonthLabel } from "./useMonthNavigation";
 
 /**
  * O recorte dos dados do relatório para o que a tela desenha.
@@ -24,43 +25,8 @@ import { useFormatters } from "./useFormatters";
 export function useReportsView({ series, chartCategories, peakExpenseInCents }) {
 	const { formatCurrency } = useFormatters();
 
-	/**
-	 * Mês corrente em UTC, no formato do campo `month` da resposta.
-	 *
-	 * Em UTC pelo motivo de sempre: no fuso local todo dia 1º cai no mês anterior
-	 * e a marca "(mês atual)" iria para a linha errada.
-	 */
-	const currentMonth = computed(() => {
-		const now = new Date();
-		return `${now.getUTCFullYear()}-${String(now.getUTCMonth() + 1).padStart(2, "0")}`;
-	});
-
-	/**
-	 * Rótulo curto do eixo: "nov/26".
-	 *
-	 * O `label` que vem do backend é "novembro de 2026" — doze desses no eixo não
-	 * cabem em 375px de jeito nenhum. Mesmo abreviado, o `GxColumnChart` desenha um
-	 * rótulo a cada dois no celular quando a janela passa de seis meses.
-	 */
-	const MONTH_ABBR = [
-		"jan",
-		"fev",
-		"mar",
-		"abr",
-		"mai",
-		"jun",
-		"jul",
-		"ago",
-		"set",
-		"out",
-		"nov",
-		"dez",
-	];
-
-	function shortLabel(month) {
-		const [year, monthNumber] = String(month).split("-");
-		return `${MONTH_ABBR[Number(monthNumber) - 1] ?? month}/${year.slice(2)}`;
-	}
+	/** Mês corrente em UTC, para a marca "(mês atual)" cair na linha certa. */
+	const currentMonth = computed(currentMonthUtc);
 
 	/* O rótulo do eixo agora vai dentro de cada linha de dados, em `label` — o
 		 `GxColumnChart` lê do próprio dado, não de uma lista paralela. */
@@ -94,7 +60,7 @@ export function useReportsView({ series, chartCategories, peakExpenseInCents }) 
 	 */
 	const evolutionRows = computed(() =>
 		series.value.map((item) => ({
-			label: shortLabel(item.month),
+			label: shortMonthLabel(item.month),
 			receita: item.incomeInCents,
 			despesa: item.expenseInCents,
 		}))
@@ -155,7 +121,7 @@ export function useReportsView({ series, chartCategories, peakExpenseInCents }) 
 
 	const categoryRows = computed(() =>
 		series.value.map((item, monthIndex) => {
-			const row = { label: shortLabel(item.month) };
+			const row = { label: shortMonthLabel(item.month) };
 
 			// `monthlyInCents` já vem alinhado posição por posição com a série, então
 			// o índice do mês serve direto, sem procurar por chave.
