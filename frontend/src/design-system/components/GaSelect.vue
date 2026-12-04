@@ -54,9 +54,10 @@
  * emissão só acontece quando o valor muda de fato — nenhum `watch` de tela
  * dispara por escolher de novo a opção que já estava marcada.
  */
-import { computed, nextTick, onBeforeUnmount, ref, useId, watch } from "vue";
+import { computed, onBeforeUnmount, ref } from "vue";
 import GaField from "./GaField.vue";
-import GaIcon from "./GaIcon.vue";
+import GaSelectMenu from "./GaSelectMenu.vue";
+import { tokenPx } from "./anchoredPanel";
 
 const props = defineProps({
   /** Valor atual. Comparado com `option.value` por `===`, como no `<select>`. */
@@ -87,22 +88,7 @@ const props = defineProps({
 
 const emit = defineEmits(["update:modelValue"]);
 
-/* ── Tokens lidos em tempo de execução ──────────────────────────────────── */
-
-/**
- * Dois valores do sistema precisam existir em JS, não em CSS: o ponto de corte
- * do `matchMedia` e a folga entre o controle e o painel, que entra no cálculo
- * de posição. Ler do token é o que impede os dois de virarem número solto.
- */
-function tokenPx(name) {
-  if (typeof window === "undefined") return NaN;
-  const raw = getComputedStyle(document.documentElement).getPropertyValue(name);
-  const parsed = Number.parseFloat(raw);
-  return Number.isFinite(parsed) ? parsed : NaN;
-}
-
-const GAP = tokenPx("--space-2");
-const gap = Number.isFinite(GAP) ? GAP : 0;
+/* ── O corte entre os dois controles ────────────────────────────────────── */
 
 /**
  * `(min-width: NaNpx)` é consulta inválida: nunca casa. É de propósito — sem o
@@ -117,26 +103,13 @@ const ownMenu = ref(Boolean(mediaQuery?.matches));
 
 function onMediaChange(event) {
   ownMenu.value = event.matches;
-  // Girar o aparelho com o menu aberto trocaria o controle por baixo do painel.
-  if (open.value) closeMenu(false);
+  // Nada a fechar aqui: trocar de ramo desmonta o `GaSelectMenu`, e é o
+  // desmonte dele que solta o painel e os ouvintes globais.
 }
 
 mediaQuery?.addEventListener("change", onMediaChange);
 
 /* ── Opções ─────────────────────────────────────────────────────────────── */
-
-/**
- * Chave de busca para o salto por letra: sem acento, em minúsculas, e sem os
- * sinais que algumas opções trazem na frente do nome ("★ Nubank"). Sem isso,
- * digitar "n" não acharia o cartão favorito.
- */
-function searchKey(label) {
-  return String(label)
-    .normalize("NFD")
-    .replace(/[̀-ͯ]/g, "")
-    .toLowerCase()
-    .replace(/^[^a-z0-9]+/, "");
-}
 
 const opts = computed(() =>
   props.options.map((raw) => {
@@ -147,21 +120,10 @@ const opts = computed(() =>
       value: option.value,
       label,
       disabled: Boolean(option.disabled),
-      search: searchKey(label),
     };
   })
 );
 
-const selectedIndex = computed(() => opts.value.findIndex((o) => o.value === props.modelValue));
-
-/**
- * Vazio quando o valor atual não está na lista. É o que o `<select>` nativo
- * faz na mesma situação — mostra o controle em branco —, e não um texto de
- * reserva inventado aqui.
- */
-const selectedLabel = computed(() =>
-  selectedIndex.value >= 0 ? opts.value[selectedIndex.value].label : ""
-);
 
 /** O ramo nativo continua com `v-model`, para o Vue cuidar do tipo via `_value`. */
 const nativeValue = computed({
@@ -173,307 +135,7 @@ function commitValue(value) {
   if (value !== props.modelValue) emit("update:modelValue", value);
 }
 
-/* ── Identificadores ────────────────────────────────────────────────────── */
-
-const uid = useId();
-const listId = `${uid}-list`;
-const optionId = (index) => `${uid}-opt-${index}`;
-
-/* ── Abertura, posição e foco ───────────────────────────────────────────── */
-
-const open = ref(false);
-const activeIndex = ref(-1);
-const triggerEl = ref(null);
-const panelEl = ref(null);
-const panelStyle = ref({});
-
-/** A caixa, e não o botão: o painel se alinha ao `.ga-input` inteiro. */
-function boxRect() {
-  const trigger = triggerEl.value;
-  if (!trigger) return null;
-  return (trigger.closest(".ga-input") ?? trigger).getBoundingClientRect();
-}
-
-/**
- * Posição fixa calculada a partir da caixa, com o painel teleportado para o
- * `<body>`: é isso que o tira do `overflow` do card e do corpo rolável do
- * modal. A camada é `--z-tooltip` (80), acima de `--z-modal` (60) e do
- * diálogo de confirmação (70), então nenhum `z-index` solto é necessário.
- *
- * O painel abre para baixo e vira para cima só quando sobra mais espaço
- * acima. A altura máxima é o espaço disponível menos a folga, então ele nunca
- * passa da borda da janela e quem define quantas linhas aparecem é a janela,
- * não um número escolhido a dedo.
- */
-function updatePosition() {
-  const rect = boxRect();
-  if (!rect) return;
-
-  const below = Math.max(0, window.innerHeight - rect.bottom - gap);
-  const above = Math.max(0, rect.top - gap);
-  const dropUp = above > below;
-
-  panelStyle.value = {
-    left: `${rect.left}px`,
-    minWidth: `${rect.width}px`,
-    maxWidth: `${Math.max(0, window.innerWidth - gap * 2)}px`,
-    maxHeight: `${dropUp ? above : below}px`,
-    ...(dropUp
-      ? { bottom: `${window.innerHeight - rect.top + gap}px` }
-      : { top: `${rect.bottom + gap}px` }),
-  };
-}
-
-/**
- * Segunda passada, depois que o painel existe: ele cresce com o conteúdo (o
- * rótulo da opção não pode ser cortado, senão não se distinguem as opções),
- * então a borda direita só é conhecida depois de medir.
- */
-function keepInsideViewport() {
-  const panel = panelEl.value;
-  const rect = boxRect();
-  if (!panel || !rect) return;
-
-  const width = panel.getBoundingClientRect().width;
-  const overflow = rect.left + width - (window.innerWidth - gap);
-  if (overflow > 0) {
-    panelStyle.value = { ...panelStyle.value, left: `${Math.max(gap, rect.left - overflow)}px` };
-  }
-}
-
-function firstEnabled(from, step) {
-  for (let i = from; i >= 0 && i < opts.value.length; i += step) {
-    if (!opts.value[i].disabled) return i;
-  }
-  return -1;
-}
-
-function scrollActiveIntoView() {
-  if (activeIndex.value < 0) return;
-  panelEl.value
-    ?.querySelector(`#${CSS.escape(optionId(activeIndex.value))}`)
-    ?.scrollIntoView({ block: "nearest" });
-}
-
-function openMenu(key) {
-  if (props.disabled || open.value) return;
-
-  activeIndex.value =
-    selectedIndex.value >= 0 && !opts.value[selectedIndex.value].disabled
-      ? selectedIndex.value
-      : firstEnabled(0, 1);
-
-  if (key === "Home") activeIndex.value = firstEnabled(0, 1);
-  if (key === "End") activeIndex.value = firstEnabled(opts.value.length - 1, -1);
-
-  open.value = true;
-  updatePosition();
-  bindGlobalListeners();
-
-  nextTick(() => {
-    keepInsideViewport();
-    scrollActiveIntoView();
-  });
-}
-
-/**
- * `restoreFocus` existe por um caso só: fechar por perda de foco. Devolver o
- * foco ali arrancaria de volta o foco que acabou de ir para outro lugar.
- */
-function closeMenu(restoreFocus = true) {
-  if (!open.value) return;
-
-  open.value = false;
-  activeIndex.value = -1;
-  unbindGlobalListeners();
-
-  if (restoreFocus) triggerEl.value?.focus();
-}
-
-function choose(index) {
-  const option = opts.value[index];
-  if (!option || option.disabled) return;
-
-  commitValue(option.value);
-  closeMenu();
-}
-
-/** O mouse por cima de uma opção a torna a ativa, como em todo menu. */
-function hover(index) {
-  if (!opts.value[index]?.disabled) activeIndex.value = index;
-}
-
-/* ── Teclado ────────────────────────────────────────────────────────────── */
-
-function move(delta) {
-  const next = firstEnabled(activeIndex.value + delta, delta);
-  // Sem volta ao começo da lista, como o `<select>` nativo.
-  if (next >= 0) {
-    activeIndex.value = next;
-    nextTick(scrollActiveIntoView);
-  }
-}
-
-function moveTo(index) {
-  if (index < 0) return;
-  activeIndex.value = index;
-  nextTick(scrollActiveIntoView);
-}
-
-/**
- * Salto por letra, no comportamento do `<select>` nativo: a tecla leva para a
- * PRÓXIMA opção que começa com ela, e repetir a tecla percorre as opções que
- * começam igual. Não há acumulação de texto digitado, logo não há tempo de
- * espera — nenhuma duração precisou ser inventada para isto.
- *
- * A segunda passada procura a letra em qualquer posição do rótulo, para as
- * opções cujo nome útil não está no começo ("Fatura paga", "Sem categoria").
- */
-function jumpTo(char) {
-  const needle = searchKey(char);
-  const total = opts.value.length;
-  if (!needle || !total) return;
-
-  const from = activeIndex.value < 0 ? 0 : activeIndex.value;
-
-  for (const test of [
-    (option) => option.search.startsWith(needle),
-    (option) => option.search.includes(needle),
-  ]) {
-    for (let step = 1; step <= total; step += 1) {
-      const index = (from + step) % total;
-      const option = opts.value[index];
-      if (!option.disabled && test(option)) {
-        moveTo(index);
-        return;
-      }
-    }
-  }
-}
-
-function isTypedChar(event) {
-  return event.key.length === 1 && !event.ctrlKey && !event.metaKey && !event.altKey;
-}
-
-function onKeydown(event) {
-  const { key } = event;
-
-  if (!open.value) {
-    if (["ArrowDown", "ArrowUp", "Enter", " ", "Home", "End"].includes(key)) {
-      event.preventDefault();
-      openMenu(key);
-      return;
-    }
-
-    if (isTypedChar(event)) {
-      event.preventDefault();
-      openMenu();
-      jumpTo(key);
-    }
-
-    return;
-  }
-
-  switch (key) {
-    case "Escape":
-      event.preventDefault();
-      closeMenu();
-      return;
-
-    /*
-     * Foco preso: com o painel aberto, o Tab confirma a opção ativa e fecha em
-     * vez de pular para o campo seguinte. É o que o `<select>` do Windows faz,
-     * e é o que mantém o foco dentro do controle enquanto há painel na tela —
-     * sem isso o foco iria para um campo escondido ATRÁS do painel.
-     */
-    case "Tab":
-    case "Enter":
-    case " ":
-      event.preventDefault();
-      choose(activeIndex.value);
-      return;
-
-    case "ArrowDown":
-      event.preventDefault();
-      move(1);
-      return;
-
-    case "ArrowUp":
-      event.preventDefault();
-      move(-1);
-      return;
-
-    case "Home":
-      event.preventDefault();
-      moveTo(firstEnabled(0, 1));
-      return;
-
-    case "End":
-      event.preventDefault();
-      moveTo(firstEnabled(opts.value.length - 1, -1));
-      return;
-
-    default:
-      if (isTypedChar(event)) {
-        event.preventDefault();
-        jumpTo(key);
-      }
-  }
-}
-
-/* ── Fechar por clique fora e por rolagem ───────────────────────────────── */
-
-function onPointerDown(event) {
-  const inside =
-    panelEl.value?.contains(event.target) ||
-    triggerEl.value?.closest(".ga-input")?.contains(event.target);
-
-  if (!inside) closeMenu(false);
-}
-
-/**
- * Captura, para pegar também a rolagem do corpo do modal e das listas internas
- * — eventos de `scroll` não sobem na fase de bolha. A rolagem DENTRO do painel
- * é a exceção óbvia: ela é o que faz a lista longa funcionar.
- */
-function onScroll(event) {
-  if (panelEl.value?.contains(event.target)) return;
-  closeMenu(false);
-}
-
-function onResize() {
-  closeMenu(false);
-}
-
-function bindGlobalListeners() {
-  document.addEventListener("pointerdown", onPointerDown, true);
-  window.addEventListener("scroll", onScroll, true);
-  window.addEventListener("resize", onResize);
-}
-
-function unbindGlobalListeners() {
-  document.removeEventListener("pointerdown", onPointerDown, true);
-  window.removeEventListener("scroll", onScroll, true);
-  window.removeEventListener("resize", onResize);
-}
-
-/** Lista que muda com o painel aberto (as categorias chegam por GET). */
-watch(opts, (list) => {
-  if (!open.value) return;
-  if (activeIndex.value >= list.length) activeIndex.value = firstEnabled(list.length - 1, -1);
-});
-
-watch(
-  () => props.disabled,
-  (disabled) => {
-    if (disabled) closeMenu(false);
-  }
-);
-
-onBeforeUnmount(() => {
-  unbindGlobalListeners();
-  mediaQuery?.removeEventListener("change", onMediaChange);
-});
+onBeforeUnmount(() => mediaQuery?.removeEventListener("change", onMediaChange));
 </script>
 
 <template>
@@ -504,64 +166,16 @@ onBeforeUnmount(() => {
       </option>
     </select>
 
-    <template v-else>
-      <button
-        :id="id"
-        ref="triggerEl"
-        type="button"
-        class="ga-select__trigger"
-        role="combobox"
-        aria-haspopup="listbox"
-        :aria-expanded="open"
-        :aria-controls="listId"
-        :aria-activedescendant="open && activeIndex >= 0 ? optionId(activeIndex) : undefined"
-        :aria-labelledby="label ? labelId : undefined"
-        :aria-label="label ? undefined : ariaLabel"
-        :disabled="disabled"
-        @click="open ? closeMenu() : openMenu()"
-        @keydown="onKeydown"
-        @blur="closeMenu(false)"
-      >
-        <span class="ga-select__value">{{ selectedLabel }}</span>
-      </button>
-
-      <!--
-        Para o `<body>`: dentro do card ou do modal, o painel seria cortado
-        pelo `overflow` deles. Com `position: fixed` e `--z-tooltip`, a
-        posição não depende de nenhum ancestral.
-      -->
-      <Teleport to="body">
-        <div
-          v-if="open"
-          :id="listId"
-          ref="panelEl"
-          class="ga-select__panel"
-          role="listbox"
-          :style="panelStyle"
-          :aria-labelledby="label ? labelId : undefined"
-          :aria-label="label ? undefined : ariaLabel"
-          @mousedown.prevent
-        >
-          <div
-            v-for="(option, index) in opts"
-            :id="optionId(index)"
-            :key="index"
-            class="ga-select__opt"
-            :class="{
-              'ga-select__opt--active': index === activeIndex,
-              'ga-select__opt--selected': index === selectedIndex,
-            }"
-            role="option"
-            :aria-selected="index === selectedIndex"
-            :aria-disabled="option.disabled || undefined"
-            @click="choose(index)"
-            @mousemove="hover(index)"
-          >
-            <span class="ga-select__optLabel">{{ option.label }}</span>
-            <GaIcon v-if="index === selectedIndex" name="check" :size="16" />
-          </div>
-        </div>
-      </Teleport>
-    </template>
+    <GaSelectMenu
+      v-else
+      :field-id="id"
+      :label-id="labelId"
+      :model-value="modelValue"
+      :options="opts"
+      :label="label"
+      :aria-label="ariaLabel"
+      :disabled="disabled"
+      @update:model-value="commitValue"
+    />
   </GaField>
 </template>
