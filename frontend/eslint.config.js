@@ -67,17 +67,30 @@ export default [
 		rules: {
 			/**
 			 * baseline 04/12/2026: 18 arquivos, o maior deles Landing.vue com 1003.
-			 * Promove para "error" quando a contagem chegar a zero.
+			 * Zerado em 04/12/2026, e por isso promovido a "error": teto que avisa e
+			 * não impede vira mais um aviso numa lista de avisos.
 			 *
-			 * Um `wc -l` acha 19, e a diferença não é defeito de contagem: a regra
-			 * isenta Privacy.vue (407) porque o `<script setup>` dele é só um
-			 * import, e um programa sem instrução executável é tratado como módulo
-			 * de repasse. A heurística foi escrita para barril de TypeScript e num
-			 * SFC ela erra o alvo, porque ali o conteúdo está no template. Na
-			 * prática: view estática cresce sem teto. Não dá para consertar aqui
-			 * sem editar a regra copiada, o que anularia a cópia byte a byte.
+			 * Um `wc -l` acha um arquivo a mais, e a diferença não é defeito de
+			 * contagem: a regra isenta Privacy.vue (407) porque o `<script setup>` dele
+			 * é só um import, e um programa sem instrução executável é tratado como
+			 * módulo de repasse. A heurística foi escrita para barril de TypeScript e
+			 * num SFC ela erra o alvo, porque ali o conteúdo está no template. Na
+			 * prática: view estática cresce sem teto. Não dá para consertar aqui sem
+			 * editar a regra copiada, o que anularia a cópia byte a byte.
+			 *
+			 * ── A única isenção ──────────────────────────────────────────────────
+			 *
+			 * `GxColumnChart.vue` (380) é PORTE do `ColumnChart.jsx` da skill, e o
+			 * `design-system/index.css` promete que cada componente portado tem um
+			 * arquivo só, com a lista do que ficou de fora no cabeçalho — é assim que
+			 * uma atualização da skill pode ser conferida arquivo a arquivo. Parti-lo
+			 * quebraria a correspondência que torna o porte auditável, e trocar uma
+			 * garantia de revisão por trinta linhas é mau negócio.
 			 */
-			"quality/max-lines": ["warn", { max: 350 }],
+			"quality/max-lines": [
+				"error",
+				{ max: 350, ignore: ["design-system/graficos/GxColumnChart.vue"] },
+			],
 			/**
 			 * Zero violações hoje, então nasce em "error" — é o único dos dois
 			 * que já é portão de verdade, e o que ele segura é o console.log de

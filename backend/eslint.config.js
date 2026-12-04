@@ -59,9 +59,15 @@ module.exports = [
 		files: ["src/**/*.js"],
 		plugins: { quality },
 		rules: {
-			// baseline 04/12/2026: 3 arquivos — transactionController.js (652),
-			// dashboardController.js (470), models/User.js (383).
-			"quality/max-lines": ["warn", { max: 350 }],
+			/**
+			 * baseline 04/12/2026: 3 arquivos — transactionController.js (652),
+			 * dashboardController.js (470), models/User.js (383).
+			 *
+			 * Zerado em 04/12/2026, e por isso promovido a "error": teto que avisa e
+			 * não impede vira mais um aviso numa lista de avisos. Os testes seguem em
+			 * "warn" pelo bloco do fim do arquivo, que é o último a casar com eles.
+			 */
+			"quality/max-lines": ["error", { max: 350 }],
 			/**
 			 * DÍVIDA RASTREADA, decidida em 04/12/2026: fica em "warn" e não será
 			 * zerada agora. Zerar significa criar um adaptador de log, que é
