@@ -222,11 +222,14 @@ import LegalShell from "../components/LegalShell.vue";
         (PostHog, Inc.) — medição de uso.
         Serve para uma pergunta só: de cada cem pessoas que chegam ao app, quantas criam conta e
         quantas chegam a lançar a primeira transação. Recebe o <strong>caminho da tela</strong> que
-        você abriu, sem nada do que vem depois do <code>?</code> no endereço, três marcos de uso
-        (visita, cadastro concluído, transação criada) e o
-        <strong>identificador interno da sua conta</strong>. O tipo do lançamento vai junto —
-        receita, despesa, guardado —, mas <strong>nunca o valor nem a descrição</strong>. A captura
-        automática de cliques e a gravação de tela, que a ferramenta oferece, estão
+        você abriu, sem nada do que vem depois do <code>?</code> no endereço, e o
+        <strong>identificador interno da sua conta</strong>. Junto com eles vão sete marcos de
+        uso, e nenhum outro: visita a uma tela, cadastro concluído, transação criada, aviso de
+        recurso pago exibido, convite ao plano Pro exibido, convite ao plano Pro clicado, tela de
+        planos aberta e início de assinatura. O tipo do lançamento vai junto — receita, despesa,
+        guardado —, e o nome do recurso ou do plano quando o marco for sobre assinatura, mas
+        <strong>nunca o valor nem a descrição</strong> de nada que você lança. A captura automática
+        de cliques e a gravação de tela, que a ferramenta oferece, estão
         <strong>desligadas</strong>.
       </li>
     </ul>
@@ -297,9 +300,11 @@ import LegalShell from "../components/LegalShell.vue";
     </p>
     <ul>
       <li>
-        o <strong>token da sua sessão</strong>, para que você não precise digitar a senha a cada
-        visita. Vale 7 dias, é apagado quando você sai da conta, e nenhum dado seu é enviado a
-        terceiros por meio dele;
+        os <strong>tokens da sua sessão</strong>, para que você não precise digitar a senha a cada
+        visita. São dois: um de acesso, que vale <strong>15 minutos</strong>, e um de renovação,
+        que vale <strong>30 dias</strong> e é trocado por um novo a cada renovação. Os dois são
+        apagados quando você sai da conta, e a saída também os invalida no servidor — não basta
+        sumirem do navegador. Nenhum dado seu é enviado a terceiros por meio deles;
       </li>
       <li>
         um <strong>identificador aleatório de medição</strong>, criado pelo PostHog para não contar

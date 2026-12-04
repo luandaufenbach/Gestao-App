@@ -113,6 +113,28 @@ services:
       # comentário de lá.
       - key: VITE_API_URL
         value: https://api.gestaoapp.app.br
+
+      # ── Analytics de funil (ROADMAP 0.5) ───────────────────
+      # Sem esta chave o analytics fica INERTE: o posthog-js nem chega a ser
+      # baixado (o import é dinâmico, ver services/analytics.js). É o padrão em
+      # desenvolvimento, e é o que impede tráfego de teste de sujar o funil.
+      #
+      # sync: false mesmo não sendo segredo. A chave de projeto do PostHog é
+      # pública por natureza — ela vai embutida no bundle, onde qualquer um lê.
+      # O motivo aqui é outro: ela identifica o SEU projeto, e versionada no
+      # repositório convida qualquer fork a mandar evento para dentro do nosso
+      # funil, o que estraga a medição sem estragar a segurança.
+      #
+      # Lida em tempo de BUILD pelo Vite, como a VITE_API_URL acima: mudar o
+      # valor exige novo deploy do frontend, não basta reiniciar.
+      - key: VITE_POSTHOG_KEY
+        sync: false
+      # Região do projeto no PostHog, escolhida na criação e impossível de
+      # trocar depois. Com o valor errado o envio falha em silêncio: a chave é
+      # aceita, o evento não aparece. Para projeto na Europa, o valor é
+      # https://eu.i.posthog.com
+      - key: VITE_POSTHOG_HOST
+        value: https://us.i.posthog.com
     routes:
       # O router usa createWebHistory, então /transactions é uma rota do
       # navegador, não um arquivo. Sem este rewrite, abrir a URL direto ou dar
