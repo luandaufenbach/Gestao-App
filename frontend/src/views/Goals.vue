@@ -245,7 +245,7 @@
  * `AppShell`. É a única tela cuja ação de criar NÃO é "Nova transação": o FAB
  * da barra inferior abre "Nova meta".
  */
-import { onMounted, reactive, ref, computed } from "vue";
+import { onMounted, ref, computed } from "vue";
 import GaButton from "@/design-system/components/GaButton.vue";
 import GaField from "@/design-system/components/GaField.vue";
 import GaIcon from "@/design-system/components/GaIcon.vue";
@@ -257,7 +257,7 @@ import { getTotalSavedMoney } from "@/services/api";
 import { useGoals } from "../services/useGoals";
 import { useFormatters } from "../services/useFormatters";
 import { useDeleteConfirmation } from "../services/useDeleteConfirmation";
-import { useDirtyGuard } from "../services/useDirtyGuard";
+import { useGoalForm } from "../services/useGoalForm";
 import { definePageAction } from "../stores/pageAction";
 
 const { goals, loading, error, loadGoals, createNew, update, remove } = useGoals();
@@ -303,120 +303,28 @@ async function aposResgate() {
   resgatando.value = false;
   await Promise.all([loadGoals(), carregarReserva()]);
 }
-const {
-  formatCurrency,
-  formatDate,
-  formatDateForInput,
-  calculateProgress,
-  parseCurrencyToCents,
-  centsToInputValue,
-} = useFormatters();
+
+const { formatCurrency, formatDate, calculateProgress } = useFormatters();
 
 const deleteConfirmation = useDeleteConfirmation(remove);
 
-const showModal = ref(false);
-const editingId = ref("");
-const saving = ref(false);
-const formError = ref("");
-
-// Os campos de valor ficam em reais (como o usuário digita) e só viram
-// centavos no envio — ver useFormatters.parseCurrencyToCents (C7).
-const form = reactive({
-  name: "",
-  targetAmount: "0.00",
-  currentAmount: "0.00",
-  deadline: "",
-  color: "#22c55e",
-});
-
-// A pergunta que o GaModal faz antes de fechar. O ponto de partida e remarcado
-// nas DUAS portas que abrem este formulario: openCreate e startEdit.
-const { isDirty, markPristine } = useDirtyGuard(() => JSON.stringify(form));
+const {
+  showModal,
+  editingId,
+  saving,
+  formError,
+  form,
+  isDirty,
+  openCreate,
+  startEdit,
+  saveGoal,
+  closeModal,
+} = useGoalForm({ create: createNew, update });
 
 const progress = (goal) => calculateProgress(goal.currentAmountInCents, goal.targetAmountInCents);
 
-function resetForm() {
-  Object.assign(form, {
-    name: "",
-    targetAmount: "0.00",
-    currentAmount: "0.00",
-    deadline: "",
-    color: "#22c55e",
-  });
-  editingId.value = "";
-  formError.value = "";
-}
-
-function openCreate() {
-  resetForm();
-  markPristine();
-  showModal.value = true;
-}
-
 // O FAB central da barra inferior abre o mesmo modal do botão "Nova meta".
 definePageAction({ label: "Nova meta", run: openCreate });
-
-function startEdit(goal) {
-  editingId.value = goal._id;
-  Object.assign(form, {
-    name: goal.name ?? "",
-    targetAmount: centsToInputValue(goal.targetAmountInCents),
-    currentAmount: centsToInputValue(goal.currentAmountInCents),
-    // formatDateForInput lê a data em UTC, evitando o off-by-one-day que o
-    // toISOString() sobre uma data local produzia (C2).
-    deadline: formatDateForInput(goal.deadline),
-    color: goal.color ?? "#22c55e",
-  });
-  formError.value = "";
-  markPristine();
-  showModal.value = true;
-}
-
-async function saveGoal() {
-  formError.value = "";
-
-  const targetInCents = parseCurrencyToCents(form.targetAmount);
-  const currentInCents = parseCurrencyToCents(form.currentAmount);
-
-  if (targetInCents === null || currentInCents === null) {
-    formError.value = "Informe valores numéricos válidos.";
-    return;
-  }
-  if (targetInCents < 0 || currentInCents < 0) {
-    formError.value = "Os valores não podem ser negativos.";
-    return;
-  }
-
-  const payload = {
-    name: form.name.trim(),
-    targetAmountInCents: targetInCents,
-    currentAmountInCents: currentInCents,
-    color: form.color,
-    deadline: form.deadline || null,
-  };
-
-  saving.value = true;
-
-  try {
-    if (editingId.value) {
-      await update(editingId.value, payload);
-    } else {
-      await createNew(payload);
-    }
-    closeModal();
-  } catch (err) {
-    // Antes o erro só ia para o console.error e o modal fechava como se
-    // tivesse dado certo.
-    formError.value = err.displayMessage ?? "Erro ao salvar meta.";
-  } finally {
-    saving.value = false;
-  }
-}
-
-function closeModal() {
-  showModal.value = false;
-  resetForm();
-}
 
 onMounted(() => {
   loadGoals();
@@ -424,266 +332,4 @@ onMounted(() => {
 });
 </script>
 
-<style scoped>
-/*
- * A casca saiu: `min-height`, fundo, cor, `max-width`, `margin` e os dois
- * `padding` com breakpoint moram no `AppShell`.
- */
-.goals {
-	display: flex;
-	flex-direction: column;
-	gap: var(--space-6);
-}
-
-.goals__head {
-	display: flex;
-	flex-wrap: wrap;
-	align-items: center;
-	justify-content: space-between;
-	gap: var(--space-3);
-}
-.goals__title {
-	font: var(--type-page-title);
-	letter-spacing: var(--ls-heading);
-}
-/* Seção dentro da tela, não a tela: um degrau abaixo do `goals__title`. */
-.goals__metasTitle {
-	font: var(--type-title);
-	letter-spacing: var(--ls-heading);
-}
-
-.goals__count {
-	color: var(--text-tertiary);
-	font-variant-numeric: tabular-nums;
-}
-
-.goals__state {
-	padding: var(--space-8) 0;
-	text-align: center;
-	font: var(--type-small);
-	color: var(--text-tertiary);
-}
-.goals__state--error {
-	color: var(--feedback-danger);
-}
-
-/* ── Cards das metas ───────────────────────────────────────────────────── */
-.goals__grid {
-	display: grid;
-	grid-template-columns: 1fr;
-	gap: var(--grid-gap);
-	margin: 0;
-	padding: 0;
-	list-style: none;
-}
-@media (min-width: 640px) {
-	.goals__grid {
-		grid-template-columns: repeat(2, minmax(0, 1fr));
-	}
-}
-@media (min-width: 1280px) {
-	.goals__grid {
-		grid-template-columns: repeat(3, minmax(0, 1fr));
-	}
-}
-
-/* `.ga-card` da skill, igual aos cards do dashboard. */
-.goals__card {
-	display: flex;
-	flex-direction: column;
-	gap: var(--space-3);
-	min-width: 0;
-	padding: var(--card-pad);
-	border: 1px solid var(--border-subtle);
-	border-radius: var(--radius-card);
-	background: var(--surface-card);
-	box-shadow: var(--shadow-xs);
-}
-
-.goals__cardHead {
-	display: flex;
-	align-items: flex-start;
-	justify-content: space-between;
-	gap: var(--space-2);
-}
-.goals__label {
-	min-width: 0;
-	font: var(--type-label);
-	letter-spacing: var(--ls-label);
-	text-transform: uppercase;
-	color: var(--text-tertiary);
-	overflow: hidden;
-	text-overflow: ellipsis;
-	white-space: nowrap;
-}
-
-.goals__actions {
-	display: flex;
-	align-items: center;
-	flex-shrink: 0;
-	margin: -6px -6px 0 0;
-}
-
-/* `.ga-iconbtn--ghost` da skill, igual aos botões da linha de transação. */
-.goals__action {
-	position: relative;
-	display: inline-flex;
-	align-items: center;
-	justify-content: center;
-	width: 32px;
-	height: 32px;
-	flex-shrink: 0;
-	border: 0;
-	border-radius: var(--radius-md);
-	background: transparent;
-	color: var(--text-tertiary);
-	cursor: pointer;
-	transition:
-		background var(--dur-fast) var(--ease-out),
-		color var(--dur-fast) var(--ease-out),
-		transform var(--dur-fast) var(--ease-out);
-}
-.goals__action:hover {
-	background: var(--surface-sunken);
-	color: var(--text-primary);
-}
-.goals__action:active {
-	transform: scale(0.94);
-}
-.goals__action--danger:hover {
-	background: var(--feedback-danger-bg);
-	color: var(--feedback-danger);
-}
-.goals__action:focus-visible {
-	outline: none;
-	box-shadow: var(--ring-focus);
-}
-/* Alvo de 44px no celular, sem engordar o cabeçalho do card. */
-@media (max-width: 767px) {
-	.goals__action::after {
-		content: "";
-		position: absolute;
-		inset: -6px;
-	}
-}
-
-/*
- * O valor guardado é um stat, não um sinal — ver o comentário do script. 24px
- * é o tamanho de `.ga-stat--compact` da skill, o mesmo dos cards do dashboard.
- */
-.goals__value {
-	font: var(--fw-medium) 24px / 1 var(--font-display);
-	letter-spacing: -0.02em;
-	color: var(--text-primary);
-	font-variant-numeric: tabular-nums;
-}
-.goals__target {
-	margin-top: var(--space-1);
-	font: var(--type-small);
-	color: var(--text-tertiary);
-	font-variant-numeric: tabular-nums;
-}
-
-.goals__progress {
-	display: flex;
-	flex-direction: column;
-	gap: var(--space-1-5);
-}
-/* `.ga-progress` da skill, 8px como a barra que já existia. */
-.goals__bar {
-	width: 100%;
-	height: 8px;
-	border-radius: var(--radius-pill);
-	background: var(--ink-100);
-	overflow: hidden;
-}
-.goals__barFill {
-	height: 100%;
-	border-radius: inherit;
-	transition: width var(--dur-slow) var(--ease-out);
-}
-.goals__meta {
-	display: flex;
-	justify-content: space-between;
-	gap: var(--space-2);
-	font: var(--type-caption);
-	color: var(--text-tertiary);
-	font-variant-numeric: tabular-nums;
-}
-
-/* ── Formulário do modal ───────────────────────────────────────────────── */
-.goals__form {
-	display: grid;
-	grid-template-columns: 1fr;
-	gap: var(--space-4);
-}
-@media (min-width: 640px) {
-	.goals__form {
-		grid-template-columns: repeat(2, minmax(0, 1fr));
-	}
-	.goals__wide {
-		grid-column: 1 / -1;
-	}
-}
-
-.goals__formError {
-	font: var(--type-small);
-	color: var(--feedback-danger);
-}
-.goals__reserve {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: var(--space-4) var(--space-6);
-  padding: var(--space-5) var(--space-6);
-  border: 1px solid var(--border-subtle);
-  border-radius: var(--radius-card);
-  background: var(--surface-card);
-  box-shadow: var(--shadow-xs);
-}
-
-.goals__reserveMain {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-0-5);
-}
-
-.goals__reserveLabel {
-  font: var(--type-label);
-  letter-spacing: var(--ls-label);
-  text-transform: uppercase;
-  color: var(--text-tertiary);
-}
-
-.goals__reserveValue {
-  font: var(--type-stat);
-  color: var(--text-primary);
-}
-
-/* As duas partes da mesma reserva, lado a lado: e a leitura que explica o
-   total acima — com destino mais sem destino da o todo. */
-.goals__reserveSplit {
-  display: flex;
-  gap: var(--space-6);
-}
-
-.goals__reserveSplit dt {
-  font: var(--type-caption);
-  color: var(--text-tertiary);
-}
-
-.goals__reserveSplit dd {
-  font: var(--type-body-strong);
-  color: var(--text-primary);
-}
-
-/* Negativo e sinal de meta prometendo mais do que existe, nao saldo ruim. */
-.goals__reserveFree--alerta {
-  color: var(--feedback-danger);
-}
-
-/* O botao de resgate encosta na direita quando sobra largura. */
-.goals__reserve > :last-child:not(.goals__reserveSplit) {
-  margin-inline-start: auto;
-}
-</style>
+<style scoped src="./Goals.css"></style>

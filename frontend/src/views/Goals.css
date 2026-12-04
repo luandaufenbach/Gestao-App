@@ -1,0 +1,269 @@
+/*
+ * Folha da tela de Reserva. Fora do `.vue` por tamanho: eram 263 das 690
+ * linhas do arquivo.
+ *
+ * Continua `scoped` — quem importa é `<style scoped src>`, que o compilador
+ * de SFC trata como se o conteúdo estivesse inline.
+ */
+
+/*
+ * A casca saiu: `min-height`, fundo, cor, `max-width`, `margin` e os dois
+ * `padding` com breakpoint moram no `AppShell`.
+ */
+.goals {
+	display: flex;
+	flex-direction: column;
+	gap: var(--space-6);
+}
+
+.goals__head {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	justify-content: space-between;
+	gap: var(--space-3);
+}
+.goals__title {
+	font: var(--type-page-title);
+	letter-spacing: var(--ls-heading);
+}
+/* Seção dentro da tela, não a tela: um degrau abaixo do `goals__title`. */
+.goals__metasTitle {
+	font: var(--type-title);
+	letter-spacing: var(--ls-heading);
+}
+
+.goals__count {
+	color: var(--text-tertiary);
+	font-variant-numeric: tabular-nums;
+}
+
+.goals__state {
+	padding: var(--space-8) 0;
+	text-align: center;
+	font: var(--type-small);
+	color: var(--text-tertiary);
+}
+.goals__state--error {
+	color: var(--feedback-danger);
+}
+
+/* ── Cards das metas ───────────────────────────────────────────────────── */
+.goals__grid {
+	display: grid;
+	grid-template-columns: 1fr;
+	gap: var(--grid-gap);
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+@media (min-width: 640px) {
+	.goals__grid {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+	}
+}
+@media (min-width: 1280px) {
+	.goals__grid {
+		grid-template-columns: repeat(3, minmax(0, 1fr));
+	}
+}
+
+/* `.ga-card` da skill, igual aos cards do dashboard. */
+.goals__card {
+	display: flex;
+	flex-direction: column;
+	gap: var(--space-3);
+	min-width: 0;
+	padding: var(--card-pad);
+	border: 1px solid var(--border-subtle);
+	border-radius: var(--radius-card);
+	background: var(--surface-card);
+	box-shadow: var(--shadow-xs);
+}
+
+.goals__cardHead {
+	display: flex;
+	align-items: flex-start;
+	justify-content: space-between;
+	gap: var(--space-2);
+}
+.goals__label {
+	min-width: 0;
+	font: var(--type-label);
+	letter-spacing: var(--ls-label);
+	text-transform: uppercase;
+	color: var(--text-tertiary);
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+.goals__actions {
+	display: flex;
+	align-items: center;
+	flex-shrink: 0;
+	margin: -6px -6px 0 0;
+}
+
+/* `.ga-iconbtn--ghost` da skill, igual aos botões da linha de transação. */
+.goals__action {
+	position: relative;
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	width: 32px;
+	height: 32px;
+	flex-shrink: 0;
+	border: 0;
+	border-radius: var(--radius-md);
+	background: transparent;
+	color: var(--text-tertiary);
+	cursor: pointer;
+	transition:
+		background var(--dur-fast) var(--ease-out),
+		color var(--dur-fast) var(--ease-out),
+		transform var(--dur-fast) var(--ease-out);
+}
+.goals__action:hover {
+	background: var(--surface-sunken);
+	color: var(--text-primary);
+}
+.goals__action:active {
+	transform: scale(0.94);
+}
+.goals__action--danger:hover {
+	background: var(--feedback-danger-bg);
+	color: var(--feedback-danger);
+}
+.goals__action:focus-visible {
+	outline: none;
+	box-shadow: var(--ring-focus);
+}
+/* Alvo de 44px no celular, sem engordar o cabeçalho do card. */
+@media (max-width: 767px) {
+	.goals__action::after {
+		content: "";
+		position: absolute;
+		inset: -6px;
+	}
+}
+
+/*
+ * O valor guardado é um stat, não um sinal — ver o comentário do script. 24px
+ * é o tamanho de `.ga-stat--compact` da skill, o mesmo dos cards do dashboard.
+ */
+.goals__value {
+	font: var(--fw-medium) 24px / 1 var(--font-display);
+	letter-spacing: -0.02em;
+	color: var(--text-primary);
+	font-variant-numeric: tabular-nums;
+}
+.goals__target {
+	margin-top: var(--space-1);
+	font: var(--type-small);
+	color: var(--text-tertiary);
+	font-variant-numeric: tabular-nums;
+}
+
+.goals__progress {
+	display: flex;
+	flex-direction: column;
+	gap: var(--space-1-5);
+}
+/* `.ga-progress` da skill, 8px como a barra que já existia. */
+.goals__bar {
+	width: 100%;
+	height: 8px;
+	border-radius: var(--radius-pill);
+	background: var(--ink-100);
+	overflow: hidden;
+}
+.goals__barFill {
+	height: 100%;
+	border-radius: inherit;
+	transition: width var(--dur-slow) var(--ease-out);
+}
+.goals__meta {
+	display: flex;
+	justify-content: space-between;
+	gap: var(--space-2);
+	font: var(--type-caption);
+	color: var(--text-tertiary);
+	font-variant-numeric: tabular-nums;
+}
+
+/* ── Formulário do modal ───────────────────────────────────────────────── */
+.goals__form {
+	display: grid;
+	grid-template-columns: 1fr;
+	gap: var(--space-4);
+}
+@media (min-width: 640px) {
+	.goals__form {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+	}
+	.goals__wide {
+		grid-column: 1 / -1;
+	}
+}
+
+.goals__formError {
+	font: var(--type-small);
+	color: var(--feedback-danger);
+}
+.goals__reserve {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-4) var(--space-6);
+  padding: var(--space-5) var(--space-6);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-card);
+  background: var(--surface-card);
+  box-shadow: var(--shadow-xs);
+}
+
+.goals__reserveMain {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-0-5);
+}
+
+.goals__reserveLabel {
+  font: var(--type-label);
+  letter-spacing: var(--ls-label);
+  text-transform: uppercase;
+  color: var(--text-tertiary);
+}
+
+.goals__reserveValue {
+  font: var(--type-stat);
+  color: var(--text-primary);
+}
+
+/* As duas partes da mesma reserva, lado a lado: e a leitura que explica o
+   total acima — com destino mais sem destino da o todo. */
+.goals__reserveSplit {
+  display: flex;
+  gap: var(--space-6);
+}
+
+.goals__reserveSplit dt {
+  font: var(--type-caption);
+  color: var(--text-tertiary);
+}
+
+.goals__reserveSplit dd {
+  font: var(--type-body-strong);
+  color: var(--text-primary);
+}
+
+/* Negativo e sinal de meta prometendo mais do que existe, nao saldo ruim. */
+.goals__reserveFree--alerta {
+  color: var(--feedback-danger);
+}
+
+/* O botao de resgate encosta na direita quando sobra largura. */
+.goals__reserve > :last-child:not(.goals__reserveSplit) {
+  margin-inline-start: auto;
+}
