@@ -1,6 +1,8 @@
 const js = require("@eslint/js");
 const globals = require("globals");
 
+const quality = require("../eslint-rules/index.cjs");
+
 /**
  * ESLint flat config para o backend (CommonJS + Node).
  *
@@ -40,6 +42,48 @@ module.exports = [
 		},
 	},
 	{
+		/**
+		 * Quality gates copiados do toolkit. Ficam em `eslint-rules/` na RAIZ,
+		 * não aqui: o frontend usa as mesmas três regras, e duas cópias do mesmo
+		 * código divergem na primeira atualização que alguém esquecer de repetir.
+		 *
+		 * Escopo `src/` só: script solto e arquivo de config não são o código
+		 * que um orçamento de tamanho tem o que dizer sobre.
+		 *
+		 * As severidades abaixo não foram escolhidas, foram MEDIDAS. Portão que
+		 * já nasce vermelho por causa de código que existia antes não é portão,
+		 * é ruído que alguém desliga na primeira sexta-feira. Então regra com
+		 * violação entra em "warn" com a contagem anotada, e só promove para
+		 * "error" quando essa contagem chegar a zero.
+		 */
+		files: ["src/**/*.js"],
+		plugins: { quality },
+		rules: {
+			// baseline 04/12/2026: 3 arquivos — transactionController.js (652),
+			// dashboardController.js (470), models/User.js (383).
+			"quality/max-lines": ["warn", { max: 350 }],
+			/**
+			 * baseline 04/12/2026: 18 chamadas em 5 arquivos — server.js (8),
+			 * database/index.js (4), utils/mailer.js (3), config/env.js (2),
+			 * middlewares/errorHandler.js (1).
+			 *
+			 * Não é preciosismo: sem adaptador, todo log sai como texto solto no
+			 * stdout do Render — sem nível, sem id de requisição, sem como juntar
+			 * duas linhas do mesmo erro. É o que falta para o Sentry do 0.4 ter
+			 * contexto em vez de só a exceção.
+			 *
+			 * O `no-console: "off"` acima continua de propósito: quem policia
+			 * console agora é esta regra, que ao contrário da do core sabe
+			 * distinguir arquivo de teste de arquivo de produção.
+			 *
+			 * `logger` entra em inglês porque a frase da regra é em inglês e vem
+			 * do arquivo copiado, que não se edita: "Use a log adapter instead
+			 * of console.error()".
+			 */
+			"quality/no-direct-console": ["warn", { logger: "a log adapter" }],
+		},
+	},
+	{
 		// Os testes usam ESM e os globais do Vitest.
 		files: ["tests/**/*.js", "vitest.config.mjs"],
 		languageOptions: {
@@ -48,6 +92,23 @@ module.exports = [
 				...globals.node,
 				...globals.vitest,
 			},
+		},
+	},
+	{
+		/**
+		 * O mesmo orçamento nos testes, em "warn" e com `includeTests`.
+		 *
+		 * Vem DEPOIS do bloco que liga a regra, e isso é obrigatório: para um
+		 * arquivo que casa com os dois, o flat config aplica o último: um "off"
+		 * ou um "warn" colocado antes seria sobrescrito sem aviso nenhum.
+		 *
+		 * baseline 04/12/2026: 6 arquivos — invoices (810), auth (696),
+		 * account (504), transactions (385), projection (360), reports (353).
+		 */
+		files: ["tests/**/*.js"],
+		plugins: { quality },
+		rules: {
+			"quality/max-lines": ["warn", { max: 350, includeTests: true }],
 		},
 	},
 ];

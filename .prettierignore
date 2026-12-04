@@ -2,3 +2,11 @@ node_modules/
 dist/
 package-lock.json
 coverage/
+
+# Regras de lint copiadas byte a byte do toolkit que as publica (ver o
+# comentário em backend/eslint.config.js). Reformatar é exatamente o que não
+# se pode fazer aqui: o projeto usa tabulação e o toolkit usa dois espaços,
+# então um `prettier --write .` rodado da raiz desfaz a cópia sem avisar — e
+# na próxima atualização ninguém mais consegue conferir se ela chegou íntegra,
+# porque o diff vira ruído de estilo em cima da mudança real.
+eslint-rules/

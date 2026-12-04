@@ -3,6 +3,8 @@ import pluginVue from "eslint-plugin-vue";
 import skipFormatting from "@vue/eslint-config-prettier/skip-formatting";
 import globals from "globals";
 
+import quality from "../eslint-rules/index.cjs";
+
 /**
  * ESLint flat config para o frontend (Vue 3 + ESM).
  *
@@ -52,6 +54,41 @@ export default [
 			"vue/html-indent": "off",
 			"vue/html-closing-bracket-newline": "off",
 			"vue/attributes-order": "off",
+		},
+	},
+	{
+		/**
+		 * Quality gates copiados do toolkit, em `eslint-rules/` na raiz —
+		 * as mesmas três regras que o backend usa. Ver backend/eslint.config.js
+		 * para o critério de severidade: contagem medida, não opinião.
+		 */
+		files: ["src/**/*.{js,vue}"],
+		plugins: { quality },
+		rules: {
+			/**
+			 * baseline 04/12/2026: 18 arquivos, o maior deles Landing.vue com 1003.
+			 * Promove para "error" quando a contagem chegar a zero.
+			 *
+			 * Um `wc -l` acha 19, e a diferença não é defeito de contagem: a regra
+			 * isenta Privacy.vue (407) porque o `<script setup>` dele é só um
+			 * import, e um programa sem instrução executável é tratado como módulo
+			 * de repasse. A heurística foi escrita para barril de TypeScript e num
+			 * SFC ela erra o alvo, porque ali o conteúdo está no template. Na
+			 * prática: view estática cresce sem teto. Não dá para consertar aqui
+			 * sem editar a regra copiada, o que anularia a cópia byte a byte.
+			 */
+			"quality/max-lines": ["warn", { max: 350 }],
+			/**
+			 * Zero violações hoje, então nasce em "error" — é o único dos dois
+			 * que já é portão de verdade, e o que ele segura é o console.log de
+			 * depuração que passaria batido numa revisão.
+			 *
+			 * Num app de finanças a consequência é concreta: no navegador o
+			 * console é visível a quem abre o DevTools, e o objeto que está à mão
+			 * na hora de depurar costuma ser justamente o lançamento, com valor
+			 * e descrição.
+			 */
+			"quality/no-direct-console": ["error", { logger: "a visible error state" }],
 		},
 	},
 	{
