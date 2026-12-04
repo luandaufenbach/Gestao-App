@@ -46,7 +46,7 @@ Não houve registro a remover.
 | 0.1 | Sair do plano gratuito do Render | **feito e verificado em produção** (02/12/2026) — `0.5c-512mb`; 22 min ocioso e a instância não dormiu (452ms na volta, uptime contínuo) |
 | 0.2 | Recuperação de senha por e-mail | **feito e verificado em produção** (02/12/2026) |
 | 0.3 | Verificação de e-mail no cadastro | **feito e verificado em produção** (02/12/2026) |
-| 0.4 | Monitoramento de erro (Sentry) | feito — falta configurar `SENTRY_DSN` |
+| 0.4 | Monitoramento de erro (Sentry) | **feito e verificado em produção** (04/12/2026) — o log do deploy diz `Monitoramento de erro: ativo`, que é a prova de que o DSN chegou à instância e não só ao painel; corpo da requisição e `Authorization` nunca saem (4 testes). `scripts/testSentry.js` confere o DSN sem expô-lo no shell |
 | 0.5 | Analytics de funil | feito — falta configurar `VITE_POSTHOG_KEY` |
 | 0.6 | LGPD: exportar e excluir conta | feito |
 | 0.7 | Termos de uso e política de privacidade | telas feitas e **preenchidas** — responsável, contato e vigência no lugar, zero marcadores; falta só a revisão jurídica |
