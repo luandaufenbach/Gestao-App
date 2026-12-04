@@ -102,7 +102,11 @@ button.gx-legend__item:hover{background:var(--chart-band)}
 .gx-hbar__value{font:500 13px/1 var(--chart-font);color:var(--chart-value);font-variant-numeric:tabular-nums;text-align:right;min-width:36px}
 @container (max-width:380px){.gx-hbar__row{grid-template-columns:minmax(0,1fr) var(--vw,52px)}.gx-hbar__label{grid-column:1/2}.gx-hbar__value{grid-column:2/3;grid-row:1}.gx-hbar__track{grid-column:1/-1}}
 
-.gx-donut{display:flex;align-items:center;gap:24px;container-type:inline-size}
+/* `width:100%` não é enfeite: `container-type:inline-size` tira a contribuição
+   do conteúdo para a largura, então num pai shrink-to-fit (flex column com
+   align-items:center, por exemplo) o componente colapsa para 0 e a legenda
+   vaza para fora, sem erro nenhum. Visto na landing page. */
+.gx-donut{display:flex;align-items:center;gap:24px;width:100%;container-type:inline-size}
 .gx-donut--bottom{flex-direction:column;align-items:stretch}
 .gx-donut__fig{position:relative;flex-shrink:0;margin:0 auto}
 .gx-donut__fig svg{display:block;overflow:visible}

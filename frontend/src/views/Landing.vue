@@ -962,7 +962,16 @@ const DUVIDAS = [
 	font: var(--type-small);
 }
 
+/*
+ * `inline-flex` com altura própria, e não texto corrido com área
+ * esticada por `::after`: são três links lado a lado, e dois alvos
+ * esticados que se sobrepõem fazem o dedo acertar o documento errado.
+ * Mesma solução de `.login__legalLink`.
+ */
 .lp__rodapeLinks a {
+	display: inline-flex;
+	align-items: center;
+	min-height: var(--hit-min);
 	color: var(--text-secondary);
 }
 

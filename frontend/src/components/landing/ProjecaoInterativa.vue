@@ -291,6 +291,20 @@ const mesFinal = computed(() => {
 		line-height: 2;
 	}
 
+	/*
+	 * Os 44px da regra do celular. Sem isto o campo fica em 40px, que é a
+	 * caixa da fonte — e estes são os elementos MAIS tocados da página:
+	 * a conta do herói só acontece se o dedo acertar o número.
+	 *
+	 * O padding vai nos dois lados para a linha de base não escorregar: o
+	 * pill alinha prefixo e sufixo por `baseline`, e crescer só para baixo
+	 * desalinharia o "R$" do número.
+	 */
+	.play__input {
+		min-height: var(--hit-min);
+		padding-block: 2px;
+	}
+
 	.play__saida {
 		padding: var(--space-4);
 	}
