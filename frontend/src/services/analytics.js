@@ -22,6 +22,47 @@ const host = import.meta.env.VITE_POSTHOG_HOST || "https://us.i.posthog.com";
 let client = null;
 
 /**
+ * Fila do que acontece ANTES de o posthog-js terminar de carregar.
+ *
+ * ── O defeito que isto conserta ───────────────────────────────────────────
+ *
+ * `main.js` chama `initAnalytics()` sem esperar, e monta o app em seguida. Mas
+ * `initAnalytics` tem um `await import("posthog-js")` no meio: enquanto esse
+ * pedaço de 124 kB não chega, `client` é nulo. O router, que monta junto,
+ * dispara o `afterEach` muito antes disso — e `client?.capture(...)` com
+ * `client` nulo não faz nada e não reclama.
+ *
+ * O resultado era o PIOR possível para a pergunta do 0.5: o primeiro
+ * `$pageview` de toda visita se perdia. Ele é o denominador do funil ("de 100
+ * que chegam..."), e some justamente na landing page, que é a primeira rota e
+ * o destino dos anúncios. O painel mostraria taxas de conversão infladas, sem
+ * nada indicando que a conta estava errada.
+ *
+ * Esperar o carregamento antes de montar resolveria e custaria caro: seriam
+ * 124 kB na frente da primeira pintura, que é exatamente o que o import
+ * dinâmico existe para evitar. Então a fila.
+ *
+ * O teto existe para o caso de `initAnalytics` nunca resolver (rede caída,
+ * bloqueador de anúncio derrubando o import). Sem ele, cada troca de tela
+ * empilharia uma função que nunca é chamada.
+ */
+const pendentes = [];
+const LIMITE_PENDENTES = 20;
+
+/** Sem chave não há o que enfileirar: o analytics está desligado, e pronto. */
+let desligado = false;
+
+function naInstancia(acao) {
+	if (client) {
+		acao(client);
+		return;
+	}
+
+	if (desligado || pendentes.length >= LIMITE_PENDENTES) return;
+	pendentes.push(acao);
+}
+
+/**
  * Tira a query string de qualquer URL antes de ela sair do navegador.
  *
  * MOTIVO, e não é teórico: `/reset-password?token=...` e
@@ -60,7 +101,10 @@ function sanitize(properties) {
  *   só quem cria conta.
  */
 export async function initAnalytics() {
-	if (!key) return false;
+	if (!key) {
+		desligado = true;
+		return false;
+	}
 
 	const { default: posthog } = await import("posthog-js");
 
@@ -110,17 +154,25 @@ export async function initAnalytics() {
 	});
 
 	client = posthog;
+
+	// Na ordem em que aconteceram: `identify` precisa valer para os eventos
+	// que vieram depois dele, nunca para os que vieram antes.
+	for (const acao of pendentes.splice(0)) acao(client);
+
 	return true;
 }
 
 /** Troca de tela. Recebe o caminho da rota, nunca a URL com query. */
 export function trackPage(path) {
-	client?.capture("$pageview", { $current_url: window.location.origin + path });
+	// A origem é lida AGORA, e não na hora do envio: enfileirada, a ação sairia
+	// com a URL da tela em que a pessoa estiver quando a fila esvaziar.
+	const url = window.location.origin + path;
+	naInstancia((p) => p.capture("$pageview", { $current_url: url }));
 }
 
 /** Um passo do funil. As propriedades nunca carregam valor nem descrição. */
 export function trackEvent(name, properties = {}) {
-	client?.capture(name, properties);
+	naInstancia((p) => p.capture(name, properties));
 }
 
 /**
@@ -131,10 +183,11 @@ export function trackEvent(name, properties = {}) {
  */
 export function identifyUser(id) {
 	if (!id) return;
-	client?.identify(String(id));
+	const alvo = String(id);
+	naInstancia((p) => p.identify(alvo));
 }
 
 /** Encerra a identificação no logout, para a próxima conta não herdar a anterior. */
 export function resetAnalytics() {
-	client?.reset();
+	naInstancia((p) => p.reset());
 }
