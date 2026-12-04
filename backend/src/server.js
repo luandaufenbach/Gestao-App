@@ -5,7 +5,7 @@ const { initMonitoring, flushMonitoring } = require("./config/monitoring");
  * envolve os módulos no momento em que são carregados, e o Express carregado
  * antes dela ficaria de fora.
  */
-initMonitoring();
+const monitorando = initMonitoring();
 
 const { port, nodeEnv } = require("./config/env");
 const app = require("./app");
@@ -18,6 +18,13 @@ async function start() {
 
 	server = app.listen(port, () => {
 		console.log(`Servidor rodando na porta ${port} (${nodeEnv})`);
+		/**
+		 * Sem esta linha não há como saber, olhando o deploy, se o
+		 * monitoramento subiu ligado. Falta de alerta é indistinguível de
+		 * ausência de erro — o silêncio parece sucesso justamente quando a
+		 * variável não chegou. Ver o comentário de SENTRY_DSN no render.yaml.
+		 */
+		console.log(`Monitoramento de erro: ${monitorando ? "ativo" : "INERTE (sem SENTRY_DSN)"}`);
 	});
 }
 
