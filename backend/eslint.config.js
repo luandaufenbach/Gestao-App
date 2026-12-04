@@ -63,6 +63,12 @@ module.exports = [
 			// dashboardController.js (470), models/User.js (383).
 			"quality/max-lines": ["warn", { max: 350 }],
 			/**
+			 * DÍVIDA RASTREADA, decidida em 04/12/2026: fica em "warn" e não será
+			 * zerada agora. Zerar significa criar um adaptador de log, que é
+			 * funcionalidade nova num app que mexe com dinheiro — muda toda linha
+			 * de log em produção e pede revisão própria, não entra de carona numa
+			 * limpeza de lint. O aviso fica de propósito, como lembrete visível.
+			 *
 			 * baseline 04/12/2026: 18 chamadas em 5 arquivos — server.js (8),
 			 * database/index.js (4), utils/mailer.js (3), config/env.js (2),
 			 * middlewares/errorHandler.js (1).
@@ -101,6 +107,11 @@ module.exports = [
 		 * Vem DEPOIS do bloco que liga a regra, e isso é obrigatório: para um
 		 * arquivo que casa com os dois, o flat config aplica o último: um "off"
 		 * ou um "warn" colocado antes seria sobrescrito sem aviso nenhum.
+		 *
+		 * DÍVIDA RASTREADA, decidida em 04/12/2026: fica em "warn". Quebrar
+		 * arquivo de teste move fixture entre arquivos, e é onde um teste some
+		 * sem ninguém notar — some do arquivo e some da suíte. O ganho é
+		 * cosmético e o risco cai justo na rede que segura todo o resto.
 		 *
 		 * baseline 04/12/2026: 6 arquivos — invoices (810), auth (696),
 		 * account (504), transactions (385), projection (360), reports (353).
