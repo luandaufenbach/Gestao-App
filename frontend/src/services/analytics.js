@@ -73,6 +73,40 @@ export async function initAnalytics() {
 		persistence: "localStorage",
 		person_profiles: "identified_only",
 		sanitize_properties: sanitize,
+
+		/*
+		 * ── O que o painel do PostHog PODE ligar sozinho ──────────────────
+		 *
+		 * Estas cinco chaves são diferentes das de cima: ausentes aqui, elas
+		 * não assumem um padrão fixo, elas consultam a configuração REMOTA do
+		 * projeto. Verificado no SDK (1.447.3), para o heatmap:
+		 *
+		 *   isUndefined(capture_heatmaps) ? (… ? remoto : …) : capture_heatmaps !== false
+		 *
+		 * Isto é, uma chave de ligar/desligar na conta do PostHog bastaria
+		 * para começar a coletar — sem deploy, sem revisão, sem ninguém aqui
+		 * saber. E a política de privacidade promete, por escrito, que só saem
+		 * o caminho da tela, o id da conta e sete marcos de uso. Promessa
+		 * publicada não pode depender de um clique no painel de um terceiro.
+		 *
+		 * Por isso cada uma é fixada em código, e não só desmarcada lá:
+		 *
+		 * - `capture_heatmaps` — movimento do mouse, rolagem e posição de
+		 *   clique. Nada disso está descrito na política.
+		 * - `capture_performance` — web vitals e tempo de rede, que viram um
+		 *   oitavo evento que a política não lista.
+		 * - `capture_dead_clicks` — registra ONDE a pessoa clicou sem efeito,
+		 *   junto com o elemento; mesmo problema do autocapture.
+		 * - `disable_surveys` e `disable_web_experiments` — não coletam, mas
+		 *   deixam o painel INJETAR interface e alterar o DOM remotamente.
+		 *   Num app onde a pessoa mexe no próprio dinheiro, mudança de tela
+		 *   vinda de fora do deploy não passa por revisão nenhuma.
+		 */
+		capture_heatmaps: false,
+		capture_performance: false,
+		capture_dead_clicks: false,
+		disable_surveys: true,
+		disable_web_experiments: true,
 	});
 
 	client = posthog;
