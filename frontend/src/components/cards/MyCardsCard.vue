@@ -159,12 +159,13 @@
 </template>
 
 <script setup>
-import { ref, reactive, onMounted, nextTick, useTemplateRef } from "vue";
+import { ref, onMounted } from "vue";
 import GaButton from "@/design-system/components/GaButton.vue";
 import GaIcon from "@/design-system/components/GaIcon.vue";
 import GaSelect from "@/design-system/components/GaSelect.vue";
 import { useBankCards } from "@/stores/bankCards";
 import { useDeleteConfirmation } from "@/services/useDeleteConfirmation";
+import { useBankCardForm } from "@/services/useBankCardForm";
 import ConfirmDialog from "../ConfirmDialog.vue";
 
 /**
@@ -216,47 +217,20 @@ const {
 } = useBankCards();
 const deleteConfirmation = useDeleteConfirmation(remove);
 
-const showForm = ref(false);
-const formElement = useTemplateRef("formElement");
-const saving = ref(false);
-const errorMessage = ref("");
+const {
+  showForm,
+  formElement,
+  saving,
+  errorMessage,
+  CARD_TYPE_OPTIONS,
+  form,
+  toggleForm,
+  saveCard,
+  openForm,
+} = useBankCardForm(createNew);
 
 /** Id do cartão com a estrela sendo salva, para travar cliques repetidos. */
 const starringId = ref(null);
-
-/** `--ink-900`, o neutro escuro do design system. */
-const DEFAULT_CARD_COLOR = "#141823";
-
-/** Mesmos dois valores do `<select>` de antes, na mesma ordem. */
-const CARD_TYPE_OPTIONS = [
-  { value: "credit", label: "Crédito" },
-  { value: "debit", label: "Débito" },
-];
-
-const form = reactive({
-  name: "",
-  bank: "",
-  lastFourDigits: "",
-  type: "credit",
-  color: DEFAULT_CARD_COLOR,
-});
-
-function resetForm() {
-  Object.assign(form, {
-    name: "",
-    bank: "",
-    lastFourDigits: "",
-    type: "credit",
-    color: DEFAULT_CARD_COLOR,
-    closingDay: null,
-    dueDay: null,
-  });
-}
-
-function toggleForm() {
-  showForm.value = !showForm.value;
-  errorMessage.value = "";
-}
 
 async function toggleStar(card) {
   errorMessage.value = "";
@@ -271,345 +245,9 @@ async function toggleStar(card) {
   }
 }
 
-async function saveCard() {
-  errorMessage.value = "";
-
-  const digitsOnly = String(form.lastFourDigits || "").replace(/\D/g, "");
-
-  if (!form.name.trim()) {
-    errorMessage.value = "Informe o nome do cartão.";
-    return;
-  }
-  if (digitsOnly.length !== 4) {
-    errorMessage.value = "Informe exatamente os 4 últimos dígitos.";
-    return;
-  }
-
-  const isCredit = form.type === "credit";
-  const hasClosing = isCredit && Boolean(form.closingDay);
-  const hasDue = isCredit && Boolean(form.dueDay);
-
-  // O backend recusa um dia sem o outro; avisamos antes de tentar.
-  if (hasClosing !== hasDue) {
-    errorMessage.value = "Informe o dia de fechamento e o de vencimento juntos.";
-    return;
-  }
-
-  saving.value = true;
-
-  try {
-    await createNew({
-      name: form.name.trim(),
-      bank: form.bank.trim(),
-      lastFourDigits: digitsOnly,
-      type: form.type,
-      color: form.color,
-      // Cartão de débito não tem fatura: os dias vão nulos.
-      closingDay: hasClosing ? form.closingDay : null,
-      dueDay: hasDue ? form.dueDay : null,
-    });
-
-    resetForm();
-    showForm.value = false;
-  } catch (err) {
-    // Antes, um erro aqui era completamente silencioso: saveCard não tinha
-    // try/catch e a promise rejeitada morria no console.
-    errorMessage.value = err.displayMessage ?? "Erro ao salvar cartão.";
-  } finally {
-    saving.value = false;
-  }
-}
-
 onMounted(loadBankCards);
-
-/**
- * Abre o formulário sem alternar, e rola até ele.
- *
- * O `toggleForm` do botão não serve a quem chama de fora: o guia de primeiro
- * uso (`OnboardingGuide`) pede "abra", e alternar fecharia o formulário se ele
- * já estivesse aberto. Não existe rota de cartões — o cadastro vive aqui
- * dentro —, então abrir daqui é o caminho, e não uma tela nova.
- *
- * Rolar é parte da ação, não enfeite: no celular esta coluna fica abaixo de
- * todo o grid, e um formulário que abre fora da área visível pareceria botão
- * que não fez nada. O `nextTick` é obrigatório — o elemento só existe depois
- * de o `v-if` reagir.
- */
-async function openForm() {
-  showForm.value = true;
-  errorMessage.value = "";
-
-  await nextTick();
-  formElement.value?.scrollIntoView({ behavior: "smooth", block: "center" });
-}
 
 defineExpose({ openForm });
 </script>
 
-<style scoped>
-.cards {
-	display: flex;
-	flex-direction: column;
-	gap: var(--space-4);
-	min-width: 0;
-	padding: var(--card-pad);
-	border: 1px solid var(--border-subtle);
-	border-radius: var(--radius-card);
-	background: var(--surface-card);
-	box-shadow: var(--shadow-xs);
-	color: var(--text-primary);
-}
-
-.cards__label {
-	font: var(--type-label);
-	letter-spacing: var(--ls-label);
-	text-transform: uppercase;
-	color: var(--text-tertiary);
-}
-
-.cards__stack {
-	display: flex;
-	flex-direction: column;
-	gap: var(--space-3);
-}
-
-/*
- * O cartão em si é "momento de marca": fundo da cor escolhida pelo usuário,
- * texto branco. Raio 12 como as linhas do sistema.
- */
-.cards__card {
-	position: relative;
-	overflow: hidden;
-	padding: var(--space-4);
-	border-radius: 12px;
-	color: #fff;
-}
-.cards__cardTop {
-	display: flex;
-	align-items: flex-start;
-	justify-content: space-between;
-	margin-bottom: var(--space-4);
-}
-.cards__cardTopEnd {
-	display: flex;
-	align-items: center;
-	gap: var(--space-2);
-}
-.cards__bank {
-	font: var(--type-micro);
-	letter-spacing: var(--ls-label);
-	text-transform: uppercase;
-	opacity: 0.8;
-}
-.cards__kind {
-	font: var(--fw-medium) var(--fs-caption) / 1 var(--font-ui);
-	opacity: 0.7;
-}
-
-.cards__star {
-	position: relative;
-	display: inline-flex;
-	align-items: center;
-	justify-content: center;
-	margin: calc(var(--space-1) * -1);
-	padding: var(--space-1);
-	border: 0;
-	border-radius: var(--radius-sm);
-	background: transparent;
-	color: rgba(255, 255, 255, 0.45);
-	cursor: pointer;
-	transition:
-		color var(--dur-fast) var(--ease-out),
-		transform var(--dur-fast) var(--ease-out);
-}
-.cards__star:hover:not(:disabled) {
-	color: rgba(255, 255, 255, 0.85);
-}
-.cards__star:disabled {
-	opacity: 0.5;
-	cursor: not-allowed;
-}
-.cards__star:focus-visible {
-	outline: none;
-	box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.7);
-}
-/*
- * Marcado: zest preenchido. O conjunto da skill só tem a estrela de contorno,
- * então o preenchimento vem daqui — a regra de CSS vence o atributo
- * `fill="none"` do `<svg>`, e os paths herdam o `fill` do pai.
- */
-.cards__star--on {
-	color: var(--accent);
-}
-.cards__star--on :deep(.ga-icon) {
-	fill: currentColor;
-}
-/*
- * Alvo de toque de 44px no celular por `::after`: o desenho da estrela e do
- * "✕" tem de continuar discreto dentro do cartão, então a área clicável
- * cresce sem ocupar espaço no layout.
- */
-@media (max-width: 767px) {
-	.cards__star::after,
-	.cards__remove::after {
-		content: "";
-		position: absolute;
-		inset: -11px;
-	}
-}
-
-.cards__digits {
-	margin: 0;
-	font: var(--fw-regular) var(--fs-body) / 1.4 var(--font-mono);
-	letter-spacing: 0.15em;
-	opacity: 0.9;
-}
-
-.cards__cardFoot {
-	display: flex;
-	align-items: flex-end;
-	justify-content: space-between;
-	margin-top: var(--space-3);
-}
-.cards__name {
-	font: var(--fw-medium) var(--fs-caption) / 1 var(--font-ui);
-	opacity: 0.7;
-}
-.cards__remove {
-	position: relative;
-	display: inline-flex;
-	align-items: center;
-	justify-content: center;
-	margin: calc(var(--space-1) * -1);
-	padding: var(--space-1);
-	border: 0;
-	border-radius: var(--radius-sm);
-	background: transparent;
-	color: rgba(255, 255, 255, 0.5);
-	cursor: pointer;
-	transition: color var(--dur-fast) var(--ease-out);
-}
-.cards__remove:hover {
-	color: rgba(255, 255, 255, 0.9);
-}
-.cards__remove:focus-visible {
-	outline: none;
-	box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.7);
-}
-
-.cards__empty {
-	margin: 0;
-	padding: var(--space-4) 0;
-	text-align: center;
-	font: var(--type-small);
-	color: var(--text-tertiary);
-}
-
-.cards__error {
-	margin: 0;
-	font: var(--type-caption);
-	color: var(--feedback-danger);
-}
-
-.cards__add {
-	display: flex;
-	align-items: center;
-	justify-content: center;
-	gap: var(--space-2);
-	width: 100%;
-	/* `--hit-min`: alvo de 44px também no desktop — é um botão de largura
-	   inteira, então a altura não custa nada ao layout. */
-	min-height: var(--hit-min);
-	padding: var(--space-2-5) 0;
-	border: 1.5px dashed var(--border-dashed);
-	border-radius: 12px;
-	background: transparent;
-	color: var(--text-tertiary);
-	font: var(--type-body-strong);
-	cursor: pointer;
-	transition:
-		border-color var(--dur-base) var(--ease-out),
-		background var(--dur-base) var(--ease-out),
-		color var(--dur-base) var(--ease-out);
-}
-.cards__add:hover {
-	border-color: var(--cobalt-300);
-	background: var(--brand-primary-soft);
-	color: var(--text-brand);
-}
-.cards__add:focus-visible {
-	outline: none;
-	border-color: var(--border-focus);
-	box-shadow: var(--ring-focus);
-}
-
-.cards__form {
-	display: flex;
-	flex-direction: column;
-	gap: var(--space-3);
-	padding: var(--space-4);
-	border: 1px solid var(--border-default);
-	border-radius: 12px;
-}
-.cards__formTitle {
-	margin: 0;
-	font: var(--fw-medium) var(--fs-body) / 1.3 var(--font-display);
-	letter-spacing: var(--ls-title);
-	color: var(--text-primary);
-}
-
-/* Campo no padrão do sistema: raio 10, fio `--border-default`, foco cobalt. */
-.cards__input {
-	width: 100%;
-	padding: var(--space-2) var(--space-3);
-	border: 1px solid var(--border-default);
-	border-radius: var(--radius-control);
-	background: var(--surface-card);
-	font: var(--type-body);
-	color: var(--text-primary);
-}
-.cards__input::placeholder {
-	color: var(--text-tertiary);
-}
-.cards__input:focus {
-	outline: none;
-	border-color: var(--border-focus);
-	box-shadow: var(--ring-focus);
-}
-/* `.cards__input--select` saiu junto com o `<select>` que a usava. */
-
-.cards__days {
-	display: grid;
-	grid-template-columns: 1fr 1fr;
-	gap: var(--space-2);
-}
-.cards__fieldLabel {
-	display: block;
-	margin-bottom: var(--space-1);
-	font: var(--type-caption);
-	color: var(--text-secondary);
-}
-
-.cards__colorRow {
-	display: flex;
-	align-items: center;
-	gap: var(--space-2);
-}
-.cards__colorRow .cards__fieldLabel {
-	margin-bottom: 0;
-}
-.cards__color {
-	width: 48px;
-	height: 32px;
-	padding: 0;
-	border: 1px solid var(--border-default);
-	border-radius: var(--radius-sm);
-	background: var(--surface-card);
-	cursor: pointer;
-}
-
-.cards__formActions {
-	display: flex;
-	gap: var(--space-2);
-}
-</style>
+<style scoped src="./MyCardsCard.css"></style>
