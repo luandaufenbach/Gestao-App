@@ -1,0 +1,435 @@
+/*
+ * Folha da página pública. Vive fora do `.vue` só por tamanho: eram 518 das
+ * 1003 linhas do arquivo, e folha de estilo comprida não é problema de
+ * fatoração, é folha de estilo comprida.
+ *
+ * Continua `scoped`, e isso importa: a tag que importa este arquivo é
+ * `<style scoped src>`, que o compilador de SFC trata exatamente como se o
+ * conteúdo estivesse inline. Sem o `scoped`, cada seletor perderia um
+ * atributo de especificidade e passaria a disputar com o CSS global do design
+ * system — um bug de layout difícil de achar em troca de nada.
+ *
+ * As classes `lp__` não aparecem em nenhum outro arquivo do projeto.
+ */
+
+.lp {
+	min-height: 100dvh;
+	background: var(--bg-app);
+	color: var(--text-primary);
+}
+
+.lp__container {
+	width: 100%;
+	max-width: 1080px;
+	margin: 0 auto;
+	padding: 0 var(--space-6);
+}
+
+.lp__estreito {
+	max-width: 720px;
+}
+
+/* ── Seções ────────────────────────────────────────────────────── */
+
+.lp__secao {
+	padding: clamp(var(--space-12), 8vw, var(--space-20)) 0;
+	/* O topo é sticky: sem isto a âncora de #precos para o título embaixo dele. */
+	scroll-margin-top: var(--topbar-height);
+}
+
+.lp__secao--clara {
+	background: var(--surface-card);
+	border-block: 1px solid var(--border-subtle);
+}
+
+.lp__secao--marca {
+	background: var(--surface-brand);
+}
+
+.lp__heroi {
+	padding-top: clamp(var(--space-10), 6vw, var(--space-16));
+}
+
+.lp__heroiCorpo {
+	display: flex;
+	max-width: 880px;
+	flex-direction: column;
+	gap: var(--space-6);
+}
+
+/*
+ * Manchete no padrão do design system: afirmação simples e remate em itálico
+ * cobalt. O itálico é sintético (a Outfit não tem corte itálico próprio), o que
+ * a skill prevê para palavra de destaque.
+ */
+.lp__h1 {
+	margin: 0;
+	font: var(--fw-medium) clamp(34px, 6vw, 60px) / 1.05 var(--font-display);
+	letter-spacing: var(--ls-display);
+}
+
+.lp__h1 em,
+.lp__h2 em {
+	display: block;
+	color: var(--text-brand);
+	font-style: italic;
+}
+
+.lp__h2 {
+	margin: 0 0 var(--space-4);
+	font: var(--fw-medium) clamp(26px, 4vw, 40px) / 1.1 var(--font-display);
+	letter-spacing: var(--ls-heading);
+	text-align: center;
+}
+
+.lp__h2--esquerda {
+	text-align: left;
+}
+
+.lp__h2--inverso {
+	color: var(--text-on-brand);
+}
+
+.lp__h2--inverso em {
+	color: var(--accent);
+}
+
+.lp__chamada {
+	margin: 0;
+	max-width: 62ch;
+	font: var(--type-body-lg);
+	font-size: clamp(16px, 2vw, 19px);
+	color: var(--text-secondary);
+}
+
+.lp__texto {
+	margin: 0 0 var(--space-4);
+	font: var(--type-body-lg);
+	color: var(--text-secondary);
+}
+
+.lp__texto--centro {
+	margin-inline: auto;
+	margin-bottom: var(--space-8);
+	max-width: 60ch;
+	text-align: center;
+}
+
+.lp__texto--inverso {
+	color: rgba(255, 255, 255, 0.88);
+}
+
+.lp__linkInverso {
+	color: var(--text-on-brand);
+	text-decoration: underline;
+	text-underline-offset: 3px;
+}
+
+/* ── Ações e a linha de risco ──────────────────────────────────── */
+
+.lp__acoes {
+	display: flex;
+	flex-wrap: wrap;
+	gap: var(--space-3);
+}
+
+.lp__acoes--centro {
+	justify-content: center;
+}
+
+.lp__risco {
+	margin: 0;
+	font: var(--type-small);
+	color: var(--text-tertiary);
+}
+
+.lp__acoes--centro + .lp__risco {
+	text-align: center;
+	margin-top: var(--space-3);
+}
+
+.lp__risco--inverso {
+	color: rgba(255, 255, 255, 0.72);
+}
+
+/* ── Lista do que não faz ──────────────────────────────────────── */
+
+.lp__nao {
+	display: grid;
+	gap: var(--space-3);
+	margin: var(--space-6) 0 0;
+	padding: 0;
+	list-style: none;
+}
+
+.lp__nao li {
+	display: flex;
+	align-items: center;
+	gap: var(--space-3);
+	padding: var(--space-3) var(--space-4);
+	border: 1px solid var(--border-subtle);
+	border-radius: var(--radius-card);
+	background: var(--surface-card);
+	font: var(--type-body);
+	color: var(--text-primary);
+}
+
+.lp__nao :deep(svg) {
+	flex: none;
+	color: var(--feedback-danger);
+}
+
+/* ── Cards de capacidade ───────────────────────────────────────── */
+
+.lp__cards {
+	display: grid;
+	gap: var(--space-4);
+	margin: 0;
+	padding: 0;
+	list-style: none;
+	grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+}
+
+.lp__card {
+	display: flex;
+	flex-direction: column;
+	gap: var(--space-2);
+	padding: var(--space-6);
+	border: 1px solid var(--border-subtle);
+	border-radius: var(--radius-panel);
+	background: var(--bg-app);
+}
+
+.lp__cardIcone {
+	display: inline-flex;
+	width: 40px;
+	height: 40px;
+	align-items: center;
+	justify-content: center;
+	margin-bottom: var(--space-2);
+	border-radius: var(--radius-control);
+	background: var(--brand-primary-soft);
+	color: var(--brand-primary);
+}
+
+.lp__cardTitulo {
+	margin: 0;
+	font: var(--type-subtitle);
+}
+
+.lp__cardTexto {
+	margin: 0;
+	font: var(--type-body);
+	color: var(--text-secondary);
+}
+
+.lp__selo {
+	display: inline-block;
+	margin-left: var(--space-2);
+	padding: 2px var(--space-2);
+	border-radius: var(--radius-pill);
+	background: var(--brand-primary);
+	color: var(--text-on-brand);
+	font: var(--fw-semibold) var(--fs-caption) / 1.4 var(--font-ui);
+	letter-spacing: 0.02em;
+	/* O titulo é maior; sem isto o selo estica a linha do cabeçalho. */
+	vertical-align: middle;
+}
+
+/* ── Preço: os dois planos ─────────────────────────────────────── */
+
+.lp__planos {
+	display: grid;
+	gap: var(--space-4);
+	margin-bottom: var(--space-8);
+	/* 320px para os dois cartões caberem lado a lado nos 1080px do container e
+	   empilharem sozinhos no celular, sem media query. */
+	grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+}
+
+.lp__plano {
+	display: flex;
+	flex-direction: column;
+	gap: var(--space-1);
+	padding: var(--space-6);
+	border-radius: var(--radius-panel);
+	/*
+	  Cartão branco sobre o cobalt chapado da seção, e não vidro: a skill
+	  reserva o vidro para cima da IMAGEM de marca, e aqui o fundo é cor
+	  sólida. Branco translúcido também deixaria o preço com pouco contraste,
+	  que é justamente o número que precisa ser lido sem esforço.
+	*/
+	background: var(--surface-card);
+	color: var(--text-primary);
+}
+
+/* O pago é o recomendado: aro de destaque, sem mudar a cor de fundo. */
+.lp__plano--pro {
+	box-shadow: 0 0 0 2px var(--accent);
+}
+
+.lp__planoNome {
+	margin: 0;
+	font: var(--type-body-strong);
+	color: var(--text-secondary);
+	text-transform: uppercase;
+	letter-spacing: 0.08em;
+}
+
+.lp__planoPreco {
+	margin: 0;
+	font: var(--fw-semibold) clamp(32px, 5vw, 44px) / 1.1 var(--font-display);
+	letter-spacing: var(--ls-display);
+	color: var(--text-primary);
+}
+
+.lp__planoPreco small {
+	font: var(--type-body);
+	color: var(--text-secondary);
+}
+
+.lp__planoNota {
+	margin: 0 0 var(--space-4);
+	font: var(--type-small);
+	color: var(--text-tertiary);
+}
+
+.lp__planoLista {
+	display: grid;
+	gap: var(--space-3);
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.lp__planoLista li {
+	display: flex;
+	align-items: flex-start;
+	gap: var(--space-3);
+	font: var(--type-body);
+	color: var(--text-primary);
+}
+
+.lp__planoLista :deep(svg) {
+	flex: none;
+	/* Alinha o traço do visto com a primeira linha do texto, não com o topo. */
+	margin-top: 4px;
+	color: var(--feedback-success);
+}
+
+/* ── Fatura: duas colunas ──────────────────────────────────────── */
+
+.lp__duas {
+	display: grid;
+	gap: clamp(var(--space-6), 5vw, var(--space-12));
+	align-items: center;
+	grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+}
+
+.lp__recibo {
+	display: flex;
+	flex-direction: column;
+	gap: var(--space-3);
+	padding: var(--space-6);
+	border: 1px solid var(--border-subtle);
+	border-radius: var(--radius-panel);
+	background: var(--surface-card);
+	box-shadow: var(--shadow-md);
+}
+
+.lp__reciboLinha {
+	display: flex;
+	justify-content: space-between;
+	gap: var(--space-4);
+	margin: 0;
+	font: var(--type-body);
+	color: var(--text-secondary);
+}
+
+.lp__reciboLinha strong {
+	color: var(--text-primary);
+}
+
+.lp__reciboDestaque {
+	display: flex;
+	align-items: center;
+	gap: var(--space-2);
+	margin: var(--space-1) 0 0;
+	padding-top: var(--space-4);
+	border-top: 1px solid var(--border-subtle);
+	font: var(--type-subtitle);
+	color: var(--text-brand);
+}
+
+/* ── Dúvidas ───────────────────────────────────────────────────── */
+
+.lp__faq {
+	display: flex;
+	flex-direction: column;
+	gap: var(--space-2);
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.lp__duvida {
+	border: 1px solid var(--border-subtle);
+	border-radius: var(--radius-card);
+	background: var(--bg-app);
+}
+
+.lp__pergunta {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: var(--space-4);
+	padding: var(--space-4) var(--space-5);
+	cursor: pointer;
+	font: var(--type-body-strong);
+	font-size: var(--fs-body-lg);
+	list-style: none;
+}
+
+.lp__pergunta::-webkit-details-marker {
+	display: none;
+}
+
+.lp__pergunta :deep(svg) {
+	flex: none;
+	color: var(--text-tertiary);
+	transition: transform var(--dur-fast) var(--ease-out);
+}
+
+.lp__duvida[open] .lp__pergunta :deep(svg) {
+	transform: rotate(180deg);
+}
+
+.lp__resposta {
+	margin: 0;
+	padding: 0 var(--space-5) var(--space-5);
+	font: var(--type-body-lg);
+	color: var(--text-secondary);
+}
+
+/* ── Fechamento ────────────────────────────────────────────────── */
+
+.lp__fechamento {
+	text-align: center;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.lp__pergunta :deep(svg) {
+		transition: none;
+	}
+}
+
+@media (max-width: 640px) {
+	.lp__container {
+		padding: 0 var(--page-pad-mobile);
+	}
+
+	.lp__acoes :deep(.ga-btn),
+	.lp__acoes > a {
+		width: 100%;
+	}
+}
