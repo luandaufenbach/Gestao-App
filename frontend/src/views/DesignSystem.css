@@ -1,0 +1,198 @@
+/*
+ * Folha da página de conferência do design system. Fora do `.vue` por
+ * tamanho: eram 192 das 608 linhas do arquivo.
+ *
+ * Continua `scoped` — quem importa é `<style scoped src>`, que o compilador
+ * de SFC trata como se o conteúdo estivesse inline.
+ */
+
+/*
+ * Só tokens. Nenhum valor de cor, raio ou espaçamento fora deles — exceto as
+ * larguras de coluna da grade, que são medida de layout da própria página.
+ */
+.ds {
+	min-height: 100vh;
+	background: var(--bg-app);
+	color: var(--text-primary);
+	font: var(--type-body);
+	padding: var(--page-pad-mobile);
+	display: flex;
+	flex-direction: column;
+	gap: var(--space-12);
+}
+@media (min-width: 768px) {
+	.ds {
+		padding: var(--space-12) var(--page-pad);
+	}
+}
+
+.ds__head {
+	display: flex;
+	flex-direction: column;
+	gap: var(--space-2);
+}
+.ds__eyebrow {
+	font: var(--type-label);
+	letter-spacing: var(--ls-label);
+	text-transform: uppercase;
+	color: var(--text-tertiary);
+	margin: 0;
+}
+.ds__h1 {
+	font: var(--type-heading);
+	letter-spacing: var(--ls-heading);
+	margin: 0;
+}
+.ds__lead {
+	font: var(--type-body-lg);
+	color: var(--text-secondary);
+	margin: 0;
+	max-width: 60ch;
+}
+
+.ds__section {
+	display: flex;
+	flex-direction: column;
+	gap: var(--space-5);
+	border-top: 1px solid var(--border-subtle);
+	padding-top: var(--space-8);
+}
+.ds__h2 {
+	font: var(--type-title);
+	letter-spacing: var(--ls-title);
+	margin: 0;
+}
+.ds__h3 {
+	font: var(--type-body-strong);
+	color: var(--text-secondary);
+	margin: 0;
+}
+.ds__note {
+	font: var(--type-small);
+	color: var(--text-secondary);
+	margin: 0;
+	max-width: 70ch;
+}
+.ds__groupName {
+	font: var(--type-label);
+	letter-spacing: var(--ls-label);
+	text-transform: uppercase;
+	color: var(--text-tertiary);
+	margin: 0 0 var(--space-2);
+}
+
+.ds__rows,
+.ds__ramp,
+.ds__types {
+	display: flex;
+	flex-direction: column;
+	gap: var(--space-4);
+}
+.ds__row {
+	display: flex;
+	flex-direction: column;
+	gap: var(--space-2);
+	padding-bottom: var(--space-4);
+	border-bottom: 1px solid var(--border-subtle);
+}
+.ds__rowHead {
+	display: flex;
+	align-items: baseline;
+	gap: var(--space-2);
+	flex-wrap: wrap;
+}
+.ds__rowName {
+	font: var(--type-body-strong);
+	color: var(--text-primary);
+}
+.ds__rowHint {
+	font: var(--type-caption);
+	color: var(--text-tertiary);
+}
+.ds__samples {
+	display: flex;
+	align-items: center;
+	flex-wrap: wrap;
+	gap: var(--space-3);
+}
+/*
+ * Os gráficos vão dentro de um card, como nas telas reais: a pastilha do
+ * tooltip e o realce do topo da barra foram medidos contra `--surface-card`,
+ * não contra o fundo da página.
+ */
+.ds__chart {
+	padding: var(--card-pad);
+	border: 1px solid var(--border-subtle);
+	border-radius: var(--radius-card);
+	background: var(--surface-card);
+	box-shadow: var(--shadow-xs);
+	min-width: 0;
+	/*
+	 * O `charts.css` empilha a rosca com `@container (max-width:400px)`, e quem
+	 * declara o container no sistema é o `.gx-card`. Como aqui o card é este
+	 * envoltório, é ele que precisa declarar — sem isto a consulta nunca
+	 * dispara e a legenda da rosca vaza 26px da tela em 375px.
+	 */
+	container-type: inline-size;
+}
+
+/* A variante `glass` só se lê sobre a imagem de marca. */
+.ds__samples--onBrand {
+	background: var(--gradient-sky);
+	padding: var(--space-4);
+}
+.ds__block {
+	max-width: 420px;
+}
+
+.ds__swatches {
+	display: grid;
+	grid-template-columns: repeat(auto-fill, minmax(104px, 1fr));
+	gap: var(--space-3);
+}
+.ds__swatch {
+	display: flex;
+	flex-direction: column;
+	gap: var(--space-1);
+	min-width: 0;
+}
+.ds__chip {
+	height: var(--space-12);
+	box-shadow: var(--shadow-inset-hairline);
+}
+.ds__swatchName {
+	font: var(--type-caption);
+	color: var(--text-secondary);
+	overflow-wrap: anywhere;
+}
+
+.ds__icons {
+	display: grid;
+	grid-template-columns: repeat(auto-fill, minmax(124px, 1fr));
+	gap: var(--space-3);
+}
+.ds__icon {
+	display: flex;
+	align-items: center;
+	gap: var(--space-2);
+	min-width: 0;
+	color: var(--text-secondary);
+}
+
+.ds__type {
+	display: flex;
+	flex-direction: column;
+	gap: var(--space-1);
+	padding-bottom: var(--space-4);
+	border-bottom: 1px solid var(--border-subtle);
+}
+.ds__typeMeta {
+	display: flex;
+	align-items: baseline;
+	gap: var(--space-2);
+	flex-wrap: wrap;
+}
+.ds__typeSample {
+	margin: 0;
+	overflow-wrap: anywhere;
+}
