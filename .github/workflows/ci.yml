@@ -1,0 +1,71 @@
+# Portão automático dos dois pacotes. Os comandos são os mesmos que o CLAUDE.md
+# manda rodar na máquina; aqui eles passam a valer sem depender de lembrar.
+#
+# Nenhum segredo é necessário, e nada toca o banco de produção: a suíte sobe um
+# MongoDB em memória e o tests/setup.js define as variáveis que a aplicação
+# valida no boot (ver backend/src/config/env.js).
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  backend:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: backend
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          # O package.json pede >=20; 22 é o LTS que também serve ao frontend.
+          node-version: "22"
+          cache: npm
+          cache-dependency-path: backend/package-lock.json
+
+      # O mongodb-memory-server baixa o binário do mongod, e o hookTimeout da
+      # suíte é de 120s — sem cache, um download lento reprova o job sem haver
+      # defeito nenhum no código.
+      #
+      # As duas etapas abaixo vêm ANTES do `npm ci` de propósito. O pacote tem
+      # um `postinstall` que já baixa o binário, então a variável precisa estar
+      # definida e o cache restaurado quando a instalação roda — senão o
+      # `npm ci` baixa para node_modules/.cache, o `npm test` baixa nos 90s
+      # dele outra vez, e o cache guarda um diretório que ninguém usou.
+      #
+      # O diretório fica FORA de node_modules porque o `npm ci` apaga aquele
+      # diretório inteiro, e o cache não sobreviveria ali. A chave inclui o
+      # lockfile para que uma troca de versão do mongodb-memory-server baixe o
+      # binário novo em vez de reusar o antigo.
+      - name: Aponta o diretório do binário do mongod
+        run: echo "MONGOMS_DOWNLOAD_DIR=$HOME/.cache/mongodb-binaries" >> "$GITHUB_ENV"
+      - uses: actions/cache@v6
+        with:
+          path: ~/.cache/mongodb-binaries
+          key: mongod-${{ runner.os }}-${{ hashFiles('backend/package-lock.json') }}
+          restore-keys: mongod-${{ runner.os }}-
+
+      - run: npm ci
+      - run: npm run lint:check
+      - run: npm run format:check
+      - run: npm test
+
+  frontend:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: frontend
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: "22"
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+      - run: npm ci
+      - run: npm run lint:check
+      - run: npm run format:check
+      - run: npm run build
