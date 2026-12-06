@@ -68,7 +68,7 @@ defineProps({
         <header class="legal__head">
           <h1 class="legal__title">{{ title }}</h1>
           <p class="legal__meta">
-            Vigência a partir de 2 de dezembro de 2026
+            Vigência a partir de 6 de dezembro de 2026
           </p>
         </header>
 

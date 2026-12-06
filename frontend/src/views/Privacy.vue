@@ -13,7 +13,10 @@
  *                             frontend/src/views/Account.vue
  *   - tokens e validades .... PASSWORD_RESET_TTL_MS (1h) e
  *                             EMAIL_VERIFICATION_TTL_MS (24h) em User.js
- *   - sessão de 7 dias ...... jwtExpiresIn em backend/src/config/env.js
+ *   - validade da sessão .... jwtExpiresIn e refreshExpiresInDays em
+ *                             backend/src/config/env.js
+ *   - assinatura e Pix ...... backend/src/services/asaas.js,
+ *                             backend/src/models/WebhookEvent.js
  *   - token no navegador .... tokenStorage em frontend/src/services/http.js
  *   - limites por IP ........ backend/src/app.js, routes/auth.js,
  *                             routes/account.js
@@ -125,14 +128,23 @@ import LegalShell from "../components/LegalShell.vue";
 
     <h3>O que NÃO coletamos</h3>
     <p>
-      Esta lista é tão importante quanto a de cima. O app não pede e não armazena: CPF, RG ou
-      qualquer documento; endereço residencial; telefone; data de nascimento; foto; senha do seu
-      banco; número completo de cartão ou código de segurança (CVV); dados de localização; nem
+      Esta lista é tão importante quanto a de cima. O app não pede e não armazena: RG, CNH ou
+      qualquer outro documento de identidade; endereço residencial; telefone; data de
+      nascimento; foto; senha do seu banco; número completo de cartão ou código de segurança
+      (CVV); dados de localização; nem
       qualquer dado sensível na definição da LGPD — origem racial, convicção religiosa, opinião
       política, saúde, vida sexual, biometria ou genética. Também não usamos cookie de publicidade
       nem pixel de rede social. Usamos uma ferramenta de medição de uso, e ela está descrita abaixo,
       em <strong>com quem compartilhamos</strong>: ela registra quais telas foram abertas, não o que
       está escrito nelas.
+    </p>
+    <p>
+      Uma exceção, dita com precisão, porque dizer "não pedimos CPF" seria mentira a partir do
+      plano pago: <strong>o CPF é pedido</strong> uma vez, na tela de assinatura. A API do
+      provedor de pagamento o exige para emitir o Pix, e isso não é escolha nossa. O número
+      atravessa o nosso servidor só para ser repassado a ele e
+      <strong>não é gravado na nossa base</strong> — nem em texto, nem em hash, nem nos
+      registros do servidor. Quem usa o app de graça nunca é perguntado.
     </p>
 
     <h2>Para que usamos cada dado, e com qual base legal</h2>
@@ -167,8 +179,8 @@ import LegalShell from "../components/LegalShell.vue";
         disponível e as contas protegidas contra ataque automatizado.
       </li>
       <li>
-        <strong>Entender se o app está sendo útil</strong> — caminho das telas abertas e três
-        marcos de uso: visita, cadastro concluído e transação criada.
+        <strong>Entender se o app está sendo útil</strong> — caminho das telas abertas e os sete
+        marcos de uso detalhados em <strong>com quem compartilhamos</strong>.
         <em>Base legal: legítimo interesse</em> (artigo 7º, inciso IX), no interesse de saber onde
         as pessoas desistem e consertar a parte que atrapalha. O que está escrito nos seus
         lançamentos não entra nessa medição.
@@ -176,6 +188,12 @@ import LegalShell from "../components/LegalShell.vue";
       <li>
         <strong>Corrigir falhas</strong> — registros técnicos de erro.
         <em>Base legal: legítimo interesse</em> (artigo 7º, inciso IX).
+      </li>
+      <li>
+        <strong>Cobrar a assinatura</strong>, se você assinar o plano pago — nome, e-mail e CPF
+        enviados ao provedor de pagamento, mais os identificadores que ele devolve.
+        <em>Base legal: execução de contrato</em> (artigo 7º, inciso V). Sem o documento o
+        provedor não emite a cobrança, e sem cobrança não há plano pago.
       </li>
       <li>
         <strong>Cumprir obrigação legal ou ordem judicial</strong>, se houver.
@@ -210,6 +228,14 @@ import LegalShell from "../components/LegalShell.vue";
         recuperação de senha. Não enviamos e-mail de propaganda.
       </li>
       <li>
+        <strong>Asaas</strong> (Asaas Gestão Financeira Instituição de Pagamento S.A., CNPJ
+        19.540.550/0001-21) — cobrança do plano pago por Pix. Recebe o seu
+        <strong>nome</strong>, o seu <strong>e-mail</strong>, o seu <strong>CPF</strong> e o
+        identificador interno da sua conta, mais o valor e o ciclo do plano escolhido. É ele
+        que emite o Pix e nos avisa quando o pagamento entra. Nada do que você lança no app é
+        enviado para lá, e se você nunca assinar, nenhum dado seu chega a esse provedor.
+      </li>
+      <li>
         <strong>Sentry</strong>
         (Functional Software, Inc., que opera como Sentry) — monitoramento de
         erro. Recebe só as falhas inesperadas do servidor: a mensagem técnica, o rastro de pilha e o
@@ -223,8 +249,9 @@ import LegalShell from "../components/LegalShell.vue";
         Serve para uma pergunta só: de cada cem pessoas que chegam ao app, quantas criam conta e
         quantas chegam a lançar a primeira transação. Recebe o <strong>caminho da tela</strong> que
         você abriu, sem nada do que vem depois do <code>?</code> no endereço, e o
-        <strong>identificador interno da sua conta</strong>. Junto com eles vão sete marcos de
-        uso, e nenhum outro: visita a uma tela, cadastro concluído, transação criada, aviso de
+        <strong>identificador interno da sua conta</strong>. Junto com eles vão o registro da
+        visita a cada tela e sete marcos de uso, e nenhum outro: cadastro concluído,
+        transação criada, aviso de
         recurso pago exibido, convite ao plano Pro exibido, convite ao plano Pro clicado, tela de
         planos aberta e início de assinatura. O tipo do lançamento vai junto — receita, despesa,
         guardado —, e o nome do recurso ou do plano quando o marco for sobre assinatura, mas
@@ -242,7 +269,9 @@ import LegalShell from "../components/LegalShell.vue";
     <p>
       A infraestrutura fica em mais de um país, e vale ser específico sobre cada parte. O
       <strong>banco de dados</strong> (MongoDB Atlas) e o <strong>provedor de e-mail</strong>
-      (Resend) operam em <strong>São Paulo, no Brasil</strong>. Já o
+      (Resend) operam em <strong>São Paulo, no Brasil</strong>, e o
+      <strong>provedor de pagamento</strong> (Asaas) é instituição brasileira autorizada pelo
+      Banco Central, que processa no Brasil. Já o
       <strong>servidor da aplicação</strong> (Render) fica em
       <strong>Oregon, nos Estados Unidos</strong>, e é por ele que seus dados passam a cada
       requisição; Sentry e PostHog também processam fora do Brasil. Essa transferência
@@ -270,8 +299,19 @@ import LegalShell from "../components/LegalShell.vue";
         usado.
       </li>
       <li>
-        <strong>Sua sessão</strong>: o acesso dura 7 dias, depois dos quais é preciso entrar de
-        novo.
+        <strong>Sua sessão</strong>: o token de acesso vale <strong>15 minutos</strong> e o de
+        renovação, <strong>30 dias</strong>. Enquanto você usa o app a renovação é automática;
+        passados 30 dias sem usar, é preciso entrar de novo.
+      </li>
+      <li>
+        <strong>Os identificadores da sua assinatura</strong> no provedor de pagamento:
+        enquanto a conta existir. Vão embora com ela — e a recorrência é cancelada no provedor
+        <em>antes</em> de qualquer dado ser apagado, para não sobrar cobrança sem conta.
+      </li>
+      <li>
+        <strong>Os avisos de pagamento</strong> que o provedor nos envia: guardados por
+        <strong>90 dias</strong> e descartados automaticamente. Servem para não contar o mesmo
+        pagamento duas vezes e para investigar cobrança que destoe.
       </li>
       <li>
         <strong>Registros do servidor e contadores de IP</strong>: ficam por pouco tempo, pelo prazo

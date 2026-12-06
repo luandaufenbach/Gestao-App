@@ -71,7 +71,7 @@ export default [
 			 * não impede vira mais um aviso numa lista de avisos.
 			 *
 			 * Um `wc -l` acha um arquivo a mais, e a diferença não é defeito de
-			 * contagem: a regra isenta Privacy.vue (407) porque o `<script setup>` dele
+			 * contagem: a regra isenta Privacy.vue (448) porque o `<script setup>` dele
 			 * é só um import, e um programa sem instrução executável é tratado como
 			 * módulo de repasse. A heurística foi escrita para barril de TypeScript e
 			 * num SFC ela erra o alvo, porque ali o conteúdo está no template. Na
