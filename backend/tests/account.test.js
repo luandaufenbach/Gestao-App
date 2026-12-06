@@ -1,4 +1,4 @@
-import { describe, it, expect, beforeEach } from "vitest";
+import { describe, it, expect, beforeEach, afterEach, vi } from "vitest";
 import mongoose from "mongoose";
 import { app, request, createUser, firstCategoryId, createCreditCard } from "./helpers.js";
 
@@ -376,6 +376,101 @@ describe("DELETE /account", () => {
 
 		expect(await contarPorUsuario(titular.user.id)).toEqual(antes);
 		expect(await contarPorUsuario(vizinho.user.id)).toMatchObject({ users: 1 });
+	});
+});
+
+/**
+ * A assinatura no provedor, na hora de apagar a conta (ROADMAP 2.2).
+ *
+ * O `fetch` é dublado aqui pela mesma razão de subscription.test.js: o Asaas é
+ * serviço de terceiro, e teste que depende da rede de outra empresa falha por
+ * motivo que não é o nosso. O banco continua real.
+ */
+describe("DELETE /account e a assinatura no Asaas", () => {
+	const SUBSCRIPTION = { id: "sub_conta_001", invoiceUrl: "https://x.asaas.com/i/x" };
+
+	/** Resposta crua do provedor, como o `fetch` a devolveria. */
+	const resposta = (status, dados) => new Response(JSON.stringify(dados), { status });
+
+	/** Dubla o Asaas; `aoCancelar` decide a resposta do DELETE da assinatura. */
+	function dublarAsaas(aoCancelar = () => resposta(200, { deleted: true })) {
+		return vi.spyOn(globalThis, "fetch").mockImplementation(async (url, options) => {
+			const caminho = String(url);
+			const ok = (dados) => resposta(200, dados);
+			const ehPost = options?.method === "POST";
+
+			if (caminho.endsWith("/customers")) return ok({ id: "cus_conta_001" });
+			if (caminho.endsWith("/subscriptions") && ehPost) return ok(SUBSCRIPTION);
+			if (caminho.includes("/subscriptions/") && !ehPost) return aoCancelar();
+
+			throw new Error(`fetch não esperado: ${options?.method} ${caminho}`);
+		});
+	}
+
+	const assinar = () =>
+		titular
+			.auth(request(app).post("/subscriptions"))
+			.send({ cpfCnpj: "12345678909" })
+			.expect(201);
+
+	/** O DELETE que o provedor recebeu, se recebeu. */
+	const cancelamentos = (dublê) =>
+		dublê.mock.calls.filter(
+			([url, opcoes]) => opcoes?.method === "DELETE" && String(url).includes("/subscriptions/")
+		);
+
+	afterEach(() => {
+		vi.restoreAllMocks();
+	});
+
+	it("cancela a recorrência no provedor antes de apagar os dados", async () => {
+		const dublê = dublarAsaas();
+		await assinar();
+
+		await excluir(titular, SENHA).expect(200);
+
+		const chamadas = cancelamentos(dublê);
+		expect(chamadas).toHaveLength(1);
+		expect(String(chamadas[0][0])).toContain(`/subscriptions/${SUBSCRIPTION.id}`);
+		expect(await contarPorUsuario(titular.user.id)).toMatchObject({ users: 0 });
+	});
+
+	/**
+	 * 404 significa que a assinatura já não existe lá — cancelada no painel do
+	 * Asaas, por exemplo. É o estado que se queria alcançar, não uma falha.
+	 */
+	it("assinatura que já não existe no provedor não impede a exclusão", async () => {
+		dublarAsaas(() => resposta(404, { errors: [{ description: "Não encontrado" }] }));
+		await assinar();
+
+		await excluir(titular, SENHA).expect(200);
+
+		expect(await contarPorUsuario(titular.user.id)).toMatchObject({ users: 0 });
+	});
+
+	/**
+	 * O caso que motivou tudo: se o cancelamento falha e a exclusão segue, o
+	 * `subscriptionId` vai embora com o documento e a recorrência fica viva sem
+	 * ninguém que possa pará-la. Melhor devolver erro e nada apagar.
+	 */
+	it("falha no provedor responde 503 e não apaga NADA", async () => {
+		dublarAsaas(() => resposta(500, { errors: [{ description: "Instabilidade" }] }));
+		await assinar();
+		await semearConta(titular, MARCA_A);
+		const antes = await contarPorUsuario(titular.user.id);
+
+		await excluir(titular, SENHA).expect(503);
+
+		expect(await contarPorUsuario(titular.user.id)).toEqual(antes);
+		await titular.auth(request(app).get("/auth/me")).expect(200);
+	});
+
+	it("quem nunca assinou não gera chamada ao provedor", async () => {
+		const dublê = dublarAsaas();
+
+		await excluir(titular, SENHA).expect(200);
+
+		expect(dublê).not.toHaveBeenCalled();
 	});
 });
 

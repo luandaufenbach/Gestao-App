@@ -49,7 +49,7 @@ Não houve registro a remover.
 | 0.4 | Monitoramento de erro (Sentry) | **feito e verificado em produção** (04/12/2026) — o log do deploy diz `Monitoramento de erro: ativo`, que é a prova de que o DSN chegou à instância e não só ao painel; corpo da requisição e `Authorization` nunca saem (4 testes). `scripts/testSentry.js` confere o DSN sem expô-lo no shell |
 | 0.5 | Analytics de funil | **feito e verificado** (04/12/2026) — chave no `.env` e no Render; o pedaço do `posthog-js` só entra no bundle quando ela existe, e passou a aparecer no build (74 entradas no precache, contra 73). Eventos chegando ao painel. `/reset-password?token=…` chega lá como `/reset-password`, **sem o token**. Autocapture, heatmap, web vitals, surveys e gravação de tela travados em código, e não só desmarcados no painel |
 | 0.6 | LGPD: exportar e excluir conta | feito |
-| 0.7 | Termos de uso e política de privacidade | telas feitas e **preenchidas** — responsável, contato e vigência no lugar, zero marcadores; falta só a revisão jurídica |
+| 0.7 | Termos de uso e política de privacidade | telas feitas e **preenchidas** — responsável, contato e vigência no lugar, zero marcadores. Em 06/12/2026 os dois textos foram alinhados ao 2.x: Asaas declarado como operador, CPF dito com precisão, direito de arrependimento (art. 49 do CDC) escrito. Falta só a revisão jurídica |
 | 0.8 | Zerar `npm audit` | **refeito em 04/12/2026** — a nota anterior tinha envelhecido: avisos novos trouxeram 1 crítica e 1 alta em CADA pacote, sendo as que importavam `mongoose` (bypass de `sanitizeFilter` e prototype pollution, dependência direta do backend) e `dompurify` (via `posthog-js`, que agora roda no navegador de todo visitante). Depois do `npm audit fix`: 0 críticas e 0 altas nos dois. Restam 4 + 4 moderadas, que só sairiam rebaixando `vite-plugin-pwa` — não vale. **Este item não fica "feito" para sempre:** o número muda sozinho quando um aviso novo é publicado, sem ninguém tocar no código. Reconferir a cada deploy |
 | 0.9 | Refresh token com revogação | feito — acesso de 15 min, sessão de 30 dias revogável, com rotação |
 | 0.10 | Backup do Mongo com restauração testada | **feito** — tarefa diária "Gestao App - backup diario" (12:00, `StartWhenAvailable`), verificada rodando; retenção de 30 dias dentro do próprio script; restauração já provada em banco separado. Ressalva honesta: depende da máquina ligada, não é cron em nuvem |
@@ -62,7 +62,7 @@ Não houve registro a remover.
 | 1.6 | Lançamento rápido no celular | feito — abre com a data de hoje, foco no valor e teclado decimal; os 5 campos cabem sem rolar |
 | 1.7 | Metas mostram a reserva inteira | feito — total, com destino e sem destino, e resgate a partir da própria meta |
 | 2.1 | Planos e estado de assinatura no `User` | feito |
-| 2.2 | Gateway de pagamento com Pix | código feito (Asaas, Pix) — **falta a conta**: sem ASAAS_API_KEY e ASAAS_WEBHOOK_TOKEN a assinatura recusa com mensagem clara |
+| 2.2 | Gateway de pagamento com Pix | código feito (Asaas, Pix) — **falta a conta**: sem ASAAS_API_KEY e ASAAS_WEBHOOK_TOKEN a assinatura recusa com mensagem clara. A exclusão de conta já cancela a recorrência no provedor antes de apagar os dados |
 | 2.3 | Paywall por middleware | feito — interface trata o 402 e tem tela de planos; falta só ligar `PAYWALL_ENABLED` |
 | 2.4 | Cortesia a quem é anterior ao paywall | feito — 60 dias para quem já usava |
 | 2.5 | Momento de conversão | feito — convite ao voltar um mês que tem lançamentos |
@@ -176,6 +176,7 @@ vira conversão ou desistência.
 | - | ---- | ------ | ------ |
 | 2.1 | Planos e estado de assinatura no `User` | Campo de plano, status e validade, com índice | **feito** |
 | 2.2 | Gateway de pagamento com Pix | Assinatura criada, renovada e cancelada; webhook idempotente | **feito** — falta a conta e as chaves |
+| 2.2b | Exclusão de conta encerra a recorrência | Apagar a conta cancela a assinatura no provedor ANTES de apagar o `subscriptionId`; falha do provedor não apaga nada | **feito** em 06/12/2026 |
 | 2.3 | Paywall por middleware | Recurso pago recusa com 402 e mensagem clara; recurso grátis continua aberto | **feito** — falta só ligar `PAYWALL_ENABLED` |
 | 2.4 | Cortesia a quem é anterior ao paywall | Quem já usava não perde acesso de um dia para o outro, e sabe até quando | **feito** |
 | 2.5 | Momento de conversão | O convite ao Pro aparece quando o histórico torna o recurso útil, não antes | `frontend-vue` |

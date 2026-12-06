@@ -5,6 +5,7 @@ const Goal = require("../models/Goal");
 const BankCard = require("../models/BankCard");
 const AppError = require("../utils/AppError");
 const refreshTokens = require("../services/refreshTokens");
+const asaas = require("../services/asaas");
 const asyncHandler = require("../utils/asyncHandler");
 
 /**
@@ -218,6 +219,39 @@ const deleteAccount = asyncHandler(async (req, res) => {
 		// 401 e nada apagado. Nenhum log: a tentativa frustrada não vale o
 		// registro de dado pessoal que ele deixaria.
 		throw AppError.unauthorized("Senha incorreta");
+	}
+
+	/**
+	 * A assinatura no provedor morre ANTES dos dados (ROADMAP 2.2).
+	 *
+	 * A ordem não é preferência. O `subscriptionId` é a única alça que existe
+	 * para encerrar a recorrência, e ele vive no documento que está prestes a
+	 * sumir: apagar primeiro e cancelar depois é impossível. O Asaas seguiria
+	 * emitindo Pix de uma conta que não existe mais, e ninguém teria como
+	 * pará-lo — nem nós, nem o titular.
+	 *
+	 * Por isso a falha aqui INTERROMPE a exclusão em vez de ser engolida, ao
+	 * contrário do que se faria com um envio de e-mail. É o mal menor: não
+	 * apagar é reversível e o titular tenta de novo em um minuto; apagar com a
+	 * recorrência viva não tem volta.
+	 *
+	 * O 404 é a exceção e passa reto: significa que a assinatura já não existe
+	 * no provedor — cancelada direto no painel dele, por exemplo —, que é
+	 * exatamente o estado que se queria alcançar. Tratá-lo como erro trancaria
+	 * a conta para sempre.
+	 */
+	if (user.subscription?.subscriptionId) {
+		try {
+			await asaas.cancelSubscription(user.subscription.subscriptionId);
+		} catch (error) {
+			if (error.providerStatus !== 404) {
+				throw new AppError(
+					503,
+					"Não foi possível encerrar sua assinatura no provedor de pagamento, e por " +
+						"isso nada foi apagado. Tente de novo em alguns minutos."
+				);
+			}
+		}
 	}
 
 	const scope = { user: userId };
