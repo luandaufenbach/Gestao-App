@@ -17,6 +17,10 @@ yarn-error.log*
 pnpm-debug.log*
 lerna-debug.log*
 
+# Banco local do scripts/sandbox.js (homologação do Asaas). É descartável:
+# apagar o diretório zera o ambiente de teste. Pesa centenas de MB.
+backend/.sandbox-data/
+
 # Dependências e build
 node_modules/
 dist/
