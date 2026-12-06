@@ -38,12 +38,7 @@ const projectionQuery = z.object({
 
 // Recurso pago: ver a tabela da Fase 2 no ROADMAP.md. O resto deste router
 // é o dashboard do mês, que fica grátis.
-router.get(
-	"/projection",
-	requirePaidPlan,
-	validate({ query: projectionQuery }),
-	getProjection
-);
+router.get("/projection", requirePaidPlan, validate({ query: projectionQuery }), getProjection);
 
 /**
  * Assinaturas recorrentes (ROADMAP 3.4). Fica no grátis: a tabela da Fase 2

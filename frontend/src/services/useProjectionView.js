@@ -39,8 +39,18 @@ export function useProjectionView({ series, peakInCents }) {
 	 * — são duas origens do mesmo dinheiro a sair.
 	 */
 	const CHART_SERIES = [
-		{ key: "faturas", label: "Faturas de cartão", color: "var(--chart-1)", format: formatCurrency },
-		{ key: "debitos", label: "Débitos agendados", color: "var(--chart-2)", format: formatCurrency },
+		{
+			key: "faturas",
+			label: "Faturas de cartão",
+			color: "var(--chart-1)",
+			format: formatCurrency,
+		},
+		{
+			key: "debitos",
+			label: "Débitos agendados",
+			color: "var(--chart-2)",
+			format: formatCurrency,
+		},
 	];
 
 	const chartRows = computed(() =>
@@ -70,7 +80,8 @@ export function useProjectionView({ series, peakInCents }) {
 	function summaryLine(entry) {
 		const parts = [];
 
-		if (entry.invoicesInCents > 0) parts.push(`faturas ${formatCurrency(entry.invoicesInCents)}`);
+		if (entry.invoicesInCents > 0)
+			parts.push(`faturas ${formatCurrency(entry.invoicesInCents)}`);
 		if (entry.debitsInCents > 0) parts.push(`débitos ${formatCurrency(entry.debitsInCents)}`);
 		if (entry.installmentCount > 0) parts.push(installmentsLabel(entry.installmentCount));
 

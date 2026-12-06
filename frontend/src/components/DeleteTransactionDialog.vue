@@ -122,16 +122,16 @@ watch(
 /* O diálogo da parcela tem rádios e texto: 480px lê melhor que os 440 do
    `.ga-dialog`, e é a mesma largura do `.ga-modal--md`. */
 .deltx {
-	width: min(480px, 100%);
+  width: min(480px, 100%);
 }
 
 .deltx__scope {
-	display: flex;
-	flex-direction: column;
-	gap: var(--space-2);
-	margin: 0;
-	padding: 0;
-	border: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  margin: 0;
+  padding: 0;
+  border: 0;
 }
 
 /*
@@ -139,28 +139,28 @@ watch(
  * altura com as duas linhas de texto — acima dos 44px da regra.
  */
 .deltx__option {
-	padding: var(--space-2) var(--space-2-5);
-	border: 1px solid var(--border-subtle);
-	border-radius: var(--radius-md);
-	transition: border-color var(--dur-fast) var(--ease-out);
+  padding: var(--space-2) var(--space-2-5);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  transition: border-color var(--dur-fast) var(--ease-out);
 }
 .deltx__option:hover {
-	border-color: var(--border-default);
+  border-color: var(--border-default);
 }
 /* `:has` para marcar a opção escolhida: o fio fica cobalt, como no
    `.ga-task--selected` da skill. */
 .deltx__option:has(input:checked) {
-	border-color: var(--cobalt-300);
-	background: var(--surface-selected);
+  border-color: var(--cobalt-300);
+  background: var(--surface-selected);
 }
 
 .deltx__optionLabel {
-	font-weight: var(--fw-medium);
-	color: var(--text-primary);
+  font-weight: var(--fw-medium);
+  color: var(--text-primary);
 }
 
 .deltx__error {
-	font: var(--type-small);
-	color: var(--feedback-danger);
+  font: var(--type-small);
+  color: var(--feedback-danger);
 }
 </style>

@@ -43,64 +43,64 @@ import { CRIAR_CONTA } from "./conteudo";
  * os seletores e os colocaria para disputar com o CSS do design system.
  */
 .lp__container {
-	width: 100%;
-	max-width: 1080px;
-	margin: 0 auto;
-	padding: 0 var(--space-6);
+  width: 100%;
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 0 var(--space-6);
 }
 
 .lp__topo {
-	position: sticky;
-	top: 0;
-	z-index: var(--z-sticky);
-	border-bottom: 1px solid var(--border-subtle);
-	/* Fundo opaco, e não translúcido: o painel de demonstração passa por baixo
+  position: sticky;
+  top: 0;
+  z-index: var(--z-sticky);
+  border-bottom: 1px solid var(--border-subtle);
+  /* Fundo opaco, e não translúcido: o painel de demonstração passa por baixo
 	   e um blur deixaria o texto do topo ilegível sobre os números. */
-	background: var(--surface-card);
+  background: var(--surface-card);
 }
 
 .lp__topoLinha {
-	display: flex;
-	align-items: center;
-	justify-content: space-between;
-	gap: var(--space-4);
-	height: var(--topbar-height);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+  height: var(--topbar-height);
 }
 
 .lp__marca {
-	margin: 0;
-	font: var(--fw-semibold) var(--fs-title) / 1 var(--font-display);
-	letter-spacing: var(--ls-title);
+  margin: 0;
+  font: var(--fw-semibold) var(--fs-title) / 1 var(--font-display);
+  letter-spacing: var(--ls-title);
 }
 
 .lp__topoAcoes {
-	display: flex;
-	align-items: center;
-	gap: var(--space-2);
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
 }
 
 .lp__topoLink {
-	display: inline-flex;
-	align-items: center;
-	height: var(--control-sm);
-	padding: 0 var(--space-2);
-	font: var(--fw-medium) var(--fs-caption) / 1 var(--font-ui);
-	color: var(--text-secondary);
-	text-decoration: none;
-	border-radius: var(--radius-control);
+  display: inline-flex;
+  align-items: center;
+  height: var(--control-sm);
+  padding: 0 var(--space-2);
+  font: var(--fw-medium) var(--fs-caption) / 1 var(--font-ui);
+  color: var(--text-secondary);
+  text-decoration: none;
+  border-radius: var(--radius-control);
 }
 
 .lp__topoLink:hover {
-	color: var(--text-link);
+  color: var(--text-link);
 }
 
 @media (max-width: 640px) {
-	.lp__container {
-		padding: 0 var(--page-pad-mobile);
-	}
+  .lp__container {
+    padding: 0 var(--page-pad-mobile);
+  }
 
-	.lp__topoLink {
-		display: none;
-	}
+  .lp__topoLink {
+    display: none;
+  }
 }
 </style>

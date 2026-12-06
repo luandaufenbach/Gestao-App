@@ -144,42 +144,42 @@ async function submit() {
 <style scoped>
 /* `.ga-card--sunken` da skill: superfície rebaixada, sem sombra. */
 .pay__summary {
-	margin-bottom: var(--space-4);
-	padding: var(--space-2-5) var(--space-3);
-	border: 1px solid var(--border-subtle);
-	border-radius: var(--radius-md);
-	background: var(--surface-sunken);
+  margin-bottom: var(--space-4);
+  padding: var(--space-2-5) var(--space-3);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  background: var(--surface-sunken);
 }
 .pay__summaryTitle {
-	font: var(--type-body-strong);
-	color: var(--text-primary);
+  font: var(--type-body-strong);
+  color: var(--text-primary);
 }
 .pay__summaryLine {
-	margin-top: var(--space-0-5);
-	font: var(--type-caption);
-	color: var(--text-secondary);
-	font-variant-numeric: tabular-nums;
+  margin-top: var(--space-0-5);
+  font: var(--type-caption);
+  color: var(--text-secondary);
+  font-variant-numeric: tabular-nums;
 }
 
 .pay__form {
-	display: flex;
-	flex-direction: column;
-	gap: var(--space-4);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
 }
 
 .pay__amount {
-	display: flex;
-	flex-direction: column;
-	gap: var(--space-2);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
 }
 
 .pay__hint {
-	font: var(--type-caption);
-	color: var(--text-tertiary);
+  font: var(--type-caption);
+  color: var(--text-tertiary);
 }
 
 .pay__error {
-	font: var(--type-small);
-	color: var(--feedback-danger);
+  font: var(--type-small);
+  color: var(--feedback-danger);
 }
 </style>

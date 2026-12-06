@@ -1,7 +1,11 @@
 <template>
   <li class="trow">
     <div class="trow__main">
-      <span class="trow__tile" :class="`trow__tile--${style.tone}`" :title="formatType(transaction.type)">
+      <span
+        class="trow__tile"
+        :class="`trow__tile--${style.tone}`"
+        :title="formatType(transaction.type)"
+      >
         <GaIcon :name="style.icon" :size="16" :class="style.spin ? 'trow__flip' : undefined" />
       </span>
       <div class="trow__text">
@@ -23,7 +27,10 @@
     </div>
 
     <div class="trow__end">
-      <span class="trow__amount" :class="isInflow(transaction.type) ? 'trow__amount--in' : 'trow__amount--out'">
+      <span
+        class="trow__amount"
+        :class="isInflow(transaction.type) ? 'trow__amount--in' : 'trow__amount--out'"
+      >
         {{ amountSign(transaction.type) }} {{ formatCurrency(transaction.valueInCents) }}
       </span>
 

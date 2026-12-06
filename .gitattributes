@@ -1,0 +1,6 @@
+# O Prettier está configurado com "endOfLine": "lf" (.prettierrc.json), mas
+# core.autocrlf=true reescreve a cópia de trabalho em CRLF a cada checkout.
+# Sem esta normalização o `format:check` acusa arquivo já formatado, só pela
+# quebra de linha, e não serve de portão em máquina Windows — era o caso de
+# 41 dos 96 arquivos que o check do frontend apontava.
+* text=auto eol=lf

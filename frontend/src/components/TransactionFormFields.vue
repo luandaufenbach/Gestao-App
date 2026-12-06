@@ -327,8 +327,8 @@ const installmentHint = computed(() =>
  * ITEM, então mora aqui, junto do campo que ele afeta.
  */
 @media (min-width: 640px) {
-	.fields__wide {
-		grid-column: 1 / -1;
-	}
+  .fields__wide {
+    grid-column: 1 / -1;
+  }
 }
 </style>

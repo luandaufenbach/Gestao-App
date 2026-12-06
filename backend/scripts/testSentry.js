@@ -50,7 +50,9 @@ async function main() {
 	console.log(`Ambiente ... ${nodeEnv}`);
 
 	if (!initMonitoring()) {
-		console.error("initMonitoring() recusou o DSN. Confira se ele começa com https:// e tem @.");
+		console.error(
+			"initMonitoring() recusou o DSN. Confira se ele começa com https:// e tem @."
+		);
 		process.exitCode = 1;
 		return;
 	}

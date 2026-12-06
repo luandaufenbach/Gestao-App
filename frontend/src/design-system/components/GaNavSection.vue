@@ -34,19 +34,19 @@ defineProps({
 <style>
 /* Cópia de `.ga-navsec*` de `components/navigation/navigation.css` da skill. */
 .ga-navsec {
-	display: flex;
-	flex-direction: column;
-	gap: var(--space-0-5);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-0-5);
 }
 .ga-navsec__head {
-	display: flex;
-	align-items: center;
-	justify-content: space-between;
-	height: 22px;
-	padding: 0 var(--space-1-5) var(--space-1) var(--space-2-5);
-	font: var(--fw-medium) var(--fs-micro) / 1 var(--font-ui);
-	letter-spacing: var(--ls-label);
-	text-transform: uppercase;
-	color: var(--text-tertiary);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 22px;
+  padding: 0 var(--space-1-5) var(--space-1) var(--space-2-5);
+  font: var(--fw-medium) var(--fs-micro) / 1 var(--font-ui);
+  letter-spacing: var(--ls-label);
+  text-transform: uppercase;
+  color: var(--text-tertiary);
 }
 </style>

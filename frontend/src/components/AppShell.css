@@ -7,11 +7,11 @@
  */
 
 .shell {
-  display: flex;
-  min-height: 100vh;
-  background: var(--bg-app);
-  color: var(--text-primary);
-  font: var(--type-body);
+	display: flex;
+	min-height: 100vh;
+	background: var(--bg-app);
+	color: var(--text-primary);
+	font: var(--type-body);
 }
 
 /* ── Sidebar ───────────────────────────────────────────────────────────── */
@@ -20,31 +20,31 @@
  * sidebar sai da árvore inteira — não fica escondida fora da tela.
  */
 .shell__aside {
-  display: none;
+	display: none;
 }
 @media (min-width: 768px) {
-  .shell__aside {
-    display: block;
-    /*
+	.shell__aside {
+		display: block;
+		/*
 		 * Presa no topo e com a altura da janela: a sidebar não rola com o
 		 * conteúdo, e o `overflow-y: auto` dela passa a ter altura de referência
 		 * (sem isto, `height: 100%` da `.ga-sidebar` não resolve para nada).
 		 */
-    position: sticky;
-    top: 0;
-    height: 100vh;
-    flex-shrink: 0;
-    z-index: var(--z-sidebar);
-  }
+		position: sticky;
+		top: 0;
+		height: 100vh;
+		flex-shrink: 0;
+		z-index: var(--z-sidebar);
+	}
 }
 
 .shell__user {
-  padding: 0 var(--space-2-5);
-  font: var(--type-caption);
-  color: var(--text-tertiary);
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
+	padding: 0 var(--space-2-5);
+	font: var(--type-caption);
+	color: var(--text-tertiary);
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
 }
 /*
  * Recolhida, a sidebar tem 72px: não cabe nome nenhum. A classe
@@ -52,47 +52,47 @@
  * de escopo é posto também no elemento raiz do componente filho.
  */
 .ga-sidebar--collapsed .shell__user {
-  display: none;
+	display: none;
 }
 
 /* ── Conteúdo ──────────────────────────────────────────────────────────── */
 .shell__content {
-  flex: 1;
-  /* Sem isto, uma tabela ou um nome longo dentro do conteúdo alarga o flex
+	flex: 1;
+	/* Sem isto, uma tabela ou um nome longo dentro do conteúdo alarga o flex
 	   item e aparece rolagem horizontal na página. */
-  min-width: 0;
+	min-width: 0;
 }
 
 /* A barra de topo é só do celular — ver a decisão no comentário do script. */
 @media (min-width: 768px) {
-  .shell__topbar {
-    display: none;
-  }
+	.shell__topbar {
+		display: none;
+	}
 }
 
 .shell__main {
-  max-width: var(--content-max);
-  margin: 0 auto;
-  padding: var(--space-6) var(--page-pad-mobile);
+	max-width: var(--content-max);
+	margin: 0 auto;
+	padding: var(--space-6) var(--page-pad-mobile);
 }
 
 /* Separado do conteúdo pelo mesmo espaço que as seções usam entre si, para não
    parecer o cabeçalho da primeira delas. */
 .shell__verify {
-  margin-bottom: var(--space-6);
+	margin-bottom: var(--space-6);
 }
 /* As ações descem para a própria linha: ao lado de um parágrafo de três linhas
    elas não cabem no celular, e quebrar no meio do texto fica pior que descer. */
 .shell__verifyActions {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--space-2);
-  margin-top: var(--space-3);
+	display: flex;
+	flex-wrap: wrap;
+	gap: var(--space-2);
+	margin-top: var(--space-3);
 }
 @media (min-width: 768px) {
-  .shell__main {
-    padding: var(--space-8) var(--page-pad);
-  }
+	.shell__main {
+		padding: var(--space-8) var(--page-pad);
+	}
 }
 
 /*
@@ -106,23 +106,23 @@
  * separa o conteúdo do topo.
  */
 @media (max-width: 767px) {
-  .shell__main {
-    padding-bottom: calc(var(--space-6) + var(--tabbar-height) + env(safe-area-inset-bottom));
-  }
+	.shell__main {
+		padding-bottom: calc(var(--space-6) + var(--tabbar-height) + env(safe-area-inset-bottom));
+	}
 }
 
 /* ── Barra inferior ────────────────────────────────────────────────────── */
 .shell__tabbar {
-  position: fixed;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  /* A mesma camada da sidebar: as duas são chrome de navegação, e as duas
+	position: fixed;
+	left: 0;
+	right: 0;
+	bottom: 0;
+	/* A mesma camada da sidebar: as duas são chrome de navegação, e as duas
 	   ficam ABAIXO do modal (`--z-modal`, 60) e do diálogo. */
-  z-index: var(--z-sidebar);
+	z-index: var(--z-sidebar);
 }
 @media (min-width: 768px) {
-  .shell__tabbar {
-    display: none;
-  }
+	.shell__tabbar {
+		display: none;
+	}
 }

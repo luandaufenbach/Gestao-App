@@ -124,7 +124,6 @@ const opts = computed(() =>
   })
 );
 
-
 /** O ramo nativo continua com `v-model`, para o Vue cuidar do tipo via `_value`. */
 const nativeValue = computed({
   get: () => props.modelValue,

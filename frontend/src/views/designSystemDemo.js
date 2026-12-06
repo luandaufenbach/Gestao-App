@@ -42,7 +42,9 @@ const RAMPS = [
 	},
 	{
 		name: "Ink — neutros",
-		steps: [0, 25, 50, 75, 100, 200, 300, 400, 500, 600, 700, 800, 900, 950].map((s) => `ink-${s}`),
+		steps: [0, 25, 50, 75, 100, 200, 300, 400, 500, 600, 700, 800, 900, 950].map(
+			(s) => `ink-${s}`
+		),
 	},
 	{
 		name: "Sinais",
@@ -75,11 +77,51 @@ const RAMPS = [
 ];
 
 const SEMANTIC = [
-	{ group: "Superfícies", names: ["bg-app", "bg-sidebar", "surface-card", "surface-sunken", "surface-hover", "surface-selected", "surface-inverse", "surface-brand", "surface-accent"] },
-	{ group: "Bordas", names: ["border-subtle", "border-default", "border-strong", "border-focus"] },
-	{ group: "Texto", names: ["text-primary", "text-secondary", "text-tertiary", "text-disabled", "text-link", "text-brand"] },
-	{ group: "Marca", names: ["brand-primary", "brand-primary-hover", "brand-primary-press", "brand-primary-soft", "accent", "accent-hover", "accent-soft"] },
-	{ group: "Retorno ao usuário", names: ["feedback-danger", "feedback-warning", "feedback-success", "feedback-info"] },
+	{
+		group: "Superfícies",
+		names: [
+			"bg-app",
+			"bg-sidebar",
+			"surface-card",
+			"surface-sunken",
+			"surface-hover",
+			"surface-selected",
+			"surface-inverse",
+			"surface-brand",
+			"surface-accent",
+		],
+	},
+	{
+		group: "Bordas",
+		names: ["border-subtle", "border-default", "border-strong", "border-focus"],
+	},
+	{
+		group: "Texto",
+		names: [
+			"text-primary",
+			"text-secondary",
+			"text-tertiary",
+			"text-disabled",
+			"text-link",
+			"text-brand",
+		],
+	},
+	{
+		group: "Marca",
+		names: [
+			"brand-primary",
+			"brand-primary-hover",
+			"brand-primary-press",
+			"brand-primary-soft",
+			"accent",
+			"accent-hover",
+			"accent-soft",
+		],
+	},
+	{
+		group: "Retorno ao usuário",
+		names: ["feedback-danger", "feedback-warning", "feedback-success", "feedback-info"],
+	},
 ];
 
 const TYPE_STYLES = [
@@ -94,8 +136,16 @@ const TYPE_STYLES = [
 		spec: "Plus Jakarta Sans 400 · 16 / 1.55",
 		sample: "Texto corrido usa Plus Jakarta Sans. A ação de cada tela responde à pergunta: o que eu faço agora?",
 	},
-	{ token: "type-body", spec: "Outfit 400 · 14 / 1.45", sample: "Texto de interface, com acentuação: ação, coração, três." },
-	{ token: "type-body-strong", spec: "Outfit 500 · 14 / 1.45", sample: "Texto de interface em destaque" },
+	{
+		token: "type-body",
+		spec: "Outfit 400 · 14 / 1.45",
+		sample: "Texto de interface, com acentuação: ação, coração, três.",
+	},
+	{
+		token: "type-body-strong",
+		spec: "Outfit 500 · 14 / 1.45",
+		sample: "Texto de interface em destaque",
+	},
 	{ token: "type-small", spec: "Outfit 400 · 13 / 1.45", sample: "Observação secundária" },
 	{ token: "type-caption", spec: "Outfit 400 · 12 / 1.4", sample: "qui, 9 out · 10:00" },
 	{ token: "type-micro", spec: "Outfit 500 · 11 / 1.3", sample: "3 vencem hoje" },
@@ -103,20 +153,20 @@ const TYPE_STYLES = [
 ];
 
 /*
-* Formatadores locais, e não o `useFormatters`: aquele é um composable da
-* aplicação, e esta página precisa abrir sem sessão nem store.
-*
-* Declarados ANTES dos dados porque as séries os referenciam: `const` não
-* sofre içamento utilizável, e usá-los acima daria erro já no carregamento.
-*/
+ * Formatadores locais, e não o `useFormatters`: aquele é um composable da
+ * aplicação, e esta página precisa abrir sem sessão nem store.
+ *
+ * Declarados ANTES dos dados porque as séries os referenciam: `const` não
+ * sofre içamento utilizável, e usá-los acima daria erro já no carregamento.
+ */
 const demoCurrency = (cents) =>
 	(cents / 100).toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
 
 /*
-* Mesma configuração do `formatCompactCurrency` do app, de propósito: uma
-* versão simplificada arredondava 1500 e 2000 para o mesmo "2k" e a amostra
-* exibia um eixo com dois ticks iguais, defeito que o app não tem.
-*/
+ * Mesma configuração do `formatCompactCurrency` do app, de propósito: uma
+ * versão simplificada arredondava 1500 e 2000 para o mesmo "2k" e a amostra
+ * exibia um eixo com dois ticks iguais, defeito que o app não tem.
+ */
 const compact = new Intl.NumberFormat("pt-BR", {
 	style: "currency",
 	currency: "BRL",
@@ -127,15 +177,15 @@ const compact = new Intl.NumberFormat("pt-BR", {
 const demoCompact = (cents) => compact.format(cents / 100);
 
 /*
-* Dados de exemplo dos gráficos, em CENTAVOS como no resto do projeto.
-*
-* Esta página abre sem backend, então os números são fixos. "set" tem despesa
-* maior que receita de propósito: é o mês que mostra a coluna vermelha
-* passando a verde.
-*
-* O `GxColumnChart` recebe LINHAS, e não séries paralelas — uma linha por
-* coluna, com uma chave por série. É o contrato do `ColumnChart` da skill.
-*/
+ * Dados de exemplo dos gráficos, em CENTAVOS como no resto do projeto.
+ *
+ * Esta página abre sem backend, então os números são fixos. "set" tem despesa
+ * maior que receita de propósito: é o mês que mostra a coluna vermelha
+ * passando a verde.
+ *
+ * O `GxColumnChart` recebe LINHAS, e não séries paralelas — uma linha por
+ * coluna, com uma chave por série. É o contrato do `ColumnChart` da skill.
+ */
 const DEMO_MONTHS = ["abr/26", "mai/26", "jun/26", "jul/26", "ago/26", "set/26"];
 
 const RECEITA = [420_000, 435_000, 420_000, 510_000, 420_000, 398_000];
@@ -148,19 +198,19 @@ const DEMO_ROWS = DEMO_MONTHS.map((label, i) => ({
 }));
 
 /*
-* Verde e vermelho aqui são BOM e RUIM, não direção — regra de cores
-* semânticas do README da skill.
-*/
+ * Verde e vermelho aqui são BOM e RUIM, não direção — regra de cores
+ * semânticas do README da skill.
+ */
 const DEMO_SERIES = [
 	{ key: "receita", label: "Receita", color: "var(--chart-positive)", format: demoCurrency },
 	{ key: "despesa", label: "Despesa", color: "var(--chart-negative)", format: demoCurrency },
 ];
 
 /*
-* Sem `color`, a série pega a paleta categórica na ordem fixa
-* `--chart-1…8` — cobalto, laranja, violeta, lima. É assim que o sistema
-* manda colorir categoria que não tem cor própria.
-*/
+ * Sem `color`, a série pega a paleta categórica na ordem fixa
+ * `--chart-1…8` — cobalto, laranja, violeta, lima. É assim que o sistema
+ * manda colorir categoria que não tem cor própria.
+ */
 const DEMO_CATEGORIES = [
 	{ label: "Mercado", values: [120_000, 142_000, 98_000, 131_000, 155_000, 168_000] },
 	{ label: "Transporte", values: [62_000, 71_000, 58_000, 66_000, 74_000, 88_000] },

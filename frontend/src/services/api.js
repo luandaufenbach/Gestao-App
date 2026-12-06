@@ -60,8 +60,7 @@ export const resetPassword = (payload) =>
  *
  * @param {{ token: string }} payload
  */
-export const verifyEmail = (payload) =>
-	http.post("/auth/verify-email", payload, { auth: false });
+export const verifyEmail = (payload) => http.post("/auth/verify-email", payload, { auth: false });
 
 /**
  * Pede um e-mail de confirmação novo para a conta da sessão ATUAL.

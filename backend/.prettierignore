@@ -1,0 +1,6 @@
+# O Prettier só lê o .prettierignore do diretório onde é invocado, e os scripts
+# `format`/`format:check` rodam daqui. Sem este arquivo o do raiz é ignorado.
+#
+# Mesma lista de `ignores` do eslint.config.js, mais o lockfile, que é do npm.
+coverage/
+package-lock.json

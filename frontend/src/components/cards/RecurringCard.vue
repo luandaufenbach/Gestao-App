@@ -103,97 +103,97 @@ defineExpose({ refetch });
 
 <style scoped>
 .recorrentes {
-	display: flex;
-	flex-direction: column;
-	gap: var(--space-2);
-	min-width: 0;
-	padding: var(--card-pad);
-	border: 1px solid var(--border-subtle);
-	border-radius: var(--radius-card);
-	background: var(--surface-card);
-	box-shadow: var(--shadow-xs);
-	color: var(--text-primary);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  min-width: 0;
+  padding: var(--card-pad);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-card);
+  background: var(--surface-card);
+  box-shadow: var(--shadow-xs);
+  color: var(--text-primary);
 }
 
 .recorrentes__head {
-	display: flex;
-	align-items: center;
-	justify-content: space-between;
-	gap: var(--space-3);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
 }
 .recorrentes__label {
-	font: var(--type-label);
-	letter-spacing: var(--ls-label);
-	text-transform: uppercase;
-	color: var(--text-tertiary);
+  font: var(--type-label);
+  letter-spacing: var(--ls-label);
+  text-transform: uppercase;
+  color: var(--text-tertiary);
 }
 .recorrentes__icon {
-	display: inline-flex;
-	align-items: center;
-	justify-content: center;
-	width: 28px;
-	height: 28px;
-	flex-shrink: 0;
-	border-radius: var(--radius-sm);
-	background: var(--brand-primary-soft);
-	color: var(--brand-primary);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  flex-shrink: 0;
+  border-radius: var(--radius-sm);
+  background: var(--brand-primary-soft);
+  color: var(--brand-primary);
 }
 
 /* Mesmo tamanho dos outros números do dashboard: 24px, não os 32 do
    `--type-stat` cheio, que não cabe na coluna lateral. */
 .recorrentes__total {
-	margin: 0;
-	font: var(--fw-medium) 24px / 1 var(--font-display);
-	letter-spacing: -0.02em;
-	font-variant-numeric: tabular-nums;
+  margin: 0;
+  font: var(--fw-medium) 24px / 1 var(--font-display);
+  letter-spacing: -0.02em;
+  font-variant-numeric: tabular-nums;
 }
 .recorrentes__dica {
-	margin: 0;
-	font: var(--type-small);
-	color: var(--text-tertiary);
+  margin: 0;
+  font: var(--type-small);
+  color: var(--text-tertiary);
 }
 
 .recorrentes__lista {
-	list-style: none;
-	margin: var(--space-1) 0 0;
-	padding: 0;
-	display: flex;
-	flex-direction: column;
-	gap: var(--space-1);
+  list-style: none;
+  margin: var(--space-1) 0 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
 }
 .recorrentes__item {
-	display: flex;
-	align-items: baseline;
-	justify-content: space-between;
-	gap: var(--space-3);
-	font: var(--type-small);
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-3);
+  font: var(--type-small);
 }
 .recorrentes__nome {
-	min-width: 0;
-	overflow: hidden;
-	text-overflow: ellipsis;
-	white-space: nowrap;
-	color: var(--text-secondary);
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: var(--text-secondary);
 }
 .recorrentes__valor {
-	flex-shrink: 0;
-	font-variant-numeric: tabular-nums;
-	color: var(--text-primary);
+  flex-shrink: 0;
+  font-variant-numeric: tabular-nums;
+  color: var(--text-primary);
 }
 
 .recorrentes__nota {
-	margin: 0;
-	font: var(--type-caption);
-	color: var(--text-tertiary);
+  margin: 0;
+  font: var(--type-caption);
+  color: var(--text-tertiary);
 }
 .recorrentes__vazio {
-	margin: 0;
-	font: var(--type-small);
-	color: var(--text-tertiary);
+  margin: 0;
+  font: var(--type-small);
+  color: var(--text-tertiary);
 }
 .recorrentes__erro {
-	margin: 0;
-	font: var(--type-small);
-	color: var(--feedback-danger);
+  margin: 0;
+  font: var(--type-small);
+  color: var(--feedback-danger);
 }
 </style>

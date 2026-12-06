@@ -105,125 +105,125 @@
         </section>
 
         <ul class="proj__list">
-        <li v-for="entry in series" :key="entry.month" class="proj__month">
-          <!--
+          <li v-for="entry in series" :key="entry.month" class="proj__month">
+            <!--
             A linha inteira é o botão: a área de clique passa dos 44px de
             altura em qualquer tela, inclusive em volta da seta.
           -->
-          <button
-            type="button"
-            class="proj__row"
-            :aria-expanded="isOpen(entry)"
-            @click="toggle(entry)"
-          >
-            <div class="proj__rowTop">
-              <span class="proj__monthLabel">
-                {{ entry.label }}
-                <span v-if="entry.month === currentMonth" class="proj__current">(mês atual)</span>
-              </span>
-
-              <span class="proj__rowEnd">
-                <span
-                  class="proj__amount"
-                  :class="{ 'proj__amount--zero': entry.committedInCents === 0 }"
-                >
-                  {{ formatCurrency(entry.committedInCents) }}
+            <button
+              type="button"
+              class="proj__row"
+              :aria-expanded="isOpen(entry)"
+              @click="toggle(entry)"
+            >
+              <div class="proj__rowTop">
+                <span class="proj__monthLabel">
+                  {{ entry.label }}
+                  <span v-if="entry.month === currentMonth" class="proj__current">(mês atual)</span>
                 </span>
-                <GaIcon
-                  name="chevron-down"
-                  :size="16"
-                  :class="['proj__chev', { 'proj__chev--open': isOpen(entry) }]"
-                />
-              </span>
-            </div>
 
-            <!-- Barra de proporção: a régua é o mês mais pesado da janela. -->
-            <div class="proj__bar">
-              <div
-                class="proj__barFill"
-                :class="{ 'proj__barFill--peak': isPeak(entry) }"
-                :style="{ width: barPercent(entry) + '%' }"
-              ></div>
-            </div>
+                <span class="proj__rowEnd">
+                  <span
+                    class="proj__amount"
+                    :class="{ 'proj__amount--zero': entry.committedInCents === 0 }"
+                  >
+                    {{ formatCurrency(entry.committedInCents) }}
+                  </span>
+                  <GaIcon
+                    name="chevron-down"
+                    :size="16"
+                    :class="['proj__chev', { 'proj__chev--open': isOpen(entry) }]"
+                  />
+                </span>
+              </div>
 
-            <p class="proj__summary">{{ summaryLine(entry) }}</p>
-          </button>
+              <!-- Barra de proporção: a régua é o mês mais pesado da janela. -->
+              <div class="proj__bar">
+                <div
+                  class="proj__barFill"
+                  :class="{ 'proj__barFill--peak': isPeak(entry) }"
+                  :style="{ width: barPercent(entry) + '%' }"
+                ></div>
+              </div>
 
-          <div v-if="isOpen(entry)" class="proj__detail">
-            <section v-if="entry.cards.length">
-              <h2 class="proj__sectionTitle">
-                <GaIcon name="credit-card" :size="14" />
-                Faturas por cartão
-              </h2>
+              <p class="proj__summary">{{ summaryLine(entry) }}</p>
+            </button>
 
-              <ul class="proj__cards">
-                <li v-for="card in entry.cards" :key="card.cardId" class="proj__card">
-                  <div class="proj__cardMain">
-                    <!-- A cor é do cartão, escolhida pelo usuário: é dado. O
+            <div v-if="isOpen(entry)" class="proj__detail">
+              <section v-if="entry.cards.length">
+                <h2 class="proj__sectionTitle">
+                  <GaIcon name="credit-card" :size="14" />
+                  Faturas por cartão
+                </h2>
+
+                <ul class="proj__cards">
+                  <li v-for="card in entry.cards" :key="card.cardId" class="proj__card">
+                    <div class="proj__cardMain">
+                      <!-- A cor é do cartão, escolhida pelo usuário: é dado. O
                          padrão segue o de "Meus cartões" (`--ink-900`). -->
-                    <span
-                      class="proj__dot"
-                      :style="{ background: card.color || 'var(--ink-900)' }"
-                    ></span>
-                    <div class="proj__cardText">
-                      <p class="proj__cardName">
-                        {{ card.name }}
-                        <span v-if="card.lastFourDigits" class="proj__cardDigits">
-                          ····{{ card.lastFourDigits }}
-                        </span>
-                      </p>
-                      <p class="proj__cardMeta">
-                        vence {{ formatDate(card.dueDate) }}
-                        <template v-if="card.installmentCount > 0">
-                          · {{ installmentsLabel(card.installmentCount) }}
-                        </template>
-                      </p>
+                      <span
+                        class="proj__dot"
+                        :style="{ background: card.color || 'var(--ink-900)' }"
+                      ></span>
+                      <div class="proj__cardText">
+                        <p class="proj__cardName">
+                          {{ card.name }}
+                          <span v-if="card.lastFourDigits" class="proj__cardDigits">
+                            ····{{ card.lastFourDigits }}
+                          </span>
+                        </p>
+                        <p class="proj__cardMeta">
+                          vence {{ formatDate(card.dueDate) }}
+                          <template v-if="card.installmentCount > 0">
+                            · {{ installmentsLabel(card.installmentCount) }}
+                          </template>
+                        </p>
+                      </div>
                     </div>
-                  </div>
 
-                  <div class="proj__cardEnd">
-                    <p
-                      class="proj__cardValue"
-                      :class="{ 'proj__amount--zero': card.committedInCents === 0 }"
-                    >
-                      {{ formatCurrency(card.committedInCents) }}
-                    </p>
-                    <!--
+                    <div class="proj__cardEnd">
+                      <p
+                        class="proj__cardValue"
+                        :class="{ 'proj__amount--zero': card.committedInCents === 0 }"
+                      >
+                        {{ formatCurrency(card.committedInCents) }}
+                      </p>
+                      <!--
                       Fatura quitada chega com committedInCents zero. Ela fica
                       na lista com o selo: some da projeção sem explicação, o
                       usuário procura a fatura que sabe que existe.
                     -->
-                    <span v-if="card.committedInCents === 0" class="proj__paid">paga</span>
-                    <p v-else-if="card.paidInCents > 0" class="proj__cardMeta">
-                      de {{ formatCurrency(card.totalInCents) }}
-                    </p>
-                  </div>
-                </li>
-              </ul>
-            </section>
+                      <span v-if="card.committedInCents === 0" class="proj__paid">paga</span>
+                      <p v-else-if="card.paidInCents > 0" class="proj__cardMeta">
+                        de {{ formatCurrency(card.totalInCents) }}
+                      </p>
+                    </div>
+                  </li>
+                </ul>
+              </section>
 
-            <section v-if="entry.debitsInCents > 0">
-              <h2 class="proj__sectionTitle">
-                <!-- Mesmo ícone de saída no débito da lista de transações: a
+              <section v-if="entry.debitsInCents > 0">
+                <h2 class="proj__sectionTitle">
+                  <!-- Mesmo ícone de saída no débito da lista de transações: a
                      `arrow-up` girada meia volta. Ver TransactionRow.vue. -->
-                <GaIcon name="arrow-up" :size="14" class="proj__flip" />
-                Débitos agendados
-              </h2>
-              <div class="proj__debits">
-                <!--
+                  <GaIcon name="arrow-up" :size="14" class="proj__flip" />
+                  Débitos agendados
+                </h2>
+                <div class="proj__debits">
+                  <!--
                   Texto curto de propósito: em 375px a versão longa ocupava
                   três linhas e empurrava o valor para o canto.
                 -->
-                <p class="proj__debitsText">No débito, com data neste mês e ainda por sair.</p>
-                <p class="proj__debitsValue">{{ formatCurrency(entry.debitsInCents) }}</p>
-              </div>
-            </section>
+                  <p class="proj__debitsText">No débito, com data neste mês e ainda por sair.</p>
+                  <p class="proj__debitsValue">{{ formatCurrency(entry.debitsInCents) }}</p>
+                </div>
+              </section>
 
-            <p v-if="!entry.cards.length && entry.debitsInCents === 0" class="proj__nothing">
-              Nada comprometido neste mês.
-            </p>
-          </div>
-        </li>
+              <p v-if="!entry.cards.length && entry.debitsInCents === 0" class="proj__nothing">
+                Nada comprometido neste mês.
+              </p>
+            </div>
+          </li>
         </ul>
       </template>
     </template>

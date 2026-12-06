@@ -45,7 +45,6 @@ const demoToggle = (key) => {
   if (i >= 0) demoHidden.value.splice(i, 1);
   else demoHidden.value.push(key);
 };
-
 </script>
 
 <template>
@@ -93,7 +92,14 @@ const demoToggle = (key) => {
       <div class="ds__samples">
         <GaButton v-for="size in SIZES" :key="size" :size="size">
           <template #icon>
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true">
+            <svg
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.75"
+              stroke-linecap="round"
+              aria-hidden="true"
+            >
               <path d="M12 5v14M5 12h14" />
             </svg>
           </template>
@@ -102,7 +108,15 @@ const demoToggle = (key) => {
         <GaButton variant="secondary">
           Avançar
           <template #iconRight>
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <svg
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.75"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
               <path d="M5 12h14M13 6l6 6-6 6" />
             </svg>
           </template>

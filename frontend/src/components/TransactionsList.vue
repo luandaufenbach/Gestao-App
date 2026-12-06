@@ -160,59 +160,59 @@ defineExpose({ loadTransactions });
 
 <style scoped>
 .tlist {
-	display: flex;
-	flex-direction: column;
-	gap: var(--space-4);
-	min-width: 0;
-	padding: var(--card-pad);
-	border: 1px solid var(--border-subtle);
-	border-radius: var(--radius-card);
-	background: var(--surface-card);
-	box-shadow: var(--shadow-xs);
-	color: var(--text-primary);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  min-width: 0;
+  padding: var(--card-pad);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-card);
+  background: var(--surface-card);
+  box-shadow: var(--shadow-xs);
+  color: var(--text-primary);
 }
 @media (min-width: 768px) {
-	.tlist {
-		height: 100%;
-	}
+  .tlist {
+    height: 100%;
+  }
 }
 
 .tlist__head {
-	display: flex;
-	align-items: center;
-	justify-content: space-between;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
 }
 .tlist__label {
-	font: var(--type-label);
-	letter-spacing: var(--ls-label);
-	text-transform: uppercase;
-	color: var(--text-tertiary);
+  font: var(--type-label);
+  letter-spacing: var(--ls-label);
+  text-transform: uppercase;
+  color: var(--text-tertiary);
 }
 
 .tlist__state {
-	margin: 0;
-	padding: var(--space-4) 0;
-	text-align: center;
-	font: var(--type-small);
-	color: var(--text-tertiary);
+  margin: 0;
+  padding: var(--space-4) 0;
+  text-align: center;
+  font: var(--type-small);
+  color: var(--text-tertiary);
 }
 .tlist__state--error {
-	color: var(--feedback-danger);
+  color: var(--feedback-danger);
 }
 
 .tlist__items {
-	display: flex;
-	flex-direction: column;
-	gap: var(--space-2);
-	margin: 0;
-	padding: 0;
-	list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
 }
 @media (min-width: 768px) {
-	.tlist__items {
-		flex: 1;
-		min-height: 0;
-		overflow: hidden;
-	}
+  .tlist__items {
+    flex: 1;
+    min-height: 0;
+    overflow: hidden;
+  }
 }
 </style>

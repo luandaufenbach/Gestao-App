@@ -98,10 +98,7 @@ async function conferirMes() {
  */
 const podeConvidar = computed(
   () =>
-    paywallEnabled.value &&
-    isPastMonth.value &&
-    !hasPaidAccess.value &&
-    !grandfatheredUntil.value
+    paywallEnabled.value && isPastMonth.value && !hasPaidAccess.value && !grandfatheredUntil.value
 );
 
 const show = computed(() => podeConvidar.value && mesTemDados.value);

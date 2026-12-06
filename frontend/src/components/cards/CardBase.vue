@@ -37,44 +37,44 @@ defineProps({
 
 <style scoped>
 .card {
-	display: flex;
-	flex-direction: column;
-	gap: var(--space-3);
-	min-width: 0;
-	padding: var(--card-pad);
-	border: 1px solid var(--border-subtle);
-	border-radius: var(--radius-card);
-	background: var(--surface-card);
-	box-shadow: var(--shadow-xs);
-	color: var(--text-primary);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  min-width: 0;
+  padding: var(--card-pad);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-card);
+  background: var(--surface-card);
+  box-shadow: var(--shadow-xs);
+  color: var(--text-primary);
 }
 
 .card__head {
-	display: flex;
-	align-items: center;
-	justify-content: space-between;
-	gap: var(--space-3);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
 }
 
 /* Micro-rótulo em caixa alta com +8% de tracking — a única caixa alta que a
    skill permite. */
 .card__label {
-	font: var(--type-label);
-	letter-spacing: var(--ls-label);
-	text-transform: uppercase;
-	color: var(--text-tertiary);
+  font: var(--type-label);
+  letter-spacing: var(--ls-label);
+  text-transform: uppercase;
+  color: var(--text-tertiary);
 }
 
 .card__icon {
-	display: inline-flex;
-	align-items: center;
-	justify-content: center;
-	width: 28px;
-	height: 28px;
-	flex-shrink: 0;
-	border-radius: var(--radius-sm);
-	background: var(--brand-primary-soft);
-	color: var(--brand-primary);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  flex-shrink: 0;
+  border-radius: var(--radius-sm);
+  background: var(--brand-primary-soft);
+  color: var(--brand-primary);
 }
 
 /*
@@ -87,8 +87,8 @@ defineProps({
  * "pula" de posição a cada troca de mês.
  */
 .card__value {
-	font: var(--fw-medium) 24px / 1 var(--font-display);
-	letter-spacing: -0.02em;
-	font-variant-numeric: tabular-nums;
+  font: var(--fw-medium) 24px / 1 var(--font-display);
+  letter-spacing: -0.02em;
+  font-variant-numeric: tabular-nums;
 }
 </style>

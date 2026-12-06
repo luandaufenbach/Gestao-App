@@ -10,8 +10,8 @@
     -->
     <div v-if="!token" class="reset__noToken">
       <GaNote tone="warning" icon="triangle-alert" title="Link incompleto">
-        Este endereço chegou sem o código de recuperação. Alguns programas de e-mail cortam o link em
-        duas linhas — abra o link inteiro ou peça outro.
+        Este endereço chegou sem o código de recuperação. Alguns programas de e-mail cortam o link
+        em duas linhas — abra o link inteiro ou peça outro.
       </GaNote>
 
       <!--
@@ -181,9 +181,9 @@ async function submit() {
 <style scoped>
 .reset__form,
 .reset__noToken {
-	display: flex;
-	flex-direction: column;
-	gap: var(--space-4);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
 }
 
 /*
@@ -192,74 +192,74 @@ async function submit() {
  * margem negativa de 4px o aproxima da borda sem passar dela.
  */
 .reset__reveal {
-	display: inline-flex;
-	align-items: center;
-	justify-content: center;
-	width: 28px;
-	height: 28px;
-	flex-shrink: 0;
-	margin-right: -4px;
-	border: 0;
-	border-radius: 8px;
-	background: transparent;
-	color: var(--text-tertiary);
-	cursor: pointer;
-	transition:
-		background var(--dur-fast) var(--ease-out),
-		color var(--dur-fast) var(--ease-out);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  flex-shrink: 0;
+  margin-right: -4px;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--text-tertiary);
+  cursor: pointer;
+  transition:
+    background var(--dur-fast) var(--ease-out),
+    color var(--dur-fast) var(--ease-out);
 }
 .reset__reveal:hover {
-	background: var(--surface-sunken);
-	color: var(--text-primary);
+  background: var(--surface-sunken);
+  color: var(--text-primary);
 }
 /* Ligado: o mesmo par de tokens que a navbar usa no item ativo. */
 .reset__reveal--on,
 .reset__reveal--on:hover {
-	background: var(--surface-selected);
-	color: var(--brand-primary);
+  background: var(--surface-selected);
+  color: var(--brand-primary);
 }
 .reset__reveal:focus-visible {
-	outline: none;
-	box-shadow: var(--ring-focus);
+  outline: none;
+  box-shadow: var(--ring-focus);
 }
 /* Alvo de 44px no celular, sem engordar a caixa do campo. */
 @media (max-width: 767px) {
-	.reset__reveal {
-		position: relative;
-	}
-	.reset__reveal::after {
-		content: "";
-		position: absolute;
-		inset: -8px -6px;
-	}
+  .reset__reveal {
+    position: relative;
+  }
+  .reset__reveal::after {
+    content: "";
+    position: absolute;
+    inset: -8px -6px;
+  }
 }
 
 .reset__error {
-	font: var(--type-small);
-	color: var(--feedback-danger);
+  font: var(--type-small);
+  color: var(--feedback-danger);
 }
 
 .reset__link {
-	font: var(--fw-semibold) var(--fs-small) / 1.45 var(--font-ui);
-	color: var(--text-link);
-	text-decoration: none;
-	border-radius: var(--radius-sm);
+  font: var(--fw-semibold) var(--fs-small) / 1.45 var(--font-ui);
+  color: var(--text-link);
+  text-decoration: none;
+  border-radius: var(--radius-sm);
 }
 .reset__link:hover {
-	color: var(--brand-primary-hover);
-	text-decoration: underline;
-	text-underline-offset: 3px;
+  color: var(--brand-primary-hover);
+  text-decoration: underline;
+  text-underline-offset: 3px;
 }
 @media (max-width: 767px) {
-	.reset__link {
-		position: relative;
-	}
-	.reset__link::after {
-		content: "";
-		position: absolute;
-		/* O retângulo de um elemento em linha é a caixa da FONTE (16px aqui),
+  .reset__link {
+    position: relative;
+  }
+  .reset__link::after {
+    content: "";
+    position: absolute;
+    /* O retângulo de um elemento em linha é a caixa da FONTE (16px aqui),
 		   não a entrelinha: 16 + 2 × 15 passa dos 44px da regra. Medido. */
-		inset: -15px -8px;
-	}
+    inset: -15px -8px;
+  }
 }
 </style>

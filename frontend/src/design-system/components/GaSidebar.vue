@@ -67,74 +67,74 @@ const classes = computed(() => ["ga-sidebar", props.collapsed && "ga-sidebar--co
 <style>
 /* Cópia de `.ga-sidebar*` e `.ga-wordmark` de `navigation.css` da skill. */
 .ga-sidebar {
-	display: flex;
-	flex-direction: column;
-	gap: var(--space-4);
-	width: var(--sidebar-width);
-	height: 100%;
-	/*
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  width: var(--sidebar-width);
+  height: 100%;
+  /*
 	 * `18px 14px 14px` na skill. Os 14 são `--space-3-5`; 18 não tem token na
 	 * escala de 4 — é um valor literal do `navigation.css`, copiado como está,
 	 * do mesmo jeito que os 19px da `.ga-wordmark` logo abaixo.
 	 */
-	padding: 18px var(--space-3-5) var(--space-3-5);
-	background: var(--bg-sidebar);
-	border-right: 1px solid var(--border-subtle);
-	overflow-y: auto;
-	scrollbar-width: none;
-	flex-shrink: 0;
-	transition: width var(--dur-slow) var(--ease-out);
+  padding: 18px var(--space-3-5) var(--space-3-5);
+  background: var(--bg-sidebar);
+  border-right: 1px solid var(--border-subtle);
+  overflow-y: auto;
+  scrollbar-width: none;
+  flex-shrink: 0;
+  transition: width var(--dur-slow) var(--ease-out);
 }
 
 .ga-sidebar__brand {
-	display: flex;
-	align-items: center;
-	justify-content: space-between;
-	gap: var(--space-2);
-	min-height: var(--control-sm);
-	/* `0 4px 0 8px` na skill: o botão encosta na borda, o nome respira. */
-	padding: 0 var(--space-1) 0 var(--space-2);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+  min-height: var(--control-sm);
+  /* `0 4px 0 8px` na skill: o botão encosta na borda, o nome respira. */
+  padding: 0 var(--space-1) 0 var(--space-2);
 }
 
 .ga-wordmark {
-	font: var(--fw-semibold) 19px / 1 var(--font-display);
-	letter-spacing: -0.025em;
-	color: var(--text-primary);
-	white-space: nowrap;
+  font: var(--fw-semibold) 19px / 1 var(--font-display);
+  letter-spacing: -0.025em;
+  color: var(--text-primary);
+  white-space: nowrap;
 }
 
 .ga-sidebar__body {
-	flex: 1;
-	display: flex;
-	flex-direction: column;
-	gap: var(--space-5);
-	min-height: 0;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5);
+  min-height: 0;
 }
 
 .ga-sidebar__foot {
-	display: flex;
-	flex-direction: column;
-	gap: var(--space-3);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
 }
 
 /* ── Recolhida ─────────────────────────────────────────────────────────── */
 .ga-sidebar--collapsed {
-	width: var(--sidebar-collapsed);
-	padding-left: var(--space-3);
-	padding-right: var(--space-3);
+  width: var(--sidebar-collapsed);
+  padding-left: var(--space-3);
+  padding-right: var(--space-3);
 }
 .ga-sidebar--collapsed .ga-nav {
-	justify-content: center;
-	padding: 0;
+  justify-content: center;
+  padding: 0;
 }
 .ga-sidebar--collapsed .ga-nav__label,
 .ga-sidebar--collapsed .ga-navsec__head,
 .ga-sidebar--collapsed .ga-wordmark {
-	display: none;
+  display: none;
 }
 .ga-sidebar--collapsed .ga-sidebar__brand {
-	justify-content: center;
-	padding: 0;
+  justify-content: center;
+  padding: 0;
 }
 
 /*
@@ -146,31 +146,31 @@ const classes = computed(() => ["ga-sidebar", props.collapsed && "ga-sidebar--co
  * `--control-sm` (32px) do tamanho `sm` que o `Sidebar.jsx` pede.
  */
 .ga-sidebar__toggle {
-	display: inline-flex;
-	align-items: center;
-	justify-content: center;
-	width: var(--control-sm);
-	height: var(--control-sm);
-	flex-shrink: 0;
-	border: 0;
-	border-radius: var(--radius-sm);
-	background: transparent;
-	color: var(--text-secondary);
-	cursor: pointer;
-	transition:
-		background var(--dur-fast) var(--ease-out),
-		color var(--dur-fast) var(--ease-out),
-		transform var(--dur-fast) var(--ease-out);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--control-sm);
+  height: var(--control-sm);
+  flex-shrink: 0;
+  border: 0;
+  border-radius: var(--radius-sm);
+  background: transparent;
+  color: var(--text-secondary);
+  cursor: pointer;
+  transition:
+    background var(--dur-fast) var(--ease-out),
+    color var(--dur-fast) var(--ease-out),
+    transform var(--dur-fast) var(--ease-out);
 }
 .ga-sidebar__toggle:hover {
-	background: var(--surface-hover);
-	color: var(--text-primary);
+  background: var(--surface-hover);
+  color: var(--text-primary);
 }
 .ga-sidebar__toggle:active {
-	transform: scale(0.94);
+  transform: scale(0.94);
 }
 .ga-sidebar__toggle:focus-visible {
-	outline: none;
-	box-shadow: var(--ring-focus);
+  outline: none;
+  box-shadow: var(--ring-focus);
 }
 </style>

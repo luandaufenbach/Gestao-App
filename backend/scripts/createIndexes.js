@@ -54,7 +54,9 @@ async function main() {
 		const faltando = declarados.length + 1 - noBanco.length; // +1 pelo _id_
 
 		if (faltando > 0 || noBanco.length === 0) {
-			console.log(`${nome}: ${noBanco.length} índice(s) no banco, ${declarados.length} declarado(s) no schema`);
+			console.log(
+				`${nome}: ${noBanco.length} índice(s) no banco, ${declarados.length} declarado(s) no schema`
+			);
 
 			if (apply) {
 				await model.createIndexes();

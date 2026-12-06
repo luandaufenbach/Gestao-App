@@ -1,0 +1,10 @@
+# O Prettier só lê o .prettierignore do diretório onde é invocado, e os scripts
+# `format`/`format:check` rodam daqui. Sem este arquivo o do raiz é ignorado e
+# o `prettier --write .` reescreve os bundles de dist/ — 52 arquivos gerados
+# entravam na conta do check.
+#
+# Mesma lista de `ignores` do eslint.config.js.
+dist/
+# Service worker que o vite-plugin-pwa gera para o dev server.
+dev-dist/
+package-lock.json

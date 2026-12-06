@@ -109,9 +109,7 @@ module.exports = {
 	 *
 	 * Vazia desliga a cortesia: numa base nova, ninguém é antigo.
 	 */
-	paywallStartsAt: process.env.PAYWALL_STARTS_AT
-		? new Date(process.env.PAYWALL_STARTS_AT)
-		: null,
+	paywallStartsAt: process.env.PAYWALL_STARTS_AT ? new Date(process.env.PAYWALL_STARTS_AT) : null,
 
 	/**
 	 * Asaas (ROADMAP 2.2). VAZIO = assinatura indisponível, e tentar assinar

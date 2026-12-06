@@ -69,7 +69,9 @@ describe("mailer: envio pelo Resend", () => {
 		// O link precisa sair com o APP_URL de produção, não com localhost: é o
 		// defeito que o render.yaml tinha, e o único jeito de a pessoa trocar a
 		// senha de fato.
-		expect(corpo.text).toContain("https://app.exemplo.test/reset-password?token=token-em-claro");
+		expect(corpo.text).toContain(
+			"https://app.exemplo.test/reset-password?token=token-em-claro"
+		);
 		expect(resultado.resetUrl).toContain("https://app.exemplo.test/reset-password");
 	});
 

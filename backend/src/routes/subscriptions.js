@@ -35,11 +35,7 @@ router.get("/me", getMySubscription);
  */
 const planId = z.enum(Object.keys(PLANS)).optional();
 
-router.post(
-	"/",
-	validate({ body: z.object({ cpfCnpj: document, planId }).strict() }),
-	subscribe
-);
+router.post("/", validate({ body: z.object({ cpfCnpj: document, planId }).strict() }), subscribe);
 router.delete("/", cancelMySubscription);
 
 module.exports = router;

@@ -69,10 +69,7 @@ describe("POST /auth/refresh", () => {
 			.send({ email: user.email, password: "senha1234" })
 			.expect(200);
 
-		const novo = await request(app)
-			.post("/auth/refresh")
-			.send({ refreshToken })
-			.expect(200);
+		const novo = await request(app).post("/auth/refresh").send({ refreshToken }).expect(200);
 
 		// O ladrão chega com a cópia velha.
 		await request(app).post("/auth/refresh").send({ refreshToken }).expect(401);

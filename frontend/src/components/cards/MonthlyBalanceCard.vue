@@ -133,62 +133,62 @@ defineExpose({ refetch });
 
 <style scoped>
 .balance__total--in {
-	color: var(--feedback-success);
+  color: var(--feedback-success);
 }
 .balance__total--out {
-	color: var(--feedback-danger);
+  color: var(--feedback-danger);
 }
 
 .balance__lines {
-	display: flex;
-	flex-direction: column;
-	gap: var(--space-0-5);
-	margin: 0;
-	font: var(--type-caption);
-	color: var(--text-secondary);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-0-5);
+  margin: 0;
+  font: var(--type-caption);
+  color: var(--text-secondary);
 }
 .balance__line {
-	display: flex;
-	justify-content: space-between;
-	gap: var(--space-3);
+  display: flex;
+  justify-content: space-between;
+  gap: var(--space-3);
 }
 .balance__line dt,
 .balance__line dd {
-	margin: 0;
+  margin: 0;
 }
 
 .balance__amount {
-	font-weight: var(--fw-medium);
-	font-variant-numeric: tabular-nums;
-	white-space: nowrap;
+  font-weight: var(--fw-medium);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
 }
 /* Cor que comunica — ver o comentário em `lines`. */
 .balance__amount--in {
-	color: var(--feedback-success);
+  color: var(--feedback-success);
 }
 .balance__amount--out {
-	color: var(--feedback-danger);
+  color: var(--feedback-danger);
 }
 .balance__amount--saved {
-	color: var(--violet-600);
+  color: var(--violet-600);
 }
 .balance__amount--withdrawn {
-	color: var(--sky-600);
+  color: var(--sky-600);
 }
 .balance__amount--invoice {
-	color: var(--feedback-warning);
+  color: var(--feedback-warning);
 }
 
 .balance__net {
-	margin: var(--space-1-5) 0 0;
-	padding-top: var(--space-1-5);
-	border-top: 1px solid var(--border-subtle);
-	font: var(--type-caption);
-	color: var(--text-tertiary);
+  margin: var(--space-1-5) 0 0;
+  padding-top: var(--space-1-5);
+  border-top: 1px solid var(--border-subtle);
+  font: var(--type-caption);
+  color: var(--text-tertiary);
 }
 .balance__netValue {
-	font-weight: var(--fw-medium);
-	color: var(--text-secondary);
-	font-variant-numeric: tabular-nums;
+  font-weight: var(--fw-medium);
+  color: var(--text-secondary);
+  font-variant-numeric: tabular-nums;
 }
 </style>

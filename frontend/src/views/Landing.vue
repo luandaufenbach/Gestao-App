@@ -202,9 +202,8 @@
             <strong>Nada é cobrado sem você contratar.</strong> Você cria a conta, usa o grátis pelo
             tempo que quiser e só assina se a projeção fizer falta. Baixar os seus dados e apagar a
             conta <strong>nunca</strong> ficam atrás do pagamento — isso é direito seu pela LGPD, e
-            está nos
-            <RouterLink to="/terms" class="lp__linkInverso">termos de uso</RouterLink>, que valem
-            como contrato.
+            está nos <RouterLink to="/terms" class="lp__linkInverso">termos de uso</RouterLink>, que
+            valem como contrato.
           </p>
 
           <div class="lp__acoes lp__acoes--centro">
@@ -310,21 +309,20 @@ import ProjecaoInterativa from "../components/landing/ProjecaoInterativa.vue";
 import RodapeLanding from "../components/landing/RodapeLanding.vue";
 import TopoLanding from "../components/landing/TopoLanding.vue";
 import {
-	CAPACIDADES,
-	CRIAR_CONTA,
-	DUVIDAS,
-	NAO_FAZ,
-	PLANO_GRATIS,
-	PLANO_PRO,
-	PRO_ANUAL_IN_CENTS,
-	PRO_MENSAL_IN_CENTS,
-	RISCO,
-	descontoAnual,
-	proAnualPorMesInCents,
+  CAPACIDADES,
+  CRIAR_CONTA,
+  DUVIDAS,
+  NAO_FAZ,
+  PLANO_GRATIS,
+  PLANO_PRO,
+  PRO_ANUAL_IN_CENTS,
+  PRO_MENSAL_IN_CENTS,
+  RISCO,
+  descontoAnual,
+  proAnualPorMesInCents,
 } from "../components/landing/conteudo";
 
 const { formatCurrency } = useFormatters();
-
 </script>
 
 <style scoped src="./Landing.css"></style>

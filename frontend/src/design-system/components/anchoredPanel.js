@@ -85,7 +85,10 @@ export function useAnchoredPanel(anchor, dismiss) {
 		const width = panel.getBoundingClientRect().width;
 		const overflow = rect.left + width - (window.innerWidth - gap);
 		if (overflow > 0) {
-			panelStyle.value = { ...panelStyle.value, left: `${Math.max(gap, rect.left - overflow)}px` };
+			panelStyle.value = {
+				...panelStyle.value,
+				left: `${Math.max(gap, rect.left - overflow)}px`,
+			};
 		}
 	}
 

@@ -102,36 +102,36 @@ function handleLogout() {
  * classes `ga-` do design system reaproveitadas por fora dele.
  */
 .topbar {
-	background: var(--surface-card);
-	border-bottom: 1px solid var(--border-subtle);
+  background: var(--surface-card);
+  border-bottom: 1px solid var(--border-subtle);
 }
 
 .topbar__inner {
-	display: flex;
-	align-items: center;
-	justify-content: space-between;
-	gap: var(--space-3);
-	height: var(--topbar-height);
-	padding: 0 var(--page-pad-mobile);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  height: var(--topbar-height);
+  padding: 0 var(--page-pad-mobile);
 }
 
 /* `.ga-wordmark` da skill: Outfit SemiBold 19, tracking fechado. */
 .topbar__brand {
-	font: var(--fw-semibold) 19px / 1 var(--font-display);
-	letter-spacing: -0.025em;
-	color: var(--text-primary);
-	white-space: nowrap;
-	text-decoration: none;
-	border-radius: var(--radius-sm);
+  font: var(--fw-semibold) 19px / 1 var(--font-display);
+  letter-spacing: -0.025em;
+  color: var(--text-primary);
+  white-space: nowrap;
+  text-decoration: none;
+  border-radius: var(--radius-sm);
 }
 .topbar__brand:hover {
-	color: var(--brand-primary);
+  color: var(--brand-primary);
 }
 
 .topbar__end {
-	display: flex;
-	align-items: center;
-	gap: var(--space-1);
+  display: flex;
+  align-items: center;
+  gap: var(--space-1);
 }
 
 /*
@@ -139,15 +139,15 @@ function handleLogout() {
  * não sobra largura para ele.
  */
 .topbar__user {
-	display: none;
-	font: var(--type-small);
-	color: var(--text-secondary);
-	margin-right: var(--space-2);
+  display: none;
+  font: var(--type-small);
+  color: var(--text-secondary);
+  margin-right: var(--space-2);
 }
 @media (min-width: 640px) {
-	.topbar__user {
-		display: inline;
-	}
+  .topbar__user {
+    display: inline;
+  }
 }
 
 /*
@@ -156,45 +156,45 @@ function handleLogout() {
  * que deixou de existir junto com a barra no desktop.
  */
 .topbar__action {
-	display: inline-flex;
-	align-items: center;
-	justify-content: center;
-	gap: var(--space-2);
-	min-width: var(--hit-min);
-	height: var(--hit-min);
-	flex-shrink: 0;
-	border: 0;
-	border-radius: var(--radius-md);
-	background: transparent;
-	color: var(--text-secondary);
-	font: var(--fw-medium) var(--fs-body) / 1 var(--font-ui);
-	text-decoration: none;
-	cursor: pointer;
-	transition:
-		background var(--dur-fast) var(--ease-out),
-		color var(--dur-fast) var(--ease-out);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  min-width: var(--hit-min);
+  height: var(--hit-min);
+  flex-shrink: 0;
+  border: 0;
+  border-radius: var(--radius-md);
+  background: transparent;
+  color: var(--text-secondary);
+  font: var(--fw-medium) var(--fs-body) / 1 var(--font-ui);
+  text-decoration: none;
+  cursor: pointer;
+  transition:
+    background var(--dur-fast) var(--ease-out),
+    color var(--dur-fast) var(--ease-out);
 }
 .topbar__action:hover {
-	background: var(--surface-sunken);
-	color: var(--text-primary);
+  background: var(--surface-sunken);
+  color: var(--text-primary);
 }
 .topbar__action:active {
-	transform: scale(0.94);
+  transform: scale(0.94);
 }
 .topbar__action--on,
 .topbar__action--on:hover {
-	background: var(--surface-selected);
-	color: var(--brand-primary);
+  background: var(--surface-selected);
+  color: var(--brand-primary);
 }
 .topbar__action--wide {
-	width: auto;
-	padding: 0 var(--space-2-5);
+  width: auto;
+  padding: 0 var(--space-2-5);
 }
 
 /* Foco: borda cobalt e anel de 3px, a regra do readme da skill. */
 .topbar__action:focus-visible,
 .topbar__brand:focus-visible {
-	outline: none;
-	box-shadow: var(--ring-focus);
+  outline: none;
+  box-shadow: var(--ring-focus);
 }
 </style>

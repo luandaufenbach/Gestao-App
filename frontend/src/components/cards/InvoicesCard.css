@@ -214,18 +214,18 @@
 	font-variant-numeric: tabular-nums;
 }
 .inv__history {
-  align-self: center;
-  padding: var(--space-1) var(--space-2);
-  border: 0;
-  background: none;
-  font: var(--type-small);
-  color: var(--text-link);
-  text-decoration: underline;
-  cursor: pointer;
+	align-self: center;
+	padding: var(--space-1) var(--space-2);
+	border: 0;
+	background: none;
+	font: var(--type-small);
+	color: var(--text-link);
+	text-decoration: underline;
+	cursor: pointer;
 }
 
 .inv__history:focus-visible {
-  outline: none;
-  box-shadow: var(--ring-focus);
-  border-radius: var(--radius-xs);
+	outline: none;
+	box-shadow: var(--ring-focus);
+	border-radius: var(--radius-xs);
 }

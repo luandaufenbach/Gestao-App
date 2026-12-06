@@ -42,12 +42,12 @@ export function useSubscriptionFlow() {
 	const selectedPlanId = ref(null);
 
 	/**
-	* A escolha inicial vem do backend, não daqui.
-	*
-	* `immediate` porque o catálogo chega DEPOIS da montagem: fixar no
-	* `onMounted` pegaria a lista ainda vazia e deixaria nada selecionado, e o
-	* botão de assinar mandaria `null`.
-	*/
+	 * A escolha inicial vem do backend, não daqui.
+	 *
+	 * `immediate` porque o catálogo chega DEPOIS da montagem: fixar no
+	 * `onMounted` pegaria a lista ainda vazia e deixaria nada selecionado, e o
+	 * botão de assinar mandaria `null`.
+	 */
 	watch(
 		defaultPlanId,
 		(id) => {
@@ -59,12 +59,12 @@ export function useSubscriptionFlow() {
 	const mensal = computed(() => catalog.value.find((plano) => plano.cycle === "MONTHLY") ?? null);
 
 	/**
-	* Quanto o ciclo longo economiza contra doze meses do mensal.
-	*
-	* ARITMÉTICA, não enfeite: sai dos dois preços que o backend devolve. Nada de
-	* desconto inventado, contador ou "menos que um café" — números que não
-	* existem viram promessa quebrada no primeiro cliente que faz a conta.
-	*/
+	 * Quanto o ciclo longo economiza contra doze meses do mensal.
+	 *
+	 * ARITMÉTICA, não enfeite: sai dos dois preços que o backend devolve. Nada de
+	 * desconto inventado, contador ou "menos que um café" — números que não
+	 * existem viram promessa quebrada no primeiro cliente que faz a conta.
+	 */
 	function savingsFor(plano) {
 		if (plano.cycle !== "YEARLY" || !mensal.value) return null;
 
@@ -82,10 +82,10 @@ export function useSubscriptionFlow() {
 	}
 
 	/**
-	* O cancelamento preserva o período já pago, e a mensagem precisa dizer isso:
-	* quem acha que perde o mês desiste de cancelar e pede estorno, o que é pior
-	* para os dois lados.
-	*/
+	 * O cancelamento preserva o período já pago, e a mensagem precisa dizer isso:
+	 * quem acha que perde o mês desiste de cancelar e pede estorno, o que é pior
+	 * para os dois lados.
+	 */
 	const cancelMessage = computed(() =>
 		hasPaidAccess.value
 			? `Seu acesso continua até ${formatDate(validUntil.value)}. Depois disso, a conta volta ao plano grátis sem perder nenhum dado.`
@@ -106,11 +106,11 @@ export function useSubscriptionFlow() {
 			const charge = await subscribe(cpfCnpj.value, selectedPlanId.value);
 
 			/**
-			* Cobrança criada, dinheiro ainda não. É o último passo que o frontend
-			* enxerga — quem confirma o pagamento é o webhook, e esse número se lê no
-			* painel do provedor. Aqui fica o ciclo escolhido, que é o que responde se
-			* o anual realmente vende.
-			*/
+			 * Cobrança criada, dinheiro ainda não. É o último passo que o frontend
+			 * enxerga — quem confirma o pagamento é o webhook, e esse número se lê no
+			 * painel do provedor. Aqui fica o ciclo escolhido, que é o que responde se
+			 * o anual realmente vende.
+			 */
 			trackEvent("assinatura_iniciada", { plano: selectedPlanId.value });
 			invoiceUrl.value = charge.invoiceUrl ?? "";
 			showForm.value = false;

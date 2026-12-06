@@ -156,32 +156,32 @@ defineExpose({ refetch });
  * de categorias.
  */
 .pie {
-	position: relative;
-	z-index: 0;
-	display: flex;
-	flex-direction: column;
-	gap: var(--space-4);
-	min-width: 0;
-	overflow: hidden;
-	padding: var(--card-pad);
-	border: 1px solid var(--border-subtle);
-	border-radius: var(--radius-card);
-	background: var(--surface-card);
-	box-shadow: var(--shadow-xs);
-	color: var(--text-primary);
-	/*
+  position: relative;
+  z-index: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  min-width: 0;
+  overflow: hidden;
+  padding: var(--card-pad);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-card);
+  background: var(--surface-card);
+  box-shadow: var(--shadow-xs);
+  color: var(--text-primary);
+  /*
 	 * As consultas `@container` do `charts.css` medem o card. No sistema quem
 	 * declara o container é o `.gx-card`; aqui o card é este, então a
 	 * declaração vem para cá — sem ela a rosca não empilha no celular.
 	 */
-	container-type: inline-size;
+  container-type: inline-size;
 }
 
 .pie__label {
-	font: var(--type-label);
-	letter-spacing: var(--ls-label);
-	text-transform: uppercase;
-	color: var(--text-tertiary);
+  font: var(--type-label);
+  letter-spacing: var(--ls-label);
+  text-transform: uppercase;
+  color: var(--text-tertiary);
 }
 
 /*
@@ -191,14 +191,14 @@ defineExpose({ refetch });
  */
 
 .pie__empty {
-	display: flex;
-	flex-direction: column;
-	align-items: center;
-	justify-content: center;
-	gap: var(--space-2);
-	padding: var(--space-8) 0;
-	font: var(--type-small);
-	color: var(--text-tertiary);
-	text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  padding: var(--space-8) 0;
+  font: var(--type-small);
+  color: var(--text-tertiary);
+  text-align: center;
 }
 </style>

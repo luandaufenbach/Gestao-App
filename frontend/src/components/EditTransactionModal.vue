@@ -1,9 +1,9 @@
 <template>
   <GaModal title="Editar transação" size="lg" :dirty="form.isDirty.value" @close="closeModal">
     <GaNote v-if="isInstallment" tone="warning" icon="info" class="edittx__note">
-      Esta é a parcela {{ transaction.installment.current }} de
-      {{ transaction.installment.total }}. Alterações são aplicadas a
-      <strong>todas as parcelas</strong> da compra, e o valor total é redistribuído entre elas.
+      Esta é a parcela {{ transaction.installment.current }} de {{ transaction.installment.total }}.
+      Alterações são aplicadas a <strong>todas as parcelas</strong> da compra, e o valor total é
+      redistribuído entre elas.
     </GaNote>
 
     <form id="edit-transaction-form" class="edittx__form" @submit.prevent="saveTransaction">
@@ -85,27 +85,27 @@ function closeModal() {
 
 <style scoped>
 .edittx__note {
-	margin-bottom: var(--space-4);
+  margin-bottom: var(--space-4);
 }
 
 .edittx__form {
-	display: grid;
-	grid-template-columns: 1fr;
-	gap: var(--space-4);
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-4);
 }
 @media (min-width: 640px) {
-	.edittx__form {
-		grid-template-columns: repeat(2, minmax(0, 1fr));
-	}
+  .edittx__form {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
 }
 
 .edittx__error {
-	font: var(--type-small);
-	color: var(--feedback-danger);
+  font: var(--type-small);
+  color: var(--feedback-danger);
 }
 @media (min-width: 640px) {
-	.edittx__error {
-		grid-column: 1 / -1;
-	}
+  .edittx__error {
+    grid-column: 1 / -1;
+  }
 }
 </style>

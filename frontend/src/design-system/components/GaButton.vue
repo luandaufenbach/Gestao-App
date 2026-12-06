@@ -95,119 +95,119 @@ const classes = computed(() => [
 <style>
 /* Cópia de `components/core/core.css` da skill, mais os dois blocos marcados. */
 .ga-btn {
-	display: inline-flex;
-	align-items: center;
-	justify-content: center;
-	gap: 8px;
-	height: 40px;
-	padding: 0 18px;
-	border-radius: var(--radius-pill);
-	border: 1px solid transparent;
-	font: var(--fw-medium) var(--fs-body) / 1 var(--font-ui);
-	letter-spacing: -0.005em;
-	white-space: nowrap;
-	cursor: pointer;
-	user-select: none;
-	text-decoration: none;
-	transition:
-		background var(--dur-fast) var(--ease-out),
-		border-color var(--dur-fast) var(--ease-out),
-		box-shadow var(--dur-fast) var(--ease-out),
-		transform var(--dur-fast) var(--ease-out),
-		color var(--dur-fast) var(--ease-out);
-	/* Tamanho do ícone por tamanho de botão, como no `Button.jsx` da skill. */
-	--ga-btn-icon: 16px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  height: 40px;
+  padding: 0 18px;
+  border-radius: var(--radius-pill);
+  border: 1px solid transparent;
+  font: var(--fw-medium) var(--fs-body) / 1 var(--font-ui);
+  letter-spacing: -0.005em;
+  white-space: nowrap;
+  cursor: pointer;
+  user-select: none;
+  text-decoration: none;
+  transition:
+    background var(--dur-fast) var(--ease-out),
+    border-color var(--dur-fast) var(--ease-out),
+    box-shadow var(--dur-fast) var(--ease-out),
+    transform var(--dur-fast) var(--ease-out),
+    color var(--dur-fast) var(--ease-out);
+  /* Tamanho do ícone por tamanho de botão, como no `Button.jsx` da skill. */
+  --ga-btn-icon: 16px;
 }
 .ga-btn:hover {
-	text-decoration: none;
+  text-decoration: none;
 }
 .ga-btn:active:not(:disabled) {
-	transform: scale(var(--press-scale));
+  transform: scale(var(--press-scale));
 }
 .ga-btn:disabled {
-	opacity: 0.45;
-	cursor: not-allowed;
-	box-shadow: none;
+  opacity: 0.45;
+  cursor: not-allowed;
+  box-shadow: none;
 }
 .ga-btn--sm {
-	height: 32px;
-	padding: 0 12px;
-	font-size: var(--fs-small);
-	gap: 6px;
-	--ga-btn-icon: 14px;
+  height: 32px;
+  padding: 0 12px;
+  font-size: var(--fs-small);
+  gap: 6px;
+  --ga-btn-icon: 14px;
 }
 .ga-btn--lg {
-	height: 48px;
-	padding: 0 24px;
-	font-size: 15px;
-	--ga-btn-icon: 18px;
+  height: 48px;
+  padding: 0 24px;
+  font-size: 15px;
+  --ga-btn-icon: 18px;
 }
 .ga-btn--block {
-	width: 100%;
+  width: 100%;
 }
 .ga-btn--primary {
-	background: var(--brand-primary);
-	color: var(--text-on-brand);
-	box-shadow: var(--shadow-brand);
+  background: var(--brand-primary);
+  color: var(--text-on-brand);
+  box-shadow: var(--shadow-brand);
 }
 .ga-btn--primary:hover:not(:disabled) {
-	background: var(--brand-primary-hover);
-	color: var(--text-on-brand);
+  background: var(--brand-primary-hover);
+  color: var(--text-on-brand);
 }
 .ga-btn--secondary {
-	background: var(--surface-card);
-	color: var(--text-primary);
-	border-color: var(--border-default);
+  background: var(--surface-card);
+  color: var(--text-primary);
+  border-color: var(--border-default);
 }
 .ga-btn--secondary:hover:not(:disabled) {
-	background: var(--surface-hover);
-	border-color: var(--border-strong);
-	color: var(--text-primary);
+  background: var(--surface-hover);
+  border-color: var(--border-strong);
+  color: var(--text-primary);
 }
 .ga-btn--accent {
-	background: var(--accent);
-	color: var(--text-on-accent);
-	box-shadow: var(--shadow-accent);
+  background: var(--accent);
+  color: var(--text-on-accent);
+  box-shadow: var(--shadow-accent);
 }
 .ga-btn--accent:hover:not(:disabled) {
-	background: var(--accent-hover);
-	color: var(--text-on-accent);
+  background: var(--accent-hover);
+  color: var(--text-on-accent);
 }
 .ga-btn--dark {
-	background: var(--ink-950);
-	color: #fff;
+  background: var(--ink-950);
+  color: #fff;
 }
 .ga-btn--dark:hover:not(:disabled) {
-	background: var(--ink-800);
-	color: #fff;
+  background: var(--ink-800);
+  color: #fff;
 }
 .ga-btn--ghost {
-	background: transparent;
-	color: var(--text-secondary);
+  background: transparent;
+  color: var(--text-secondary);
 }
 .ga-btn--ghost:hover:not(:disabled) {
-	background: var(--surface-sunken);
-	color: var(--text-primary);
+  background: var(--surface-sunken);
+  color: var(--text-primary);
 }
 .ga-btn--danger {
-	background: var(--surface-card);
-	color: var(--feedback-danger);
-	border-color: var(--feedback-danger-border);
+  background: var(--surface-card);
+  color: var(--feedback-danger);
+  border-color: var(--feedback-danger-border);
 }
 .ga-btn--danger:hover:not(:disabled) {
-	background: var(--feedback-danger-bg);
-	color: var(--feedback-danger);
+  background: var(--feedback-danger-bg);
+  color: var(--feedback-danger);
 }
 .ga-btn--glass {
-	background: rgba(255, 255, 255, 0.16);
-	color: #fff;
-	border-color: rgba(255, 255, 255, 0.3);
-	backdrop-filter: blur(12px);
-	-webkit-backdrop-filter: blur(12px);
+  background: rgba(255, 255, 255, 0.16);
+  color: #fff;
+  border-color: rgba(255, 255, 255, 0.3);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
 }
 .ga-btn--glass:hover:not(:disabled) {
-	background: rgba(255, 255, 255, 0.26);
-	color: #fff;
+  background: rgba(255, 255, 255, 0.26);
+  color: #fff;
 }
 
 /*
@@ -224,20 +224,16 @@ const classes = computed(() => [
  * teclado e não pisca a cada clique de mouse.
  */
 .ga-btn:focus-visible {
-	outline: none;
-	border-color: var(--border-focus);
-	box-shadow: var(--ring-focus);
+  outline: none;
+  border-color: var(--border-focus);
+  box-shadow: var(--ring-focus);
 }
 /* O primário mantém o brilho cobalt por baixo do anel. */
 .ga-btn--primary:focus-visible {
-	box-shadow:
-		var(--shadow-brand),
-		var(--ring-focus);
+  box-shadow: var(--shadow-brand), var(--ring-focus);
 }
 .ga-btn--accent:focus-visible {
-	box-shadow:
-		var(--shadow-accent),
-		var(--ring-focus);
+  box-shadow: var(--shadow-accent), var(--ring-focus);
 }
 
 /*
@@ -249,19 +245,19 @@ const classes = computed(() => [
  * `Button.prompt.md` já manda usar `lg` na ação principal do mobile.
  */
 @media (max-width: 767px) {
-	.ga-btn {
-		min-height: var(--hit-min);
-	}
+  .ga-btn {
+    min-height: var(--hit-min);
+  }
 }
 
 .ga-btn__icon {
-	display: inline-flex;
-	align-items: center;
-	justify-content: center;
-	flex: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
 }
 .ga-btn__icon > * {
-	width: var(--ga-btn-icon);
-	height: var(--ga-btn-icon);
+  width: var(--ga-btn-icon);
+  height: var(--ga-btn-icon);
 }
 </style>

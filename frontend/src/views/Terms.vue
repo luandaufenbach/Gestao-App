@@ -54,9 +54,7 @@ import LegalShell from "../components/LegalShell.vue";
 
     <h2>Quem oferece o serviço</h2>
     <ul>
-      <li>
-        Responsável: Luan Daufembach de Oliveira
-      </li>
+      <li>Responsável: Luan Daufembach de Oliveira</li>
       <li>Contato: <a href="mailto:luan.daufenbach@gmail.com">luan.daufenbach@gmail.com</a></li>
     </ul>
     <p>
@@ -138,23 +136,22 @@ import LegalShell from "../components/LegalShell.vue";
     </p>
     <p>
       Você cancela quando quiser, pelo próprio app. O cancelamento encerra a recorrência e as
-      cobranças que ainda não venceram; <strong>o período que você já pagou continua valendo até o
-      fim</strong>, mesmo que o cancelamento aconteça no dia seguinte ao pagamento. Passados os
-      sete primeiros dias não há devolução proporcional; dentro deles, há — é o que vem logo
-      abaixo.
+      cobranças que ainda não venceram;
+      <strong>o período que você já pagou continua valendo até o fim</strong>, mesmo que o
+      cancelamento aconteça no dia seguinte ao pagamento. Passados os sete primeiros dias não há
+      devolução proporcional; dentro deles, há — é o que vem logo abaixo.
     </p>
     <p>
-      <strong>Desistência em 7 dias, com o dinheiro de volta.</strong> A assinatura é
-      contratada pela internet, fora de estabelecimento comercial, e por isso vale aqui o
-      artigo 49 do Código de Defesa do Consumidor: você tem <strong>7 dias corridos</strong>,
-      contados do pagamento, para desistir e receber de volta
-      <strong>tudo o que pagou</strong>, sem precisar dar motivo. Isso não é cortesia nossa, é
-      lei, e prevalece sobre o parágrafo acima: o valor volta integral mesmo que você já tenha
-      usado as telas do Pro durante esses dias.
+      <strong>Desistência em 7 dias, com o dinheiro de volta.</strong> A assinatura é contratada
+      pela internet, fora de estabelecimento comercial, e por isso vale aqui o artigo 49 do Código
+      de Defesa do Consumidor: você tem <strong>7 dias corridos</strong>, contados do pagamento,
+      para desistir e receber de volta <strong>tudo o que pagou</strong>, sem precisar dar motivo.
+      Isso não é cortesia nossa, é lei, e prevalece sobre o parágrafo acima: o valor volta integral
+      mesmo que você já tenha usado as telas do Pro durante esses dias.
     </p>
     <p>
-      Como exercer: cancele no app dentro do prazo e escreva para o endereço de contato no fim
-      desta página, informando a chave Pix em que quer receber. A devolução é feita em até
+      Como exercer: cancele no app dentro do prazo e escreva para o endereço de contato no fim desta
+      página, informando a chave Pix em que quer receber. A devolução é feita em até
       <strong>10 dias corridos</strong> a contar do seu pedido. Se preferir, basta o e-mail — o
       cancelamento da recorrência fica por nossa conta.
     </p>
