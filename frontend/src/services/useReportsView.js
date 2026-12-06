@@ -73,8 +73,18 @@ export function useReportsView({ series, chartCategories, peakExpenseInCents }) 
 	 * cores da paleta categórica.
 	 */
 	const evolutionSeries = [
-		{ key: "receita", label: "Receita", color: "var(--chart-positive)", format: formatCurrency },
-		{ key: "despesa", label: "Despesa", color: "var(--chart-negative)", format: formatCurrency },
+		{
+			key: "receita",
+			label: "Receita",
+			color: "var(--chart-positive)",
+			format: formatCurrency,
+		},
+		{
+			key: "despesa",
+			label: "Despesa",
+			color: "var(--chart-negative)",
+			format: formatCurrency,
+		},
 	];
 
 	/**
@@ -143,7 +153,8 @@ export function useReportsView({ series, chartCategories, peakExpenseInCents }) 
 		return Math.max(2, Math.round((expense / peakExpenseInCents.value) * 100));
 	}
 
-	const resultClass = (value) => (value > 0 ? "rep__value--up" : value < 0 ? "rep__value--down" : "");
+	const resultClass = (value) =>
+		value > 0 ? "rep__value--up" : value < 0 ? "rep__value--down" : "";
 
 	/** Gasto que subiu é ruim; gasto que caiu é bom. */
 	const deltaClass = (value) =>

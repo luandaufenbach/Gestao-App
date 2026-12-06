@@ -105,43 +105,43 @@ function askAgain() {
 <style scoped>
 .forgot__form,
 .forgot__sent {
-	display: flex;
-	flex-direction: column;
-	gap: var(--space-4);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
 }
 
 .forgot__hint {
-	font: var(--type-caption);
-	color: var(--text-tertiary);
+  font: var(--type-caption);
+  color: var(--text-tertiary);
 }
 
 .forgot__error {
-	font: var(--type-small);
-	color: var(--feedback-danger);
+  font: var(--type-small);
+  color: var(--feedback-danger);
 }
 
 .forgot__link {
-	font: var(--fw-semibold) var(--fs-small) / 1.45 var(--font-ui);
-	color: var(--text-link);
-	text-decoration: none;
-	border-radius: var(--radius-sm);
+  font: var(--fw-semibold) var(--fs-small) / 1.45 var(--font-ui);
+  color: var(--text-link);
+  text-decoration: none;
+  border-radius: var(--radius-sm);
 }
 .forgot__link:hover {
-	color: var(--brand-primary-hover);
-	text-decoration: underline;
-	text-underline-offset: 3px;
+  color: var(--brand-primary-hover);
+  text-decoration: underline;
+  text-underline-offset: 3px;
 }
 /* Alvo de toque de 44px no celular, sem empurrar o layout. */
 @media (max-width: 767px) {
-	.forgot__link {
-		position: relative;
-	}
-	.forgot__link::after {
-		content: "";
-		position: absolute;
-		/* O retângulo de um elemento em linha é a caixa da FONTE (16px aqui),
+  .forgot__link {
+    position: relative;
+  }
+  .forgot__link::after {
+    content: "";
+    position: absolute;
+    /* O retângulo de um elemento em linha é a caixa da FONTE (16px aqui),
 		   não a entrelinha: 16 + 2 × 15 passa dos 44px da regra. Medido. */
-		inset: -15px -8px;
-	}
+    inset: -15px -8px;
+  }
 }
 </style>

@@ -162,23 +162,23 @@ function closeModal() {
 
 <style scoped>
 .newtx__form {
-	display: grid;
-	grid-template-columns: 1fr;
-	gap: var(--space-4);
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-4);
 }
 @media (min-width: 640px) {
-	.newtx__form {
-		grid-template-columns: repeat(2, minmax(0, 1fr));
-	}
+  .newtx__form {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
 }
 
 .newtx__error {
-	font: var(--type-small);
-	color: var(--feedback-danger);
+  font: var(--type-small);
+  color: var(--feedback-danger);
 }
 @media (min-width: 640px) {
-	.newtx__error {
-		grid-column: 1 / -1;
-	}
+  .newtx__error {
+    grid-column: 1 / -1;
+  }
 }
 </style>

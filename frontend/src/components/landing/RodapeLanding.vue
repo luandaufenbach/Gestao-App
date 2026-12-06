@@ -15,37 +15,37 @@
 <style scoped>
 /* `.lp__container` repetida de propósito: ver o comentário em TopoLanding.vue. */
 .lp__container {
-	width: 100%;
-	max-width: 1080px;
-	margin: 0 auto;
-	padding: 0 var(--space-6);
+  width: 100%;
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 0 var(--space-6);
 }
 
 .lp__rodape {
-	padding: var(--space-8) 0;
-	border-top: 1px solid var(--border-subtle);
-	background: var(--surface-card);
+  padding: var(--space-8) 0;
+  border-top: 1px solid var(--border-subtle);
+  background: var(--surface-card);
 }
 
 .lp__rodapeLinha {
-	display: flex;
-	flex-wrap: wrap;
-	align-items: center;
-	justify-content: space-between;
-	gap: var(--space-4);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
 }
 
 .lp__rodapeMarca {
-	margin: 0;
-	font: var(--type-body-strong);
-	color: var(--text-secondary);
+  margin: 0;
+  font: var(--type-body-strong);
+  color: var(--text-secondary);
 }
 
 .lp__rodapeLinks {
-	display: flex;
-	flex-wrap: wrap;
-	gap: var(--space-5);
-	font: var(--type-small);
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-5);
+  font: var(--type-small);
 }
 
 /*
@@ -55,19 +55,19 @@
  * Mesma solução de `.login__legalLink`.
  */
 .lp__rodapeLinks a {
-	display: inline-flex;
-	align-items: center;
-	min-height: var(--hit-min);
-	color: var(--text-secondary);
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--hit-min);
+  color: var(--text-secondary);
 }
 
 .lp__rodapeLinks a:hover {
-	color: var(--text-link);
+  color: var(--text-link);
 }
 
 @media (max-width: 640px) {
-	.lp__container {
-		padding: 0 var(--page-pad-mobile);
-	}
+  .lp__container {
+    padding: 0 var(--page-pad-mobile);
+  }
 }
 </style>

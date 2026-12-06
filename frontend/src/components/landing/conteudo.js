@@ -66,7 +66,9 @@ export const PRO_ANUAL_IN_CENTS = 17900;
 /** Em centavos, como todo o resto: dividir em reais traria fração de centavo. */
 export const proAnualPorMesInCents = Math.round(PRO_ANUAL_IN_CENTS / 12);
 
-export const descontoAnual = Math.round((1 - PRO_ANUAL_IN_CENTS / (PRO_MENSAL_IN_CENTS * 12)) * 100);
+export const descontoAnual = Math.round(
+	(1 - PRO_ANUAL_IN_CENTS / (PRO_MENSAL_IN_CENTS * 12)) * 100
+);
 
 /**
  * A divisão entre grátis e pago.
@@ -104,27 +106,23 @@ export const CAPACIDADES = [
 	{
 		icone: "credit-card",
 		titulo: "A fatura que bate com a do banco",
-		texto:
-			"Fechamento, vencimento, parcelas e pagamento. A compra entra na fatura em que será cobrada, não na do mês em que aconteceu.",
+		texto: "Fechamento, vencimento, parcelas e pagamento. A compra entra na fatura em que será cobrada, não na do mês em que aconteceu.",
 	},
 	{
 		icone: "trending-up",
 		titulo: "O que ainda vai sair",
 		pago: true,
-		texto:
-			"Seis meses à frente, somando faturas em aberto e as parcelas que você já assumiu. O gasto de hoje que só dói em abril aparece em abril.",
+		texto: "Seis meses à frente, somando faturas em aberto e as parcelas que você já assumiu. O gasto de hoje que só dói em abril aparece em abril.",
 	},
 	{
 		icone: "repeat",
 		titulo: "As cobranças que se repetem",
-		texto:
-			"O app encontra sozinho o que aparece todo mês com a mesma descrição e valor parecido, e soma quanto isso custa por mês.",
+		texto: "O app encontra sozinho o que aparece todo mês com a mesma descrição e valor parecido, e soma quanto isso custa por mês.",
 	},
 	{
 		icone: "target",
 		titulo: "Quanto falta para a meta",
-		texto:
-			"Você define o quanto quer juntar e até quando. Cada valor guardado abate do que falta, sem precisar de uma conta separada.",
+		texto: "Você define o quanto quer juntar e até quando. Cada valor guardado abate do que falta, sem precisar de uma conta separada.",
 	},
 ];
 

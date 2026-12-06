@@ -70,7 +70,7 @@ const body = computed(() => ICONS[props.name] ?? "");
 -->
 <style>
 .ga-icon {
-	display: block;
-	flex-shrink: 0;
+  display: block;
+  flex-shrink: 0;
 }
 </style>

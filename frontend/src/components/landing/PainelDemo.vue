@@ -7,9 +7,7 @@
     -->
     <div class="demo__janela">
       <div class="demo__barra">
-        <span class="demo__pontos" aria-hidden="true">
-          <i></i><i></i><i></i>
-        </span>
+        <span class="demo__pontos" aria-hidden="true"> <i></i><i></i><i></i> </span>
         <span class="demo__endereco">gestaoapp.app.br/dashboard</span>
       </div>
 
@@ -127,9 +125,9 @@ const { formatCurrency, formatCompactCurrency } = useFormatters();
 const saldoInCents = 658130;
 
 const quebra = [
-	{ rotulo: "Receitas", valorInCents: 420000, positivo: true },
-	{ rotulo: "Despesas", valorInCents: 217620, positivo: false },
-	{ rotulo: "Guardado", valorInCents: 40000, positivo: false },
+  { rotulo: "Receitas", valorInCents: 420000, positivo: true },
+  { rotulo: "Despesas", valorInCents: 217620, positivo: false },
+  { rotulo: "Guardado", valorInCents: 40000, positivo: false },
 ];
 
 /**
@@ -138,30 +136,50 @@ const quebra = [
  * e é o que a seção seguinte da página explica.
  */
 const faturas = [
-	{ mes: "Janeiro de 2027", ciclo: "fecha 01/01 · vence 08/01", valorInCents: 41670, estado: "aberta" },
-	{ mes: "Dezembro", ciclo: "fecha 01/12 · vence 08/12", valorInCents: 66040, estado: "aberta" },
-	{ mes: "Novembro", ciclo: "fecha 01/11 · vence 08/11", valorInCents: 59670, estado: "paga" },
+  {
+    mes: "Janeiro de 2027",
+    ciclo: "fecha 01/01 · vence 08/01",
+    valorInCents: 41670,
+    estado: "aberta",
+  },
+  { mes: "Dezembro", ciclo: "fecha 01/12 · vence 08/12", valorInCents: 66040, estado: "aberta" },
+  { mes: "Novembro", ciclo: "fecha 01/11 · vence 08/11", valorInCents: 59670, estado: "paga" },
 ];
 
 /** As cores são as mesmas das categorias padrão (authController DEFAULT_CATEGORIES). */
 const categorias = [
-	{ label: "Moradia", value: 143740, color: "#0ea5e9" },
-	{ label: "Mercado", value: 76250, color: "#22c55e" },
-	{ label: "Outros", value: 28000, color: "#94a3b8" },
-	{ label: "Combustível", value: 22000, color: "#f59e0b" },
-	{ label: "Saúde", value: 9680, color: "#ef4444" },
-	{ label: "Lazer", value: 3990, color: "#8b5cf6" },
+  { label: "Moradia", value: 143740, color: "#0ea5e9" },
+  { label: "Mercado", value: 76250, color: "#22c55e" },
+  { label: "Outros", value: 28000, color: "#94a3b8" },
+  { label: "Combustível", value: 22000, color: "#f59e0b" },
+  { label: "Saúde", value: 9680, color: "#ef4444" },
+  { label: "Lazer", value: 3990, color: "#8b5cf6" },
 ];
 
 const totalCategoriasInCents = computed(() =>
-	categorias.reduce((soma, item) => soma + item.value, 0)
+  categorias.reduce((soma, item) => soma + item.value, 0)
 );
 
 const transacoes = [
-	{ descricao: "Streaming", contexto: "20/12 · Lazer · fatura jan/2027", valorInCents: 3990, cor: "#8b5cf6" },
-	{ descricao: "Farmácia", contexto: "18/12 · Saúde · fatura jan/2027", valorInCents: 9680, cor: "#ef4444" },
-	{ descricao: "Notebook", contexto: "15/12 · Outros · fatura jan/2027 · 3/10", valorInCents: 28000, cor: "#94a3b8" },
-	{ descricao: "Aluguel", contexto: "10/12 · Moradia", valorInCents: 125000, cor: "#0ea5e9" },
+  {
+    descricao: "Streaming",
+    contexto: "20/12 · Lazer · fatura jan/2027",
+    valorInCents: 3990,
+    cor: "#8b5cf6",
+  },
+  {
+    descricao: "Farmácia",
+    contexto: "18/12 · Saúde · fatura jan/2027",
+    valorInCents: 9680,
+    cor: "#ef4444",
+  },
+  {
+    descricao: "Notebook",
+    contexto: "15/12 · Outros · fatura jan/2027 · 3/10",
+    valorInCents: 28000,
+    cor: "#94a3b8",
+  },
+  { descricao: "Aluguel", contexto: "10/12 · Moradia", valorInCents: 125000, cor: "#0ea5e9" },
 ];
 </script>
 

@@ -63,51 +63,51 @@ defineProps({
 <style>
 /* Cópia de `.ga-nav*` de `components/navigation/navigation.css` da skill. */
 .ga-nav {
-	display: flex;
-	align-items: center;
-	gap: var(--space-2-5);
-	width: 100%;
-	height: 38px;
-	padding: 0 var(--space-2-5);
-	border: 0;
-	border-radius: var(--radius-md);
-	background: transparent;
-	color: var(--text-secondary);
-	font: var(--fw-medium) var(--fs-body) / 1 var(--font-ui);
-	text-align: left;
-	text-decoration: none;
-	cursor: pointer;
-	transition:
-		background var(--dur-fast) var(--ease-out),
-		color var(--dur-fast) var(--ease-out),
-		box-shadow var(--dur-fast) var(--ease-out);
+  display: flex;
+  align-items: center;
+  gap: var(--space-2-5);
+  width: 100%;
+  height: 38px;
+  padding: 0 var(--space-2-5);
+  border: 0;
+  border-radius: var(--radius-md);
+  background: transparent;
+  color: var(--text-secondary);
+  font: var(--fw-medium) var(--fs-body) / 1 var(--font-ui);
+  text-align: left;
+  text-decoration: none;
+  cursor: pointer;
+  transition:
+    background var(--dur-fast) var(--ease-out),
+    color var(--dur-fast) var(--ease-out),
+    box-shadow var(--dur-fast) var(--ease-out);
 }
 .ga-nav:hover {
-	background: var(--surface-hover);
-	color: var(--text-primary);
-	text-decoration: none;
+  background: var(--surface-hover);
+  color: var(--text-primary);
+  text-decoration: none;
 }
 .ga-nav--active,
 .ga-nav--active:hover {
-	background: var(--surface-card);
-	color: var(--text-primary);
-	box-shadow: var(--shadow-sm);
+  background: var(--surface-card);
+  color: var(--text-primary);
+  box-shadow: var(--shadow-sm);
 }
 
 .ga-nav__icon {
-	display: inline-flex;
-	color: inherit;
+  display: inline-flex;
+  color: inherit;
 }
 .ga-nav--active .ga-nav__icon {
-	color: var(--brand-primary);
+  color: var(--brand-primary);
 }
 
 .ga-nav__label {
-	flex: 1;
-	min-width: 0;
-	overflow: hidden;
-	text-overflow: ellipsis;
-	white-space: nowrap;
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
 /*
@@ -120,8 +120,8 @@ defineProps({
  * como `.proj__row` já faz pelo mesmo motivo.
  */
 .ga-nav:focus-visible {
-	outline: none;
-	box-shadow: inset var(--ring-focus);
+  outline: none;
+  box-shadow: inset var(--ring-focus);
 }
 
 /*
@@ -133,8 +133,8 @@ defineProps({
  * fica aqui para o caso de a linha ser usada em tela estreita algum dia.
  */
 @media (max-width: 767px) {
-	.ga-nav {
-		height: var(--hit-min);
-	}
+  .ga-nav {
+    height: var(--hit-min);
+  }
 }
 </style>

@@ -59,9 +59,7 @@ import LegalShell from "../components/LegalShell.vue";
       13.709/2018) é:
     </p>
     <ul>
-      <li>
-        Responsável: Luan Daufembach de Oliveira
-      </li>
+      <li>Responsável: Luan Daufembach de Oliveira</li>
       <li>
         Contato para assuntos de privacidade:
         <a href="mailto:luan.daufenbach@gmail.com">luan.daufenbach@gmail.com</a>
@@ -129,22 +127,20 @@ import LegalShell from "../components/LegalShell.vue";
     <h3>O que NÃO coletamos</h3>
     <p>
       Esta lista é tão importante quanto a de cima. O app não pede e não armazena: RG, CNH ou
-      qualquer outro documento de identidade; endereço residencial; telefone; data de
-      nascimento; foto; senha do seu banco; número completo de cartão ou código de segurança
-      (CVV); dados de localização; nem
-      qualquer dado sensível na definição da LGPD — origem racial, convicção religiosa, opinião
-      política, saúde, vida sexual, biometria ou genética. Também não usamos cookie de publicidade
-      nem pixel de rede social. Usamos uma ferramenta de medição de uso, e ela está descrita abaixo,
-      em <strong>com quem compartilhamos</strong>: ela registra quais telas foram abertas, não o que
-      está escrito nelas.
+      qualquer outro documento de identidade; endereço residencial; telefone; data de nascimento;
+      foto; senha do seu banco; número completo de cartão ou código de segurança (CVV); dados de
+      localização; nem qualquer dado sensível na definição da LGPD — origem racial, convicção
+      religiosa, opinião política, saúde, vida sexual, biometria ou genética. Também não usamos
+      cookie de publicidade nem pixel de rede social. Usamos uma ferramenta de medição de uso, e ela
+      está descrita abaixo, em <strong>com quem compartilhamos</strong>: ela registra quais telas
+      foram abertas, não o que está escrito nelas.
     </p>
     <p>
-      Uma exceção, dita com precisão, porque dizer "não pedimos CPF" seria mentira a partir do
-      plano pago: <strong>o CPF é pedido</strong> uma vez, na tela de assinatura. A API do
-      provedor de pagamento o exige para emitir o Pix, e isso não é escolha nossa. O número
-      atravessa o nosso servidor só para ser repassado a ele e
-      <strong>não é gravado na nossa base</strong> — nem em texto, nem em hash, nem nos
-      registros do servidor. Quem usa o app de graça nunca é perguntado.
+      Uma exceção, dita com precisão, porque dizer "não pedimos CPF" seria mentira a partir do plano
+      pago: <strong>o CPF é pedido</strong> uma vez, na tela de assinatura. A API do provedor de
+      pagamento o exige para emitir o Pix, e isso não é escolha nossa. O número atravessa o nosso
+      servidor só para ser repassado a ele e <strong>não é gravado na nossa base</strong> — nem em
+      texto, nem em hash, nem nos registros do servidor. Quem usa o app de graça nunca é perguntado.
     </p>
 
     <h2>Para que usamos cada dado, e com qual base legal</h2>
@@ -192,8 +188,8 @@ import LegalShell from "../components/LegalShell.vue";
       <li>
         <strong>Cobrar a assinatura</strong>, se você assinar o plano pago — nome, e-mail e CPF
         enviados ao provedor de pagamento, mais os identificadores que ele devolve.
-        <em>Base legal: execução de contrato</em> (artigo 7º, inciso V). Sem o documento o
-        provedor não emite a cobrança, e sem cobrança não há plano pago.
+        <em>Base legal: execução de contrato</em> (artigo 7º, inciso V). Sem o documento o provedor
+        não emite a cobrança, e sem cobrança não há plano pago.
       </li>
       <li>
         <strong>Cumprir obrigação legal ou ordem judicial</strong>, se houver.
@@ -222,42 +218,39 @@ import LegalShell from "../components/LegalShell.vue";
         requisições do seu navegador e ficam os registros do servidor.
       </li>
       <li>
-        <strong>Provedor de envio de e-mail</strong>:
-        Resend. Recebe o seu
-        endereço e o texto da mensagem, só para entregar a confirmação de cadastro e o link de
-        recuperação de senha. Não enviamos e-mail de propaganda.
+        <strong>Provedor de envio de e-mail</strong>: Resend. Recebe o seu endereço e o texto da
+        mensagem, só para entregar a confirmação de cadastro e o link de recuperação de senha. Não
+        enviamos e-mail de propaganda.
       </li>
       <li>
         <strong>Asaas</strong> (Asaas Gestão Financeira Instituição de Pagamento S.A., CNPJ
-        19.540.550/0001-21) — cobrança do plano pago por Pix. Recebe o seu
-        <strong>nome</strong>, o seu <strong>e-mail</strong>, o seu <strong>CPF</strong> e o
-        identificador interno da sua conta, mais o valor e o ciclo do plano escolhido. É ele
-        que emite o Pix e nos avisa quando o pagamento entra. Nada do que você lança no app é
-        enviado para lá, e se você nunca assinar, nenhum dado seu chega a esse provedor.
+        19.540.550/0001-21) — cobrança do plano pago por Pix. Recebe o seu <strong>nome</strong>, o
+        seu <strong>e-mail</strong>, o seu <strong>CPF</strong> e o identificador interno da sua
+        conta, mais o valor e o ciclo do plano escolhido. É ele que emite o Pix e nos avisa quando o
+        pagamento entra. Nada do que você lança no app é enviado para lá, e se você nunca assinar,
+        nenhum dado seu chega a esse provedor.
       </li>
       <li>
         <strong>Sentry</strong>
-        (Functional Software, Inc., que opera como Sentry) — monitoramento de
-        erro. Recebe só as falhas inesperadas do servidor: a mensagem técnica, o rastro de pilha e o
+        (Functional Software, Inc., que opera como Sentry) — monitoramento de erro. Recebe só as
+        falhas inesperadas do servidor: a mensagem técnica, o rastro de pilha e o
         <strong>identificador interno da sua conta</strong>. Não recebe o corpo da requisição, nem
-        cabeçalhos, nem cookies — ou seja, não recebe o conteúdo dos seus lançamentos. Erro previsto,
-        como um campo preenchido errado, não gera envio nenhum.
+        cabeçalhos, nem cookies — ou seja, não recebe o conteúdo dos seus lançamentos. Erro
+        previsto, como um campo preenchido errado, não gera envio nenhum.
       </li>
       <li>
         <strong>PostHog</strong>
-        (PostHog, Inc.) — medição de uso.
-        Serve para uma pergunta só: de cada cem pessoas que chegam ao app, quantas criam conta e
-        quantas chegam a lançar a primeira transação. Recebe o <strong>caminho da tela</strong> que
-        você abriu, sem nada do que vem depois do <code>?</code> no endereço, e o
-        <strong>identificador interno da sua conta</strong>. Junto com eles vão o registro da
-        visita a cada tela e sete marcos de uso, e nenhum outro: cadastro concluído,
-        transação criada, aviso de
-        recurso pago exibido, convite ao plano Pro exibido, convite ao plano Pro clicado, tela de
-        planos aberta e início de assinatura. O tipo do lançamento vai junto — receita, despesa,
-        guardado —, e o nome do recurso ou do plano quando o marco for sobre assinatura, mas
-        <strong>nunca o valor nem a descrição</strong> de nada que você lança. A captura automática
-        de cliques e a gravação de tela, que a ferramenta oferece, estão
-        <strong>desligadas</strong>.
+        (PostHog, Inc.) — medição de uso. Serve para uma pergunta só: de cada cem pessoas que chegam
+        ao app, quantas criam conta e quantas chegam a lançar a primeira transação. Recebe o
+        <strong>caminho da tela</strong> que você abriu, sem nada do que vem depois do
+        <code>?</code> no endereço, e o <strong>identificador interno da sua conta</strong>. Junto
+        com eles vão o registro da visita a cada tela e sete marcos de uso, e nenhum outro: cadastro
+        concluído, transação criada, aviso de recurso pago exibido, convite ao plano Pro exibido,
+        convite ao plano Pro clicado, tela de planos aberta e início de assinatura. O tipo do
+        lançamento vai junto — receita, despesa, guardado —, e o nome do recurso ou do plano quando
+        o marco for sobre assinatura, mas <strong>nunca o valor nem a descrição</strong> de nada que
+        você lança. A captura automática de cliques e a gravação de tela, que a ferramenta oferece,
+        estão <strong>desligadas</strong>.
       </li>
     </ul>
     <p>
@@ -268,15 +261,14 @@ import LegalShell from "../components/LegalShell.vue";
     <h2>Transferência internacional</h2>
     <p>
       A infraestrutura fica em mais de um país, e vale ser específico sobre cada parte. O
-      <strong>banco de dados</strong> (MongoDB Atlas) e o <strong>provedor de e-mail</strong>
-      (Resend) operam em <strong>São Paulo, no Brasil</strong>, e o
-      <strong>provedor de pagamento</strong> (Asaas) é instituição brasileira autorizada pelo
-      Banco Central, que processa no Brasil. Já o
-      <strong>servidor da aplicação</strong> (Render) fica em
-      <strong>Oregon, nos Estados Unidos</strong>, e é por ele que seus dados passam a cada
-      requisição; Sentry e PostHog também processam fora do Brasil. Essa transferência
-      internacional é permitida pela LGPD nas hipóteses do seu artigo 33, aqui a de transferência
-      necessária à execução do contrato.
+      <strong>banco de dados</strong> (MongoDB Atlas) e o
+      <strong>provedor de e-mail</strong> (Resend) operam em <strong>São Paulo, no Brasil</strong>,
+      e o <strong>provedor de pagamento</strong> (Asaas) é instituição brasileira autorizada pelo
+      Banco Central, que processa no Brasil. Já o <strong>servidor da aplicação</strong> (Render)
+      fica em <strong>Oregon, nos Estados Unidos</strong>, e é por ele que seus dados passam a cada
+      requisição; Sentry e PostHog também processam fora do Brasil. Essa transferência internacional
+      é permitida pela LGPD nas hipóteses do seu artigo 33, aqui a de transferência necessária à
+      execução do contrato.
     </p>
 
     <h2>Quanto tempo guardamos</h2>
@@ -304,8 +296,8 @@ import LegalShell from "../components/LegalShell.vue";
         passados 30 dias sem usar, é preciso entrar de novo.
       </li>
       <li>
-        <strong>Os identificadores da sua assinatura</strong> no provedor de pagamento:
-        enquanto a conta existir. Vão embora com ela — e a recorrência é cancelada no provedor
+        <strong>Os identificadores da sua assinatura</strong> no provedor de pagamento: enquanto a
+        conta existir. Vão embora com ela — e a recorrência é cancelada no provedor
         <em>antes</em> de qualquer dado ser apagado, para não sobrar cobrança sem conta.
       </li>
       <li>
@@ -341,10 +333,10 @@ import LegalShell from "../components/LegalShell.vue";
     <ul>
       <li>
         os <strong>tokens da sua sessão</strong>, para que você não precise digitar a senha a cada
-        visita. São dois: um de acesso, que vale <strong>15 minutos</strong>, e um de renovação,
-        que vale <strong>30 dias</strong> e é trocado por um novo a cada renovação. Os dois são
-        apagados quando você sai da conta, e a saída também os invalida no servidor — não basta
-        sumirem do navegador. Nenhum dado seu é enviado a terceiros por meio deles;
+        visita. São dois: um de acesso, que vale <strong>15 minutos</strong>, e um de renovação, que
+        vale <strong>30 dias</strong> e é trocado por um novo a cada renovação. Os dois são apagados
+        quando você sai da conta, e a saída também os invalida no servidor — não basta sumirem do
+        navegador. Nenhum dado seu é enviado a terceiros por meio deles;
       </li>
       <li>
         um <strong>identificador aleatório de medição</strong>, criado pelo PostHog para não contar

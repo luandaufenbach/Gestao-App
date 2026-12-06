@@ -12,189 +12,189 @@
  * mesmo cabeçalho, mesmo card de total, mesma barra de proporção.
  */
 .rep {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-6);
+	display: flex;
+	flex-direction: column;
+	gap: var(--space-6);
 }
 
 /* ── Cabeçalho e seletor de janela ─────────────────────────────────────── */
 .rep__head {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-4);
+	display: flex;
+	flex-direction: column;
+	gap: var(--space-4);
 }
 @media (min-width: 768px) {
-  .rep__head {
-    flex-direction: row;
-    align-items: flex-start;
-    justify-content: space-between;
-    gap: var(--space-6);
-  }
+	.rep__head {
+		flex-direction: row;
+		align-items: flex-start;
+		justify-content: space-between;
+		gap: var(--space-6);
+	}
 }
 
 .rep__headText {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-1);
+	display: flex;
+	flex-direction: column;
+	gap: var(--space-1);
 }
 .rep__title {
-  font: var(--type-page-title);
-  letter-spacing: var(--ls-heading);
+	font: var(--type-page-title);
+	letter-spacing: var(--ls-heading);
 }
 .rep__subtitle {
-  font: var(--type-small);
-  color: var(--text-secondary);
+	font: var(--type-small);
+	color: var(--text-secondary);
 }
 
 /* Controle segmentado. Em 375px os três botões dividem a largura inteira. */
 .rep__windows {
-  display: flex;
-  flex-shrink: 0;
-  gap: var(--space-1);
-  padding: var(--space-1);
-  border: 1px solid var(--border-subtle);
-  border-radius: var(--radius-pill);
-  background: var(--surface-card);
+	display: flex;
+	flex-shrink: 0;
+	gap: var(--space-1);
+	padding: var(--space-1);
+	border: 1px solid var(--border-subtle);
+	border-radius: var(--radius-pill);
+	background: var(--surface-card);
 }
 .rep__window {
-  flex: 1;
-  /* 36px de alvo mínimo; com o padding do grupo a linha passa dos 44. */
-  min-height: 36px;
-  padding: 0 var(--space-3);
-  border: 0;
-  border-radius: var(--radius-pill);
-  background: transparent;
-  color: var(--text-secondary);
-  font: var(--type-small);
-  white-space: nowrap;
-  cursor: pointer;
-  transition:
-    background var(--dur-fast) var(--ease-out),
-    color var(--dur-fast) var(--ease-out);
+	flex: 1;
+	/* 36px de alvo mínimo; com o padding do grupo a linha passa dos 44. */
+	min-height: 36px;
+	padding: 0 var(--space-3);
+	border: 0;
+	border-radius: var(--radius-pill);
+	background: transparent;
+	color: var(--text-secondary);
+	font: var(--type-small);
+	white-space: nowrap;
+	cursor: pointer;
+	transition:
+		background var(--dur-fast) var(--ease-out),
+		color var(--dur-fast) var(--ease-out);
 }
 .rep__window:hover {
-  background: var(--surface-hover);
+	background: var(--surface-hover);
 }
 .rep__window:focus-visible {
-  outline: none;
-  box-shadow: var(--ring-focus);
+	outline: none;
+	box-shadow: var(--ring-focus);
 }
 .rep__window--active {
-  background: var(--brand-primary);
-  color: var(--text-on-brand);
-  font-weight: var(--fw-medium);
+	background: var(--brand-primary);
+	color: var(--text-on-brand);
+	font-weight: var(--fw-medium);
 }
 .rep__window--active:hover {
-  background: var(--brand-primary-hover);
+	background: var(--brand-primary-hover);
 }
 
 .rep__state {
-  padding: var(--space-10) 0;
-  text-align: center;
-  font: var(--type-small);
-  color: var(--text-tertiary);
+	padding: var(--space-10) 0;
+	text-align: center;
+	font: var(--type-small);
+	color: var(--text-tertiary);
 }
 .rep__state--error {
-  color: var(--feedback-danger);
+	color: var(--feedback-danger);
 }
 
 /* ── Cards ─────────────────────────────────────────────────────────────── */
 .rep__total,
 .rep__empty,
 .rep__card {
-  padding: var(--card-pad);
-  border: 1px solid var(--border-subtle);
-  border-radius: var(--radius-card);
-  background: var(--surface-card);
-  box-shadow: var(--shadow-xs);
+	padding: var(--card-pad);
+	border: 1px solid var(--border-subtle);
+	border-radius: var(--radius-card);
+	background: var(--surface-card);
+	box-shadow: var(--shadow-xs);
 }
 .rep__total {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-3);
+	display: flex;
+	flex-direction: column;
+	gap: var(--space-3);
 }
 .rep__card {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-4);
-  /* Sem isto, o gráfico alarga o card no celular em vez de caber nele. */
-  min-width: 0;
+	display: flex;
+	flex-direction: column;
+	gap: var(--space-4);
+	/* Sem isto, o gráfico alarga o card no celular em vez de caber nele. */
+	min-width: 0;
 }
 
 .rep__totalHead,
 .rep__cardHead {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: var(--space-3);
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: var(--space-3);
 }
 .rep__label {
-  font: var(--type-label);
-  letter-spacing: var(--ls-label);
-  text-transform: uppercase;
-  color: var(--text-tertiary);
+	font: var(--type-label);
+	letter-spacing: var(--ls-label);
+	text-transform: uppercase;
+	color: var(--text-tertiary);
 }
 /* Quadradinho tingido do padrão `.ga-stat__icon`. */
 .rep__labelIcon {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 28px;
-  height: 28px;
-  flex-shrink: 0;
-  border-radius: var(--radius-sm);
-  background: var(--brand-primary-soft);
-  color: var(--brand-primary);
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	width: 28px;
+	height: 28px;
+	flex-shrink: 0;
+	border-radius: var(--radius-sm);
+	background: var(--brand-primary-soft);
+	color: var(--brand-primary);
 }
 
 .rep__totalValue {
-  font: var(--fw-medium) 28px / 1 var(--font-display);
-  letter-spacing: -0.02em;
-  font-variant-numeric: tabular-nums;
+	font: var(--fw-medium) 28px / 1 var(--font-display);
+	letter-spacing: -0.02em;
+	font-variant-numeric: tabular-nums;
 }
 /* Resultado é o único número da tela que tem sinal: sobrou ou faltou. */
 .rep__value--up {
-  color: var(--feedback-success);
+	color: var(--feedback-success);
 }
 .rep__value--down {
-  color: var(--feedback-danger);
+	color: var(--feedback-danger);
 }
 .rep__totalCaption {
-  font: var(--type-caption);
-  color: var(--text-tertiary);
+	font: var(--type-caption);
+	color: var(--text-tertiary);
 }
 
 .rep__lines {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-0-5);
-  font: var(--type-caption);
-  color: var(--text-secondary);
+	display: flex;
+	flex-direction: column;
+	gap: var(--space-0-5);
+	font: var(--type-caption);
+	color: var(--text-secondary);
 }
 .rep__line {
-  display: flex;
-  justify-content: space-between;
-  gap: var(--space-3);
+	display: flex;
+	justify-content: space-between;
+	gap: var(--space-3);
 }
 .rep__line dd {
-  font-weight: var(--fw-medium);
-  font-variant-numeric: tabular-nums;
+	font-weight: var(--fw-medium);
+	font-variant-numeric: tabular-nums;
 }
 
 /* ── Estado vazio ──────────────────────────────────────────────────────── */
 .rep__empty {
-  padding: var(--space-8) var(--card-pad);
-  text-align: center;
+	padding: var(--space-8) var(--card-pad);
+	text-align: center;
 }
 .rep__emptyTitle {
-  font: var(--type-body-strong);
-  color: var(--text-primary);
+	font: var(--type-body-strong);
+	color: var(--text-primary);
 }
 .rep__emptyText {
-  max-width: 44ch;
-  margin: var(--space-2) auto 0;
-  font: var(--type-small);
-  color: var(--text-tertiary);
+	max-width: 44ch;
+	margin: var(--space-2) auto 0;
+	font: var(--type-small);
+	color: var(--text-tertiary);
 }
 
 /*
@@ -209,100 +209,100 @@
 
 /* ── Variação mês a mês ────────────────────────────────────────────────── */
 .rep__months {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-4);
-  margin: 0;
-  padding: 0;
-  list-style: none;
+	display: flex;
+	flex-direction: column;
+	gap: var(--space-4);
+	margin: 0;
+	padding: 0;
+	list-style: none;
 }
 .rep__monthTop {
-  display: flex;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: var(--space-3);
+	display: flex;
+	align-items: baseline;
+	justify-content: space-between;
+	gap: var(--space-3);
 }
 .rep__monthLabel {
-  min-width: 0;
-  font: var(--type-body-strong);
-  color: var(--text-primary);
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
+	min-width: 0;
+	font: var(--type-body-strong);
+	color: var(--text-primary);
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
 }
 /* `::first-letter` e não `capitalize`: o rótulo é "novembro de 2026", e
    `capitalize` maiusculiza cada palavra — viraria "Novembro De 2026". */
 .rep__monthLabel::first-letter {
-  text-transform: uppercase;
+	text-transform: uppercase;
 }
 .rep__currentTag {
-  font: var(--type-caption);
-  color: var(--text-tertiary);
+	font: var(--type-caption);
+	color: var(--text-tertiary);
 }
 
 .rep__monthEnd {
-  display: flex;
-  flex-shrink: 0;
-  align-items: baseline;
-  gap: var(--space-2);
+	display: flex;
+	flex-shrink: 0;
+	align-items: baseline;
+	gap: var(--space-2);
 }
 .rep__monthValue {
-  font: var(--fw-semibold) var(--fs-body-lg) / 1.3 var(--font-ui);
-  color: var(--text-primary);
-  font-variant-numeric: tabular-nums;
+	font: var(--fw-semibold) var(--fs-body-lg) / 1.3 var(--font-ui);
+	color: var(--text-primary);
+	font-variant-numeric: tabular-nums;
 }
 /* Zero continua sendo informação, só não é o assunto. */
 .rep__monthValue--zero {
-  color: var(--text-tertiary);
+	color: var(--text-tertiary);
 }
 
 /* `.ga-badge--sm` da skill. */
 .rep__delta {
-  display: inline-flex;
-  align-items: center;
-  height: 18px;
-  padding: 0 var(--space-1-5);
-  border-radius: var(--radius-pill);
-  font: var(--type-micro);
-  letter-spacing: var(--ls-label);
-  white-space: nowrap;
+	display: inline-flex;
+	align-items: center;
+	height: 18px;
+	padding: 0 var(--space-1-5);
+	border-radius: var(--radius-pill);
+	font: var(--type-micro);
+	letter-spacing: var(--ls-label);
+	white-space: nowrap;
 }
 .rep__delta--worse {
-  background: var(--feedback-danger-bg);
-  color: var(--feedback-danger);
+	background: var(--feedback-danger-bg);
+	color: var(--feedback-danger);
 }
 .rep__delta--better {
-  background: var(--feedback-success-bg);
-  color: var(--feedback-success);
+	background: var(--feedback-success-bg);
+	color: var(--feedback-success);
 }
 .rep__delta--flat {
-  background: var(--status-todo-bg);
-  color: var(--text-tertiary);
+	background: var(--status-todo-bg);
+	color: var(--text-tertiary);
 }
 
 /* `.ga-progress` da skill, na cor do gasto. */
 .rep__bar {
-  width: 100%;
-  height: 8px;
-  margin-top: var(--space-2);
-  border-radius: var(--radius-pill);
-  background: var(--ink-100);
-  overflow: hidden;
+	width: 100%;
+	height: 8px;
+	margin-top: var(--space-2);
+	border-radius: var(--radius-pill);
+	background: var(--ink-100);
+	overflow: hidden;
 }
 .rep__barFill {
-  height: 100%;
-  border-radius: inherit;
-  background: var(--red-500);
-  transition: width var(--dur-slow) var(--ease-out);
+	height: 100%;
+	border-radius: inherit;
+	background: var(--red-500);
+	transition: width var(--dur-slow) var(--ease-out);
 }
 
 .rep__monthSummary {
-  margin-top: var(--space-1-5);
-  font: var(--type-caption);
-  color: var(--text-tertiary);
+	margin-top: var(--space-1-5);
+	font: var(--type-caption);
+	color: var(--text-tertiary);
 }
 
 .rep__nothing {
-  font: var(--type-small);
-  color: var(--text-tertiary);
+	font: var(--type-small);
+	color: var(--text-tertiary);
 }

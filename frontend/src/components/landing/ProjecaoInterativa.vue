@@ -72,8 +72,7 @@
         <template v-if="sobraRealInCents >= 0">
           Sobram
           <strong class="play__real">{{ formatCurrency(sobraRealInCents) }}</strong
-          >, porque
-          <strong>{{ formatCurrency(parcelaInCents) }}</strong> já estão comprometidos até
+          >, porque <strong>{{ formatCurrency(parcelaInCents) }}</strong> já estão comprometidos até
           <strong>{{ mesFinal }}</strong
           >.
         </template>
@@ -138,8 +137,8 @@ const emCentavos = (valor) => Math.round((Number(valor) || 0) * 100);
 const sobraAparenteInCents = computed(() => emCentavos(renda.value) - emCentavos(gasto.value));
 
 const quantidadeParcelas = computed(() => {
-	const n = Math.trunc(Number(parcelas.value) || 0);
-	return Math.min(Math.max(n, 1), 24);
+  const n = Math.trunc(Number(parcelas.value) || 0);
+  return Math.min(Math.max(n, 1), 24);
 });
 
 const temParcela = computed(() => emCentavos(parcelado.value) > 0);
@@ -150,7 +149,7 @@ const temParcela = computed(() => emCentavos(parcelado.value) > 0);
  * fração de centavo passeando pela soma.
  */
 const parcelaInCents = computed(() =>
-	temParcela.value ? Math.round(emCentavos(parcelado.value) / quantidadeParcelas.value) : 0
+  temParcela.value ? Math.round(emCentavos(parcelado.value) / quantidadeParcelas.value) : 0
 );
 
 const sobraRealInCents = computed(() => sobraAparenteInCents.value - parcelaInCents.value);
@@ -163,135 +162,135 @@ const sobraRealInCents = computed(() => sobraAparenteInCents.value - parcelaInCe
  * mostraria um mês a menos.
  */
 const mesFinal = computed(() => {
-	const hoje = new Date();
-	const alvo = new Date(
-		Date.UTC(hoje.getUTCFullYear(), hoje.getUTCMonth() + quantidadeParcelas.value - 1, 1)
-	);
+  const hoje = new Date();
+  const alvo = new Date(
+    Date.UTC(hoje.getUTCFullYear(), hoje.getUTCMonth() + quantidadeParcelas.value - 1, 1)
+  );
 
-	return alvo.toLocaleDateString("pt-BR", { month: "long", year: "numeric", timeZone: "UTC" });
+  return alvo.toLocaleDateString("pt-BR", { month: "long", year: "numeric", timeZone: "UTC" });
 });
 </script>
 
 <style scoped>
 .play {
-	display: flex;
-	flex-direction: column;
-	gap: var(--space-5);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5);
 }
 
 .play__frase {
-	margin: 0;
-	font: var(--fw-medium) clamp(20px, 3.2vw, 30px) / 1.75 var(--font-display);
-	letter-spacing: var(--ls-title);
-	color: var(--text-primary);
+  margin: 0;
+  font: var(--fw-medium) clamp(20px, 3.2vw, 30px) / 1.75 var(--font-display);
+  letter-spacing: var(--ls-title);
+  color: var(--text-primary);
 }
 
 /* O campo é inline para a frase continuar sendo uma frase, e não um formulário. */
 .play__campo {
-	display: inline-flex;
-	align-items: baseline;
-	gap: 2px;
-	padding: 2px var(--space-3);
-	border: 1px solid var(--cobalt-200);
-	border-radius: var(--radius-pill);
-	background: var(--cobalt-50);
-	color: var(--brand-primary);
-	transition: border-color var(--dur-fast) var(--ease-out);
+  display: inline-flex;
+  align-items: baseline;
+  gap: 2px;
+  padding: 2px var(--space-3);
+  border: 1px solid var(--cobalt-200);
+  border-radius: var(--radius-pill);
+  background: var(--cobalt-50);
+  color: var(--brand-primary);
+  transition: border-color var(--dur-fast) var(--ease-out);
 }
 
 .play__campo:focus-within {
-	border-color: var(--border-focus);
-	box-shadow: var(--ring-focus);
+  border-color: var(--border-focus);
+  box-shadow: var(--ring-focus);
 }
 
 .play__prefixo,
 .play__sufixo {
-	font-size: 0.7em;
-	font-weight: var(--fw-medium);
-	opacity: 0.75;
+  font-size: 0.7em;
+  font-weight: var(--fw-medium);
+  opacity: 0.75;
 }
 
 .play__input {
-	width: 4.2ch;
-	min-width: 0;
-	padding: 0;
-	border: 0;
-	background: transparent;
-	color: inherit;
-	font: inherit;
-	text-align: center;
-	/* Campo numérico com largura de 4 caracteres não comporta a setinha. */
-	appearance: textfield;
-	-moz-appearance: textfield;
+  width: 4.2ch;
+  min-width: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  text-align: center;
+  /* Campo numérico com largura de 4 caracteres não comporta a setinha. */
+  appearance: textfield;
+  -moz-appearance: textfield;
 }
 
 .play__input::-webkit-outer-spin-button,
 .play__input::-webkit-inner-spin-button {
-	margin: 0;
-	appearance: none;
+  margin: 0;
+  appearance: none;
 }
 
 .play__input:focus {
-	outline: none;
+  outline: none;
 }
 
 .play__campo--curto {
-	padding-right: var(--space-2);
+  padding-right: var(--space-2);
 }
 
 .play__input--curto {
-	width: 2.2ch;
+  width: 2.2ch;
 }
 
 .play__saida {
-	display: flex;
-	flex-direction: column;
-	gap: var(--space-1);
-	padding: var(--space-5) var(--space-6);
-	border: 1px solid var(--border-subtle);
-	border-radius: var(--radius-panel);
-	background: var(--surface-card);
-	box-shadow: var(--shadow-sm);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  padding: var(--space-5) var(--space-6);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-panel);
+  background: var(--surface-card);
+  box-shadow: var(--shadow-sm);
 }
 
 .play__linha {
-	margin: 0;
-	font: var(--type-body-lg);
-	color: var(--text-secondary);
+  margin: 0;
+  font: var(--type-body-lg);
+  color: var(--text-secondary);
 }
 
 .play__linha--destaque {
-	font-size: var(--fs-subtitle);
-	color: var(--text-primary);
+  font-size: var(--fs-subtitle);
+  color: var(--text-primary);
 }
 
 /* Riscado: o número que a pessoa achava que tinha. */
 .play__aparente {
-	color: var(--text-tertiary);
-	text-decoration: line-through;
-	text-decoration-thickness: 1px;
+  color: var(--text-tertiary);
+  text-decoration: line-through;
+  text-decoration-thickness: 1px;
 }
 
 .play__real {
-	color: var(--brand-primary);
+  color: var(--brand-primary);
 }
 
 .play__falta {
-	color: var(--feedback-danger);
+  color: var(--feedback-danger);
 }
 
 .play__nota {
-	margin: 0;
-	font: var(--type-small);
-	color: var(--text-tertiary);
+  margin: 0;
+  font: var(--type-small);
+  color: var(--text-tertiary);
 }
 
 @media (max-width: 640px) {
-	.play__frase {
-		line-height: 2;
-	}
+  .play__frase {
+    line-height: 2;
+  }
 
-	/*
+  /*
 	 * Os 44px da regra do celular. Sem isto o campo fica em 40px, que é a
 	 * caixa da fonte — e estes são os elementos MAIS tocados da página:
 	 * a conta do herói só acontece se o dedo acertar o número.
@@ -300,13 +299,13 @@ const mesFinal = computed(() => {
 	 * pill alinha prefixo e sufixo por `baseline`, e crescer só para baixo
 	 * desalinharia o "R$" do número.
 	 */
-	.play__input {
-		min-height: var(--hit-min);
-		padding-block: 2px;
-	}
+  .play__input {
+    min-height: var(--hit-min);
+    padding-block: 2px;
+  }
 
-	.play__saida {
-		padding: var(--space-4);
-	}
+  .play__saida {
+    padding: var(--space-4);
+  }
 }
 </style>

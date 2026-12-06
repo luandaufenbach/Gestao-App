@@ -80,8 +80,14 @@ const open = ref(false);
 const activeIndex = ref(-1);
 const triggerEl = ref(null);
 
-const { panelEl, panelStyle, updatePosition, keepInsideViewport, bindGlobalListeners, unbindGlobalListeners } =
-  useAnchoredPanel(triggerEl, () => closeMenu(false));
+const {
+  panelEl,
+  panelStyle,
+  updatePosition,
+  keepInsideViewport,
+  bindGlobalListeners,
+  unbindGlobalListeners,
+} = useAnchoredPanel(triggerEl, () => closeMenu(false));
 
 function firstEnabled(from, step) {
   for (let i = from; i >= 0 && i < opts.value.length; i += step) {
@@ -262,7 +268,6 @@ function onKeydown(event) {
       }
   }
 }
-
 
 /** Lista que muda com o painel aberto (as categorias chegam por GET). */
 watch(opts, (list) => {

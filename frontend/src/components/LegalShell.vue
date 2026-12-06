@@ -67,9 +67,7 @@ defineProps({
       <article class="legal__doc">
         <header class="legal__head">
           <h1 class="legal__title">{{ title }}</h1>
-          <p class="legal__meta">
-            Vigência a partir de 6 de dezembro de 2026
-          </p>
+          <p class="legal__meta">Vigência a partir de 6 de dezembro de 2026</p>
         </header>
 
         <!--
@@ -102,75 +100,75 @@ defineProps({
 
 <style scoped>
 .legal {
-	min-height: 100vh;
-	padding: var(--page-pad-mobile);
-	background: var(--bg-app);
+  min-height: 100vh;
+  padding: var(--page-pad-mobile);
+  background: var(--bg-app);
 }
 @media (min-width: 640px) {
-	.legal {
-		padding: var(--page-pad);
-	}
+  .legal {
+    padding: var(--page-pad);
+  }
 }
 
 .legal__inner {
-	/* 68ch de prosa + o padding do card. Centralizada, não encostada à esquerda. */
-	max-width: 760px;
-	margin: 0 auto;
-	display: flex;
-	flex-direction: column;
-	gap: var(--space-4);
+  /* 68ch de prosa + o padding do card. Centralizada, não encostada à esquerda. */
+  max-width: 760px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
 }
 
 .legal__back {
-	display: inline-flex;
-	align-items: center;
-	gap: var(--space-1);
-	align-self: flex-start;
-	/* 44px de alvo de toque no celular sem empurrar o layout. */
-	min-height: 44px;
-	padding-right: var(--space-2);
-	font: var(--type-small);
-	color: var(--text-secondary);
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  align-self: flex-start;
+  /* 44px de alvo de toque no celular sem empurrar o layout. */
+  min-height: 44px;
+  padding-right: var(--space-2);
+  font: var(--type-small);
+  color: var(--text-secondary);
 }
 .legal__back:hover {
-	color: var(--text-link);
+  color: var(--text-link);
 }
 
 .legal__brand {
-	font: var(--fw-semibold) var(--fs-subtitle) / 1 var(--font-display);
-	letter-spacing: -0.025em;
-	color: var(--text-primary);
+  font: var(--fw-semibold) var(--fs-subtitle) / 1 var(--font-display);
+  letter-spacing: -0.025em;
+  color: var(--text-primary);
 }
 
 /* `.ga-card` da skill, com o padding maior de página de leitura. */
 .legal__doc {
-	display: flex;
-	flex-direction: column;
-	gap: var(--space-5);
-	padding: var(--card-pad);
-	border: 1px solid var(--border-subtle);
-	border-radius: var(--radius-card);
-	background: var(--surface-card);
-	box-shadow: var(--shadow-xs);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5);
+  padding: var(--card-pad);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-card);
+  background: var(--surface-card);
+  box-shadow: var(--shadow-xs);
 }
 @media (min-width: 640px) {
-	.legal__doc {
-		padding: var(--space-8);
-	}
+  .legal__doc {
+    padding: var(--space-8);
+  }
 }
 
 .legal__head {
-	display: flex;
-	flex-direction: column;
-	gap: var(--space-1);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
 }
 .legal__title {
-	font: var(--type-page-title);
-	letter-spacing: var(--ls-title);
+  font: var(--type-page-title);
+  letter-spacing: var(--ls-title);
 }
 .legal__meta {
-	font: var(--type-small);
-	color: var(--text-secondary);
+  font: var(--type-small);
+  color: var(--text-secondary);
 }
 
 /* ── Prosa ────────────────────────────────────────────────────────────────
@@ -178,76 +176,75 @@ defineProps({
  * daqui para baixo precisa de `:deep()`.
  */
 .legal__prose {
-	max-width: 68ch;
-	color: var(--text-primary);
+  max-width: 68ch;
+  color: var(--text-primary);
 }
 
 .legal__prose :deep(h2) {
-	/* `--fs-title` (20px) para seção, uma escada abaixo do título da página. */
-	font: var(--type-title);
-	letter-spacing: var(--ls-title);
-	margin-top: var(--space-8);
-	margin-bottom: var(--space-3);
+  /* `--fs-title` (20px) para seção, uma escada abaixo do título da página. */
+  font: var(--type-title);
+  letter-spacing: var(--ls-title);
+  margin-top: var(--space-8);
+  margin-bottom: var(--space-3);
 }
 .legal__prose :deep(h2:first-child) {
-	margin-top: 0;
+  margin-top: 0;
 }
 .legal__prose :deep(h3) {
-	font: var(--type-subtitle);
-	margin-top: var(--space-5);
-	margin-bottom: var(--space-2);
+  font: var(--type-subtitle);
+  margin-top: var(--space-5);
+  margin-bottom: var(--space-2);
 }
 
 .legal__prose :deep(p) {
-	font: var(--type-body-lg);
-	/* Prosa longa pede entrelinha maior que a de interface. */
-	line-height: 1.65;
-	margin: 0 0 var(--space-3);
-	color: var(--text-secondary);
+  font: var(--type-body-lg);
+  /* Prosa longa pede entrelinha maior que a de interface. */
+  line-height: 1.65;
+  margin: 0 0 var(--space-3);
+  color: var(--text-secondary);
 }
 .legal__prose :deep(p:last-child) {
-	margin-bottom: 0;
+  margin-bottom: 0;
 }
 
 .legal__prose :deep(ul) {
-	margin: 0 0 var(--space-4);
-	padding-left: var(--space-5);
-	display: flex;
-	flex-direction: column;
-	gap: var(--space-2);
+  margin: 0 0 var(--space-4);
+  padding-left: var(--space-5);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
 }
 .legal__prose :deep(li) {
-	font: var(--type-body-lg);
-	line-height: 1.6;
-	color: var(--text-secondary);
+  font: var(--type-body-lg);
+  line-height: 1.6;
+  color: var(--text-secondary);
 }
 
 .legal__prose :deep(strong) {
-	font-weight: var(--fw-semibold);
-	color: var(--text-primary);
+  font-weight: var(--fw-semibold);
+  color: var(--text-primary);
 }
 
 .legal__prose :deep(a) {
-	color: var(--text-link);
-	text-decoration: underline;
-	text-underline-offset: 3px;
+  color: var(--text-link);
+  text-decoration: underline;
+  text-underline-offset: 3px;
 }
-
 
 .legal__foot {
-	padding-top: var(--space-5);
-	border-top: 1px solid var(--border-subtle);
-	font: var(--type-small);
+  padding-top: var(--space-5);
+  border-top: 1px solid var(--border-subtle);
+  font: var(--type-small);
 }
 .legal__footLink {
-	display: inline-flex;
-	align-items: center;
-	min-height: 44px;
-	font: var(--fw-semibold) var(--fs-small) / 1.4 var(--font-ui);
-	color: var(--text-link);
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font: var(--fw-semibold) var(--fs-small) / 1.4 var(--font-ui);
+  color: var(--text-link);
 }
 .legal__footLink:hover {
-	text-decoration: underline;
-	text-underline-offset: 3px;
+  text-decoration: underline;
+  text-underline-offset: 3px;
 }
 </style>

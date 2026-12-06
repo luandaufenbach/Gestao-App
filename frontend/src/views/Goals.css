@@ -212,58 +212,58 @@
 	color: var(--feedback-danger);
 }
 .goals__reserve {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: var(--space-4) var(--space-6);
-  padding: var(--space-5) var(--space-6);
-  border: 1px solid var(--border-subtle);
-  border-radius: var(--radius-card);
-  background: var(--surface-card);
-  box-shadow: var(--shadow-xs);
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: var(--space-4) var(--space-6);
+	padding: var(--space-5) var(--space-6);
+	border: 1px solid var(--border-subtle);
+	border-radius: var(--radius-card);
+	background: var(--surface-card);
+	box-shadow: var(--shadow-xs);
 }
 
 .goals__reserveMain {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-0-5);
+	display: flex;
+	flex-direction: column;
+	gap: var(--space-0-5);
 }
 
 .goals__reserveLabel {
-  font: var(--type-label);
-  letter-spacing: var(--ls-label);
-  text-transform: uppercase;
-  color: var(--text-tertiary);
+	font: var(--type-label);
+	letter-spacing: var(--ls-label);
+	text-transform: uppercase;
+	color: var(--text-tertiary);
 }
 
 .goals__reserveValue {
-  font: var(--type-stat);
-  color: var(--text-primary);
+	font: var(--type-stat);
+	color: var(--text-primary);
 }
 
 /* As duas partes da mesma reserva, lado a lado: e a leitura que explica o
    total acima — com destino mais sem destino da o todo. */
 .goals__reserveSplit {
-  display: flex;
-  gap: var(--space-6);
+	display: flex;
+	gap: var(--space-6);
 }
 
 .goals__reserveSplit dt {
-  font: var(--type-caption);
-  color: var(--text-tertiary);
+	font: var(--type-caption);
+	color: var(--text-tertiary);
 }
 
 .goals__reserveSplit dd {
-  font: var(--type-body-strong);
-  color: var(--text-primary);
+	font: var(--type-body-strong);
+	color: var(--text-primary);
 }
 
 /* Negativo e sinal de meta prometendo mais do que existe, nao saldo ruim. */
 .goals__reserveFree--alerta {
-  color: var(--feedback-danger);
+	color: var(--feedback-danger);
 }
 
 /* O botao de resgate encosta na direita quando sobra largura. */
 .goals__reserve > :last-child:not(.goals__reserveSplit) {
-  margin-inline-start: auto;
+	margin-inline-start: auto;
 }

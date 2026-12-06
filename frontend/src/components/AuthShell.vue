@@ -50,66 +50,66 @@ defineProps({
 
 <style scoped>
 .auth {
-	min-height: 100vh;
-	display: flex;
-	align-items: center;
-	justify-content: center;
-	padding: var(--page-pad-mobile);
-	background: var(--bg-app);
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--page-pad-mobile);
+  background: var(--bg-app);
 }
 
 .auth__inner {
-	width: 100%;
-	/* 420px: a largura de leitura confortável do card, não a da tela. */
-	max-width: 420px;
-	display: flex;
-	flex-direction: column;
-	gap: var(--space-6);
+  width: 100%;
+  /* 420px: a largura de leitura confortável do card, não a da tela. */
+  max-width: 420px;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-6);
 }
 
 /* A marca em momento de página: Outfit SemiBold, tracking fechado, como a
    `.ga-wordmark` da navbar — só maior, porque aqui ela é o assunto. */
 .auth__brand {
-	text-align: center;
-	font: var(--fw-semibold) var(--fs-page-title) / 1 var(--font-display);
-	letter-spacing: -0.025em;
-	color: var(--text-primary);
+  text-align: center;
+  font: var(--fw-semibold) var(--fs-page-title) / 1 var(--font-display);
+  letter-spacing: -0.025em;
+  color: var(--text-primary);
 }
 
 /* `.ga-card` da skill. */
 .auth__card {
-	display: flex;
-	flex-direction: column;
-	gap: var(--space-5);
-	padding: var(--card-pad);
-	border: 1px solid var(--border-subtle);
-	border-radius: var(--radius-card);
-	background: var(--surface-card);
-	box-shadow: var(--shadow-xs);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5);
+  padding: var(--card-pad);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-card);
+  background: var(--surface-card);
+  box-shadow: var(--shadow-xs);
 }
 @media (min-width: 640px) {
-	.auth__card {
-		padding: 28px;
-	}
+  .auth__card {
+    padding: 28px;
+  }
 }
 
 .auth__head {
-	display: flex;
-	flex-direction: column;
-	gap: var(--space-1);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
 }
 .auth__title {
-	font: var(--type-title);
-	letter-spacing: var(--ls-title);
+  font: var(--type-title);
+  letter-spacing: var(--ls-title);
 }
 .auth__subtitle {
-	font: var(--type-small);
-	color: var(--text-secondary);
+  font: var(--type-small);
+  color: var(--text-secondary);
 }
 
 .auth__foot {
-	text-align: center;
-	font: var(--type-small);
-	color: var(--text-secondary);
+  text-align: center;
+  font: var(--type-small);
+  color: var(--text-secondary);
 }
 </style>

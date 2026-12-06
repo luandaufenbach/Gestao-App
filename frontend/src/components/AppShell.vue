@@ -226,7 +226,9 @@ function runPageAction() {
           {{
             verifyResent
               ? "Abra a mensagem mais recente e clique no link. Ele vale por 24 horas."
-              : "Enviamos um link para " + (user?.email ?? "seu endereço") + ". Confirmar não é obrigatório para usar o app, mas é o que garante que você consiga recuperar a conta se esquecer a senha."
+              : "Enviamos um link para " +
+                (user?.email ?? "seu endereço") +
+                ". Confirmar não é obrigatório para usar o app, mas é o que garante que você consiga recuperar a conta se esquecer a senha."
           }}
 
           <span class="shell__verifyActions">

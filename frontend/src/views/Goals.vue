@@ -37,11 +37,7 @@
         </div>
       </dl>
 
-      <GaButton
-        v-if="freeInCents > 0"
-        variant="secondary"
-        @click="abrirResgate(null)"
-      >
+      <GaButton v-if="freeInCents > 0" variant="secondary" @click="abrirResgate(null)">
         Resgatar sem destino
       </GaButton>
     </section>
@@ -51,8 +47,8 @@
       quase sempre um resgate feito sem baixar a meta correspondente.
     -->
     <GaNote v-if="freeInCents < 0" tone="warning" icon="triangle-alert">
-      Suas metas somam mais do que há guardado. Isso costuma acontecer quando se
-      resgata dinheiro sem reduzir a meta que o reservava.
+      Suas metas somam mais do que há guardado. Isso costuma acontecer quando se resgata dinheiro
+      sem reduzir a meta que o reservava.
     </GaNote>
 
     <h2 v-if="!loading && !error && goals.length" class="goals__metasTitle">
@@ -147,9 +143,7 @@
       </li>
     </ul>
 
-    <p v-if="!loading && !error && !goals.length" class="goals__state">
-      Nenhuma meta cadastrada.
-    </p>
+    <p v-if="!loading && !error && !goals.length" class="goals__state">Nenhuma meta cadastrada.</p>
 
     <!--
       O mesmo modal de "Nova transação", já configurado como resgate. Reusar

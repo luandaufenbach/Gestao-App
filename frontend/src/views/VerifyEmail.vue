@@ -94,14 +94,15 @@ const resending = ref(false);
 /** Reenviar faz sentido em tudo que não é sucesso nem espera. */
 const canResend = computed(() => state.value === "falhou" || state.value === "sem-token");
 
-const title = computed(() =>
-  ({
-    verificando: "Confirmando seu e-mail",
-    ok: "E-mail confirmado",
-    falhou: "Não foi possível confirmar",
-    "sem-token": "Link incompleto",
-    reenviado: "E-mail enviado",
-  })[state.value]
+const title = computed(
+  () =>
+    ({
+      verificando: "Confirmando seu e-mail",
+      ok: "E-mail confirmado",
+      falhou: "Não foi possível confirmar",
+      "sem-token": "Link incompleto",
+      reenviado: "E-mail enviado",
+    })[state.value]
 );
 
 const note = computed(
@@ -199,8 +200,8 @@ async function resend() {
 
 <style scoped>
 .verify__body {
-	display: flex;
-	flex-direction: column;
-	gap: var(--space-4);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
 }
 </style>

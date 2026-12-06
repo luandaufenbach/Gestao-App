@@ -5,7 +5,13 @@
 
       <form class="cats__form" @submit.prevent="saveCategory">
         <GaField v-slot="{ id }" label="Nome">
-          <input :id="id" v-model="form.name" type="text" placeholder="Ex: Passeio" maxlength="60" />
+          <input
+            :id="id"
+            v-model="form.name"
+            type="text"
+            placeholder="Ex: Passeio"
+            maxlength="60"
+          />
         </GaField>
 
         <GaField v-slot="{ id }" label="Cor" variant="color">
@@ -170,127 +176,127 @@ function closeModal() {
 <style scoped>
 /* `.ga-card--sunken` da skill. */
 .cats__create {
-	margin-bottom: var(--space-6);
-	padding: var(--card-pad-sm);
-	border: 1px solid var(--border-subtle);
-	border-radius: var(--radius-card);
-	background: var(--surface-sunken);
+  margin-bottom: var(--space-6);
+  padding: var(--card-pad-sm);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-card);
+  background: var(--surface-sunken);
 }
 .cats__createTitle,
 .cats__listTitle {
-	font: var(--type-subtitle);
-	letter-spacing: var(--ls-title);
-	color: var(--text-primary);
+  font: var(--type-subtitle);
+  letter-spacing: var(--ls-title);
+  color: var(--text-primary);
 }
 .cats__createTitle {
-	margin-bottom: var(--space-4);
+  margin-bottom: var(--space-4);
 }
 .cats__listTitle {
-	margin-bottom: var(--space-3);
-	font-variant-numeric: tabular-nums;
+  margin-bottom: var(--space-3);
+  font-variant-numeric: tabular-nums;
 }
 
 .cats__form {
-	display: grid;
-	grid-template-columns: 1fr;
-	gap: var(--space-3);
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-3);
 }
 /* Largura inteira no celular; a partir de 640px os três cabem numa linha, com
    os rodapés das caixas alinhados. */
 .cats__submit {
-	width: 100%;
+  width: 100%;
 }
 @media (min-width: 640px) {
-	.cats__form {
-		grid-template-columns: 2fr 1fr auto;
-		align-items: end;
-	}
-	.cats__submit {
-		width: auto;
-	}
+  .cats__form {
+    grid-template-columns: 2fr 1fr auto;
+    align-items: end;
+  }
+  .cats__submit {
+    width: auto;
+  }
 }
 
 .cats__hex {
-	padding-right: var(--space-1);
-	font: var(--type-caption);
-	color: var(--text-secondary);
-	font-variant-numeric: tabular-nums;
+  padding-right: var(--space-1);
+  font: var(--type-caption);
+  color: var(--text-secondary);
+  font-variant-numeric: tabular-nums;
 }
 
 .cats__error {
-	margin-top: var(--space-2);
-	font: var(--type-small);
-	color: var(--feedback-danger);
+  margin-top: var(--space-2);
+  font: var(--type-small);
+  color: var(--feedback-danger);
 }
 
 .cats__empty {
-	padding: var(--space-8) 0;
-	text-align: center;
-	font: var(--type-small);
-	color: var(--text-tertiary);
+  padding: var(--space-8) 0;
+  text-align: center;
+  font: var(--type-small);
+  color: var(--text-tertiary);
 }
 
 .cats__list {
-	display: flex;
-	flex-direction: column;
-	gap: var(--space-2);
-	margin: 0;
-	padding: 0;
-	list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
 }
 
 /* Linha no padrão `.ga-task` da skill: raio 12, fio que escurece no hover —
    igual à linha de transação já migrada. */
 .cats__item {
-	display: flex;
-	align-items: center;
-	justify-content: space-between;
-	gap: var(--space-3);
-	min-height: var(--row-height);
-	padding: var(--space-2-5) var(--space-3);
-	border: 1px solid var(--border-subtle);
-	border-radius: 12px;
-	background: var(--surface-card);
-	transition:
-		border-color var(--dur-fast) var(--ease-out),
-		box-shadow var(--dur-fast) var(--ease-out);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  min-height: var(--row-height);
+  padding: var(--space-2-5) var(--space-3);
+  border: 1px solid var(--border-subtle);
+  border-radius: 12px;
+  background: var(--surface-card);
+  transition:
+    border-color var(--dur-fast) var(--ease-out),
+    box-shadow var(--dur-fast) var(--ease-out);
 }
 .cats__item:hover {
-	border-color: var(--border-default);
-	box-shadow: var(--shadow-sm);
+  border-color: var(--border-default);
+  box-shadow: var(--shadow-sm);
 }
 
 .cats__itemMain {
-	display: flex;
-	align-items: center;
-	gap: var(--space-3);
-	min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  min-width: 0;
 }
 .cats__swatch {
-	width: 24px;
-	height: 24px;
-	flex-shrink: 0;
-	border: 1px solid var(--border-default);
-	border-radius: 50%;
+  width: 24px;
+  height: 24px;
+  flex-shrink: 0;
+  border: 1px solid var(--border-default);
+  border-radius: 50%;
 }
 .cats__itemText {
-	min-width: 0;
+  min-width: 0;
 }
 .cats__name {
-	font: var(--type-body-strong);
-	color: var(--text-primary);
-	overflow: hidden;
-	text-overflow: ellipsis;
-	white-space: nowrap;
+  font: var(--type-body-strong);
+  color: var(--text-primary);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 .cats__date {
-	font: var(--type-caption);
-	color: var(--text-tertiary);
+  font: var(--type-caption);
+  color: var(--text-tertiary);
 }
 
 .cats__dialogError {
-	display: block;
-	margin-top: var(--space-2);
-	color: var(--feedback-danger);
+  display: block;
+  margin-top: var(--space-2);
+  color: var(--feedback-danger);
 }
 </style>

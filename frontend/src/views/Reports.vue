@@ -319,7 +319,6 @@ const {
 
 const { showNewTransaction, handleTransactionCreated } = useNewTransactionAction(load);
 
-
 onMounted(load);
 </script>
 

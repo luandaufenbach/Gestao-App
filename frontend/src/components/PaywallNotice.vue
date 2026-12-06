@@ -117,5 +117,4 @@ const priceLabel = computed(() => {
   font: var(--type-body);
   color: var(--text-secondary);
 }
-
 </style>

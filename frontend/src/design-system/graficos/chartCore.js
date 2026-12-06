@@ -107,7 +107,9 @@ export function formatValue(value, format) {
 		case "compact":
 			return nf({ notation: "compact", maximumFractionDigits: 1 }).format(value);
 		case "currency":
-			return nf({ style: "currency", currency: "BRL", maximumFractionDigits: 0 }).format(value);
+			return nf({ style: "currency", currency: "BRL", maximumFractionDigits: 0 }).format(
+				value
+			);
 		case "currencyCompact":
 			return "R$ " + nf({ notation: "compact", maximumFractionDigits: 1 }).format(value);
 		case "hours":

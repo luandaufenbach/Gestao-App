@@ -78,7 +78,12 @@ function stripQuery(url) {
 }
 
 function sanitize(properties) {
-	for (const campo of ["$current_url", "$referrer", "$initial_current_url", "$initial_referrer"]) {
+	for (const campo of [
+		"$current_url",
+		"$referrer",
+		"$initial_current_url",
+		"$initial_referrer",
+	]) {
 		if (properties[campo]) properties[campo] = stripQuery(properties[campo]);
 	}
 	return properties;

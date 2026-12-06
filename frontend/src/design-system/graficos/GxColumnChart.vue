@@ -69,13 +69,7 @@
       Tooltip escuro que segue o ponteiro, com uma linha por série. Vira para o
       outro lado depois de 58% da largura para não sair do card.
     -->
-    <div
-      v-if="hover !== null"
-      class="gx-tip"
-      :style="tipStyle"
-      role="status"
-      aria-live="polite"
-    >
+    <div v-if="hover !== null" class="gx-tip" :style="tipStyle" role="status" aria-live="polite">
       <div class="gx-tip__t">{{ xLabel(hover) }}</div>
       <div v-for="row in tipRows" :key="row.label" class="gx-tip__r">
         <span class="gx-tip__sw" :style="{ background: row.color }"></span>
@@ -99,7 +93,11 @@
     -->
     <div class="gx-sr">
       <table>
-        <caption>{{ ariaLabel }}</caption>
+        <caption>
+          {{
+            ariaLabel
+          }}
+        </caption>
         <thead>
           <tr>
             <th scope="col"></th>
@@ -251,7 +249,10 @@ const layout = computed(() => {
   const ih = Math.max(10, props.height - m.t - m.b);
   const bw = iw / Math.max(1, n);
 
-  const groupW = Math.min(bw * (k > 1 ? 0.78 : 0.62), props.maxBarWidth * (props.mode === "stacked" ? 1 : k));
+  const groupW = Math.min(
+    bw * (k > 1 ? 0.78 : 0.62),
+    props.maxBarWidth * (props.mode === "stacked" ? 1 : k)
+  );
   const gap = props.mode === "grouped" && k > 1 ? 3 : 0;
   const barW = props.mode === "stacked" ? groupW : (groupW - gap * (k - 1)) / k;
 

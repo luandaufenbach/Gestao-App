@@ -57,72 +57,72 @@ defineProps({
 
 <style scoped>
 .note {
-	display: flex;
-	align-items: flex-start;
-	gap: var(--space-2-5);
-	padding: var(--space-3);
-	border: 1px solid;
-	border-radius: var(--radius-md);
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-2-5);
+  padding: var(--space-3);
+  border: 1px solid;
+  border-radius: var(--radius-md);
 }
 
 .note__icon {
-	display: inline-flex;
-	flex-shrink: 0;
-	/* Alinha o ícone com a primeira linha do texto, não com o topo da caixa. */
-	margin-top: 1px;
+  display: inline-flex;
+  flex-shrink: 0;
+  /* Alinha o ícone com a primeira linha do texto, não com o topo da caixa. */
+  margin-top: 1px;
 }
 
 .note__text {
-	min-width: 0;
-	font: var(--type-small);
-	color: var(--text-primary);
+  min-width: 0;
+  font: var(--type-small);
+  color: var(--text-primary);
 }
 .note__title {
-	font-weight: var(--fw-semibold);
+  font-weight: var(--fw-semibold);
 }
 /* Só separa do título quando existe um; sem título a caixa tem uma linha só. */
 .note__title + .note__body {
-	margin-top: var(--space-1);
+  margin-top: var(--space-1);
 }
 
 /* ── O tom pinta fundo, fio e ícone. Ver o comentário do script. ────────── */
 .note--info {
-	background: var(--feedback-info-bg);
-	border-color: var(--cobalt-100);
+  background: var(--feedback-info-bg);
+  border-color: var(--cobalt-100);
 }
 .note--info .note__icon {
-	color: var(--feedback-info);
+  color: var(--feedback-info);
 }
 
 .note--success {
-	background: var(--feedback-success-bg);
-	border-color: var(--green-100);
+  background: var(--feedback-success-bg);
+  border-color: var(--green-100);
 }
 .note--success .note__icon {
-	color: var(--feedback-success);
+  color: var(--feedback-success);
 }
 
 .note--warning {
-	background: var(--feedback-warning-bg);
-	border-color: var(--orange-100);
+  background: var(--feedback-warning-bg);
+  border-color: var(--orange-100);
 }
 .note--warning .note__icon {
-	color: var(--feedback-warning);
+  color: var(--feedback-warning);
 }
 
 .note--danger {
-	background: var(--feedback-danger-bg);
-	border-color: var(--feedback-danger-border);
+  background: var(--feedback-danger-bg);
+  border-color: var(--feedback-danger-border);
 }
 .note--danger .note__icon {
-	color: var(--feedback-danger);
+  color: var(--feedback-danger);
 }
 
 .note--neutral {
-	background: var(--surface-sunken);
-	border-color: var(--border-subtle);
+  background: var(--surface-sunken);
+  border-color: var(--border-subtle);
 }
 .note--neutral .note__icon {
-	color: var(--text-tertiary);
+  color: var(--text-tertiary);
 }
 </style>

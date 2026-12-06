@@ -1,7 +1,11 @@
 <template>
   <GaModal
     :title="`Fatura de ${invoice?.label ?? '...'}`"
-    :subtitle="invoice ? `fecha ${formatDate(invoice.closingDate)} · vence ${formatDate(invoice.dueDate)}` : ''"
+    :subtitle="
+      invoice
+        ? `fecha ${formatDate(invoice.closingDate)} · vence ${formatDate(invoice.dueDate)}`
+        : ''
+    "
     size="xl"
     @close="emit('close')"
   >

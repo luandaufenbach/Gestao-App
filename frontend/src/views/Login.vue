@@ -178,40 +178,40 @@ async function submit() {
 
 <style scoped>
 .login__form {
-	display: flex;
-	flex-direction: column;
-	gap: var(--space-4);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
 }
 
 .login__password {
-	display: flex;
-	flex-direction: column;
-	gap: var(--space-1-5);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1-5);
 }
 .login__forgot {
-	text-align: right;
-	font: var(--type-caption);
+  text-align: right;
+  font: var(--type-caption);
 }
 
 .login__link,
 .login__toggle {
-	font: var(--fw-semibold) var(--fs-caption) / 1.4 var(--font-ui);
-	color: var(--text-link);
-	background: none;
-	border: 0;
-	padding: 0;
-	cursor: pointer;
-	text-decoration: none;
-	border-radius: var(--radius-sm);
+  font: var(--fw-semibold) var(--fs-caption) / 1.4 var(--font-ui);
+  color: var(--text-link);
+  background: none;
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+  text-decoration: none;
+  border-radius: var(--radius-sm);
 }
 .login__toggle {
-	font-size: var(--fs-small);
+  font-size: var(--fs-small);
 }
 .login__link:hover,
 .login__toggle:hover {
-	color: var(--brand-primary-hover);
-	text-decoration: underline;
-	text-underline-offset: 3px;
+  color: var(--brand-primary-hover);
+  text-decoration: underline;
+  text-underline-offset: 3px;
 }
 
 /*
@@ -219,60 +219,60 @@ async function submit() {
  * clicável para os 44px da regra do celular sem empurrar o layout.
  */
 @media (max-width: 767px) {
-	.login__link,
-	.login__toggle {
-		position: relative;
-	}
-	.login__link::after,
-	.login__toggle::after {
-		content: "";
-		position: absolute;
-		/* O retângulo de um elemento em linha é a caixa da FONTE (15px aqui),
+  .login__link,
+  .login__toggle {
+    position: relative;
+  }
+  .login__link::after,
+  .login__toggle::after {
+    content: "";
+    position: absolute;
+    /* O retângulo de um elemento em linha é a caixa da FONTE (15px aqui),
 		   não a entrelinha: 15 + 2 × 15 passa dos 44px da regra. Medido. */
-		inset: -15px -8px;
-	}
+    inset: -15px -8px;
+  }
 }
 
 .login__error {
-	font: var(--type-small);
-	color: var(--feedback-danger);
+  font: var(--type-small);
+  color: var(--feedback-danger);
 }
 
 /* ── Termos de uso e política de privacidade (ROADMAP 0.7) ─────────────── */
 
 .login__legalIntro {
-	margin-top: var(--space-4);
-	font: var(--type-caption);
-	color: var(--text-tertiary);
+  margin-top: var(--space-4);
+  font: var(--type-caption);
+  color: var(--text-tertiary);
 }
 
 .login__legal {
-	display: flex;
-	flex-wrap: wrap;
-	align-items: center;
-	justify-content: center;
-	gap: 0 var(--space-2);
-	margin-top: var(--space-1);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0 var(--space-2);
+  margin-top: var(--space-1);
 }
 
 .login__legalLink {
-	display: inline-flex;
-	align-items: center;
-	/* Os 44px da regra do celular vêm da própria altura do link. */
-	min-height: 44px;
-	padding: 0 var(--space-1);
-	font: var(--fw-medium) var(--fs-caption) / 1.4 var(--font-ui);
-	color: var(--text-secondary);
-	text-decoration: none;
-	border-radius: var(--radius-sm);
+  display: inline-flex;
+  align-items: center;
+  /* Os 44px da regra do celular vêm da própria altura do link. */
+  min-height: 44px;
+  padding: 0 var(--space-1);
+  font: var(--fw-medium) var(--fs-caption) / 1.4 var(--font-ui);
+  color: var(--text-secondary);
+  text-decoration: none;
+  border-radius: var(--radius-sm);
 }
 .login__legalLink:hover {
-	color: var(--text-link);
-	text-decoration: underline;
-	text-underline-offset: 3px;
+  color: var(--text-link);
+  text-decoration: underline;
+  text-underline-offset: 3px;
 }
 
 .login__legalSep {
-	color: var(--text-tertiary);
+  color: var(--text-tertiary);
 }
 </style>
