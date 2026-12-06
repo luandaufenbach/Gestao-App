@@ -708,7 +708,8 @@ describe("compra parcelada no fim do mês", () => {
 	const ano = new Date().getUTCFullYear() + 1;
 	let cartaoId;
 
-	const detalhe = (ciclo) => user.auth(request(app).get(`/bank-cards/${cartaoId}/invoices/${ciclo}`));
+	const detalhe = (ciclo) =>
+		user.auth(request(app).get(`/bank-cards/${cartaoId}/invoices/${ciclo}`));
 
 	beforeEach(async () => {
 		const card = await user

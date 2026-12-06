@@ -42,7 +42,9 @@ async function main() {
 	const uri = argumento("--uri");
 
 	if (!pasta || !uri) {
-		console.error("Uso: node scripts/restore.js --from <pasta> --uri <uri> [--apply] [--force]");
+		console.error(
+			"Uso: node scripts/restore.js --from <pasta> --uri <uri> [--apply] [--force]"
+		);
 		console.error("\nA URI é obrigatória e nunca vem do .env — ver o comentário no topo.");
 		process.exit(1);
 	}
@@ -72,7 +74,9 @@ async function main() {
 		const existentes = await colecao.countDocuments();
 
 		if (existentes > 0 && !force) {
-			console.log(`${nome}: PULADO — já tem ${existentes} documento(s). Use --force para sobrescrever.`);
+			console.log(
+				`${nome}: PULADO — já tem ${existentes} documento(s). Use --force para sobrescrever.`
+			);
 			continue;
 		}
 

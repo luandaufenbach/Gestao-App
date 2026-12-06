@@ -156,11 +156,7 @@ describe("GET /account/export", () => {
 		const resposta = await exportar(titular).expect(200);
 		const texto = JSON.stringify(resposta.body);
 
-		for (const campo of [
-			"passwordHash",
-			"passwordResetTokenHash",
-			"passwordResetExpiresAt",
-		]) {
+		for (const campo of ["passwordHash", "passwordResetTokenHash", "passwordResetExpiresAt"]) {
 			expect(texto).not.toContain(campo);
 		}
 
@@ -416,7 +412,8 @@ describe("DELETE /account e a assinatura no Asaas", () => {
 	/** O DELETE que o provedor recebeu, se recebeu. */
 	const cancelamentos = (dublê) =>
 		dublê.mock.calls.filter(
-			([url, opcoes]) => opcoes?.method === "DELETE" && String(url).includes("/subscriptions/")
+			([url, opcoes]) =>
+				opcoes?.method === "DELETE" && String(url).includes("/subscriptions/")
 		);
 
 	afterEach(() => {

@@ -133,22 +133,104 @@ async function main() {
 	const add = (t) => lancamentos.push(t);
 
 	for (let m = 3; m >= 0; m -= 1) {
-		add({ type: "income", description: "Salário", totalValueInCents: reais(4200), date: data(m, 5), category: cat["Outros"] });
-		add({ type: "debit", description: "Aluguel", totalValueInCents: reais(1250), date: data(m, 10), category: cat["Moradia"] });
-		add({ type: "debit", description: "Mercado do mês", totalValueInCents: reais(486.3), date: data(m, 6), category: cat["Mercado"] });
-		add({ type: "debit", description: "Luz e água", totalValueInCents: reais(187.4), date: data(m, 12), category: cat["Moradia"] });
-		add({ type: "debit", description: "Combustível", totalValueInCents: reais(220), date: data(m, 14), category: cat["Combustível"] });
-		add({ type: "credit", description: "Farmácia", totalValueInCents: reais(96.8), date: data(m, 18), category: cat["Saúde"], bankCard: cartaoId });
-		add({ type: "credit", description: "Streaming", totalValueInCents: reais(39.9), date: data(m, 20), category: cat["Lazer"], bankCard: cartaoId });
-		add({ type: "savings", description: "Guardar do mês", totalValueInCents: reais(400), date: data(m, 7), goal: metaId });
+		add({
+			type: "income",
+			description: "Salário",
+			totalValueInCents: reais(4200),
+			date: data(m, 5),
+			category: cat["Outros"],
+		});
+		add({
+			type: "debit",
+			description: "Aluguel",
+			totalValueInCents: reais(1250),
+			date: data(m, 10),
+			category: cat["Moradia"],
+		});
+		add({
+			type: "debit",
+			description: "Mercado do mês",
+			totalValueInCents: reais(486.3),
+			date: data(m, 6),
+			category: cat["Mercado"],
+		});
+		add({
+			type: "debit",
+			description: "Luz e água",
+			totalValueInCents: reais(187.4),
+			date: data(m, 12),
+			category: cat["Moradia"],
+		});
+		add({
+			type: "debit",
+			description: "Combustível",
+			totalValueInCents: reais(220),
+			date: data(m, 14),
+			category: cat["Combustível"],
+		});
+		add({
+			type: "credit",
+			description: "Farmácia",
+			totalValueInCents: reais(96.8),
+			date: data(m, 18),
+			category: cat["Saúde"],
+			bankCard: cartaoId,
+		});
+		add({
+			type: "credit",
+			description: "Streaming",
+			totalValueInCents: reais(39.9),
+			date: data(m, 20),
+			category: cat["Lazer"],
+			bankCard: cartaoId,
+		});
+		add({
+			type: "savings",
+			description: "Guardar do mês",
+			totalValueInCents: reais(400),
+			date: data(m, 7),
+			goal: metaId,
+		});
 	}
 
 	// Variações que tiram o cheiro de planilha gerada.
-	add({ type: "income", description: "Freela de fim de semana", totalValueInCents: reais(850), date: data(1, 22), category: cat["Outros"] });
-	add({ type: "debit", description: "Padaria", totalValueInCents: reais(32.5), date: data(0, 2), category: cat["Mercado"] });
-	add({ type: "debit", description: "Jantar fora", totalValueInCents: reais(128), date: data(1, 16), category: cat["Lazer"] });
-	add({ type: "credit", description: "Mercado no crédito", totalValueInCents: reais(243.7), date: data(0, 1), category: cat["Mercado"], bankCard: cartaoId });
-	add({ type: "credit", description: "Consulta", totalValueInCents: reais(180), date: data(2, 9), category: cat["Saúde"], bankCard: cartaoId });
+	add({
+		type: "income",
+		description: "Freela de fim de semana",
+		totalValueInCents: reais(850),
+		date: data(1, 22),
+		category: cat["Outros"],
+	});
+	add({
+		type: "debit",
+		description: "Padaria",
+		totalValueInCents: reais(32.5),
+		date: data(0, 2),
+		category: cat["Mercado"],
+	});
+	add({
+		type: "debit",
+		description: "Jantar fora",
+		totalValueInCents: reais(128),
+		date: data(1, 16),
+		category: cat["Lazer"],
+	});
+	add({
+		type: "credit",
+		description: "Mercado no crédito",
+		totalValueInCents: reais(243.7),
+		date: data(0, 1),
+		category: cat["Mercado"],
+		bankCard: cartaoId,
+	});
+	add({
+		type: "credit",
+		description: "Consulta",
+		totalValueInCents: reais(180),
+		date: data(2, 9),
+		category: cat["Saúde"],
+		bankCard: cartaoId,
+	});
 
 	// Parcelado: o caso que a projeção existe para enxergar.
 	add({

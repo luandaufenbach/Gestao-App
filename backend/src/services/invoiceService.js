@@ -51,7 +51,10 @@ function purchaseCycleExpression(ranges) {
 				$switch: {
 					branches: ranges.map((range) => ({
 						case: {
-							$and: [{ $gte: ["$date", range.start] }, { $lte: ["$date", range.end] }],
+							$and: [
+								{ $gte: ["$date", range.start] },
+								{ $lte: ["$date", range.end] },
+							],
 						},
 						then: range.cycle,
 					})),

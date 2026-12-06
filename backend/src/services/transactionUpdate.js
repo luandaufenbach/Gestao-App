@@ -35,7 +35,6 @@ const {
  * o controller continua dono do HTTP.
  */
 async function updateTransactionForUser(userId, id, body) {
-
 	const existing = await Transaction.findOne({ _id: id, user: userId });
 	if (!existing) {
 		throw AppError.notFound("Transação não encontrada");
@@ -73,8 +72,7 @@ async function updateTransactionForUser(userId, id, body) {
 			? await resolveBankCard(body.bankCard, userId, { mustBeCredit: nextType === "credit" })
 			: null;
 
-	const nextBankCard =
-		body.bankCard !== undefined ? (nextCard?._id ?? null) : existing.bankCard;
+	const nextBankCard = body.bankCard !== undefined ? (nextCard?._id ?? null) : existing.bankCard;
 
 	/**
 	 * A meta acompanha o tipo: virar despesa ou receita desfaz o vínculo, do
@@ -84,8 +82,7 @@ async function updateTransactionForUser(userId, id, body) {
 	 */
 	let nextGoal = null;
 	if (SAVINGS_TYPES.includes(nextType)) {
-		nextGoal =
-			body.goal !== undefined ? await resolveGoal(body.goal, userId) : existing.goal;
+		nextGoal = body.goal !== undefined ? await resolveGoal(body.goal, userId) : existing.goal;
 	}
 
 	// O ciclo acompanha o tipo: só pagamento de fatura tem fatura para quitar.
@@ -164,7 +161,11 @@ async function updateTransactionForUser(userId, id, body) {
 		 * mudado, e mesmo quando é a mesma, aplicar a diferença direto passaria
 		 * pelo piso do zero com o valor errado.
 		 */
-		await applyGoalDelta(existing.goal, userId, -goalDelta(existing.type, existing.valueInCents));
+		await applyGoalDelta(
+			existing.goal,
+			userId,
+			-goalDelta(existing.type, existing.valueInCents)
+		);
 		await applyGoalDelta(
 			nextGoal,
 			userId,

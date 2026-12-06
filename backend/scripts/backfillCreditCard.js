@@ -43,7 +43,9 @@ async function main() {
 	let skipped = 0;
 
 	for (const userId of orphanUserIds) {
-		const cards = await BankCard.find({ user: userId, type: "credit" }).select("_id name").lean();
+		const cards = await BankCard.find({ user: userId, type: "credit" })
+			.select("_id name")
+			.lean();
 
 		const pending = await Transaction.countDocuments({
 			user: userId,

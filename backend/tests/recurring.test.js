@@ -12,7 +12,11 @@ function mesesAtras(n, dia = 10) {
 		.slice(0, 10);
 }
 
-async function lancar(token, categoria, { descricao, valor, mesesAtras: n, dia = 10, tipo = "debit" }) {
+async function lancar(
+	token,
+	categoria,
+	{ descricao, valor, mesesAtras: n, dia = 10, tipo = "debit" }
+) {
 	return request(app)
 		.post("/transactions")
 		.set("Authorization", `Bearer ${token}`)
@@ -137,7 +141,11 @@ describe("assinaturas recorrentes", () => {
 
 	it("marca como encerrada a que parou de cobrar, e não soma no total", async () => {
 		for (const n of [7, 6, 5]) {
-			await lancar(token, categoria, { descricao: "Revista velha", valor: 3000, mesesAtras: n });
+			await lancar(token, categoria, {
+				descricao: "Revista velha",
+				valor: 3000,
+				mesesAtras: n,
+			});
 		}
 		for (const n of [2, 1, 0]) {
 			await lancar(token, categoria, { descricao: "Spotify", valor: 2190, mesesAtras: n });
@@ -156,7 +164,13 @@ describe("assinaturas recorrentes", () => {
 		const cartao = await request(app)
 			.post("/bank-cards")
 			.set("Authorization", `Bearer ${token}`)
-			.send({ name: "Cartão", lastFourDigits: "1234", type: "credit", closingDay: 1, dueDay: 5 })
+			.send({
+				name: "Cartão",
+				lastFourDigits: "1234",
+				type: "credit",
+				closingDay: 1,
+				dueDay: 5,
+			})
 			.expect(201);
 
 		await request(app)
@@ -192,7 +206,12 @@ describe("assinaturas recorrentes", () => {
 	it("soma o comprometido de várias assinaturas ativas", async () => {
 		for (const n of [2, 1, 0]) {
 			await lancar(token, categoria, { descricao: "Spotify", valor: 2190, mesesAtras: n });
-			await lancar(token, categoria, { descricao: "Claro", valor: 6390, mesesAtras: n, dia: 15 });
+			await lancar(token, categoria, {
+				descricao: "Claro",
+				valor: 6390,
+				mesesAtras: n,
+				dia: 15,
+			});
 		}
 
 		const { body } = await buscar(token);

@@ -38,14 +38,19 @@ describe("paywall da fatura futura", () => {
 
 	beforeEach(async () => {
 		({ token, id } = await conta());
-		const { body } = await auth(request(app).post("/bank-cards"), token).send(CARTAO).expect(201);
+		const { body } = await auth(request(app).post("/bank-cards"), token)
+			.send(CARTAO)
+			.expect(201);
 		cartaoId = body._id;
 		cicloAtual = cycleForPurchase(new Date(), body).cycle;
 	});
 
 	it("recusa o detalhe de fatura que ainda não fechou", async () => {
 		const futuro = somaMeses(cicloAtual, 2);
-		const res = await auth(request(app).get(`/bank-cards/${cartaoId}/invoices/${futuro}`), token);
+		const res = await auth(
+			request(app).get(`/bank-cards/${cartaoId}/invoices/${futuro}`),
+			token
+		);
 
 		expect(res.status).toBe(402);
 		expect(res.body.message).toMatch(/plano pago/i);
@@ -54,14 +59,17 @@ describe("paywall da fatura futura", () => {
 	});
 
 	it("deixa ver a fatura do ciclo atual", async () => {
-		await auth(request(app).get(`/bank-cards/${cartaoId}/invoices/${cicloAtual}`), token).expect(
-			200
-		);
+		await auth(
+			request(app).get(`/bank-cards/${cartaoId}/invoices/${cicloAtual}`),
+			token
+		).expect(200);
 	});
 
 	it("deixa ver fatura passada: ler o próprio histórico nunca é pago", async () => {
 		const passado = somaMeses(cicloAtual, -3);
-		await auth(request(app).get(`/bank-cards/${cartaoId}/invoices/${passado}`), token).expect(200);
+		await auth(request(app).get(`/bank-cards/${cartaoId}/invoices/${passado}`), token).expect(
+			200
+		);
 	});
 
 	it("a lista normal, ancorada em hoje, não muda", async () => {
@@ -99,6 +107,8 @@ describe("paywall da fatura futura", () => {
 		});
 
 		const futuro = somaMeses(cicloAtual, 2);
-		await auth(request(app).get(`/bank-cards/${cartaoId}/invoices/${futuro}`), token).expect(200);
+		await auth(request(app).get(`/bank-cards/${cartaoId}/invoices/${futuro}`), token).expect(
+			200
+		);
 	});
 });

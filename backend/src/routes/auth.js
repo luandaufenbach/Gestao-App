@@ -61,12 +61,7 @@ router.post(
 	validate({ body: forgotPasswordSchema }),
 	forgotPassword
 );
-router.post(
-	"/reset-password",
-	authLimiter,
-	validate({ body: resetPasswordSchema }),
-	resetPassword
-);
+router.post("/reset-password", authLimiter, validate({ body: resetPasswordSchema }), resetPassword);
 router.post("/verify-email", authLimiter, validate({ body: verifyEmailSchema }), verifyEmail);
 
 /**

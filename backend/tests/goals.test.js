@@ -33,10 +33,22 @@ async function criarMeta(overrides = {}) {
 }
 
 const guardar = (valor, goal, data = "2026-03-05") =>
-	lancar({ type: "savings", description: "Guardado", totalValueInCents: valor, date: data, goal });
+	lancar({
+		type: "savings",
+		description: "Guardado",
+		totalValueInCents: valor,
+		date: data,
+		goal,
+	});
 
 const resgatar = (valor, goal, data = "2026-04-05") =>
-	lancar({ type: "withdrawal", description: "Resgate", totalValueInCents: valor, date: data, goal });
+	lancar({
+		type: "withdrawal",
+		description: "Resgate",
+		totalValueInCents: valor,
+		date: data,
+		goal,
+	});
 
 const lerMeta = async (id) => {
 	const response = await buscar("/goals");

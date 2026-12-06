@@ -47,7 +47,9 @@ beforeEach(async () => {
 const lancar = (body) =>
 	user
 		.auth(request(app).post("/transactions"))
-		.send(body.type === "credit" && !("bankCard" in body) ? { ...body, bankCard: cardId } : body)
+		.send(
+			body.type === "credit" && !("bankCard" in body) ? { ...body, bankCard: cardId } : body
+		)
 		.expect(201);
 
 const receber = (valor, data) =>

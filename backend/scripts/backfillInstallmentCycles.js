@@ -107,7 +107,10 @@ async function main() {
 			);
 			changed++;
 			operations.push({
-				updateOne: { filter: { _id: parcel._id }, update: { $set: { invoiceCycle: cycle } } },
+				updateOne: {
+					filter: { _id: parcel._id },
+					update: { $set: { invoiceCycle: cycle } },
+				},
 			});
 		}
 

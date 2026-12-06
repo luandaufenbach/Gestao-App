@@ -73,9 +73,7 @@ const verifyEmailSchema = z
  */
 const refreshTokenSchema = z
 	.object({
-		refreshToken: z
-			.string()
-			.regex(/^[a-f0-9]{64}$/, "Token de sessão inválido"),
+		refreshToken: z.string().regex(/^[a-f0-9]{64}$/, "Token de sessão inválido"),
 	})
 	.strict();
 

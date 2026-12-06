@@ -19,7 +19,9 @@ beforeEach(async () => {
 const post = (body) =>
 	user
 		.auth(request(app).post("/transactions"))
-		.send(body.type === "credit" && !("bankCard" in body) ? { ...body, bankCard: cardId } : body);
+		.send(
+			body.type === "credit" && !("bankCard" in body) ? { ...body, bankCard: cardId } : body
+		);
 
 describe("parcelamento (regressão dos bugs C1, C4 e C7)", () => {
 	it("divide o total em centavos exatos, sem sobra nem dízima", async () => {
