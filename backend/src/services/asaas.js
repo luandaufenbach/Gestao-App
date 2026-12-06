@@ -61,10 +61,20 @@ async function request(path, { method = "GET", body } = {}) {
 		 */
 		const description = payload?.errors?.[0]?.description;
 
-		throw new AppError(
+		const error = new AppError(
 			response.status === 400 ? 400 : 502,
 			description || "O provedor de pagamento recusou a requisição."
 		);
+
+		/**
+		 * O status do PROVEDOR, que o nosso não preserva: tudo que não é 400
+		 * vira 502 para o cliente. Quem chama às vezes precisa distinguir — a
+		 * exclusão de conta trata o 404 de `DELETE /subscriptions/{id}` como
+		 * "já não existe lá", e não como falha que impede de apagar.
+		 */
+		error.providerStatus = response.status;
+
+		throw error;
 	}
 
 	return payload;
