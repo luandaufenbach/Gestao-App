@@ -158,6 +158,16 @@ const cancelMySubscription = asyncHandler(async (req, res) => {
 const PAID_EVENTS = new Set(["PAYMENT_CONFIRMED", "PAYMENT_RECEIVED"]);
 
 /**
+ * Quantas cobranças ficam reconhecíveis em `subscription.creditedPaymentIds`.
+ *
+ * A lista existe para desduplicar reentrega, não para arquivar: 24 cobranças
+ * são dois anos de mensalidade, muito além dos 14 dias em que o provedor
+ * reentrega. Cortar o excesso evita um array que cresce para sempre dentro do
+ * documento do usuário, que é lido a cada requisição.
+ */
+const CREDITED_HISTORY_SIZE = 24;
+
+/**
  * Aplica o efeito do evento no usuário dono da assinatura.
  *
  * Separado do handler HTTP porque o handler tem uma obrigação só — responder
@@ -172,6 +182,24 @@ async function applyEvent(event, body) {
 	if (!user) return;
 
 	if (PAID_EVENTS.has(event)) {
+		/**
+		 * Idempotência por COBRANÇA, não por evento.
+		 *
+		 * `WebhookEvent` impede reaplicar o MESMO evento; não impede que dois
+		 * eventos DIFERENTES da mesma cobrança concedam o ciclo duas vezes. O
+		 * Asaas emite `PAYMENT_CONFIRMED` (pago, saldo ainda não disponível) e
+		 * depois `PAYMENT_RECEIVED` (saldo creditado), e os dois estão em
+		 * `PAID_EVENTS`. No Pix os dois chegam juntos ou só o segundo chega; no
+		 * cartão ficam separados por dias, e aí a mensalidade valeria 62 dias.
+		 *
+		 * Cobrança já creditada é evento aplicado, não falha: o handler segue
+		 * para o 200 e o `processed: true`.
+		 */
+		const paymentId = body.payment?.id ?? null;
+		const credited = user.subscription.creditedPaymentIds ?? [];
+
+		if (paymentId && credited.includes(paymentId)) return;
+
 		/**
 		 * Estende a partir do fim vigente, não de hoje: quem paga adiantado não
 		 * perde os dias que ainda tinha. Se já venceu, conta de hoje.
@@ -190,6 +218,17 @@ async function applyEvent(event, body) {
 		 * pagar onze meses antes da hora.
 		 */
 		user.subscription.validUntil = addDays(base, daysForPlanId(user.subscription.plan));
+
+		/**
+		 * Sem id de cobrança no corpo não há o que desduplicar, e resta a
+		 * unicidade do evento — que é o que já havia antes desta lista.
+		 */
+		if (paymentId) {
+			user.subscription.creditedPaymentIds = [...credited, paymentId].slice(
+				-CREDITED_HISTORY_SIZE
+			);
+		}
+
 		await user.save();
 		return;
 	}

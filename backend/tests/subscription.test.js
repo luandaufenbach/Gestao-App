@@ -80,11 +80,21 @@ const WEBHOOK_TOKEN = process.env.ASAAS_WEBHOOK_TOKEN;
 const notificar = (body, token = WEBHOOK_TOKEN) =>
 	request(app).post("/webhooks/asaas").set("asaas-access-token", token).send(body);
 
-const pagamentoRecebido = (id = "evt_001") => ({
+/**
+ * Evento de cobrança, com os DOIS ids que importam: o do evento, que
+ * desduplica a reentrega, e o da cobrança, que desduplica a concessão de dias.
+ */
+const cobranca = (id, event, paymentId) => ({
 	id,
-	event: "PAYMENT_RECEIVED",
-	payment: { id: "pay_001", subscription: "sub_000001", value: 14.9 },
+	event,
+	payment: { id: paymentId, subscription: "sub_000001", value: 14.9 },
 });
+
+const pagamentoRecebido = (id = "evt_001") => cobranca(id, "PAYMENT_RECEIVED", "pay_001");
+
+/** Dias de acesso que a validade representa, contados de agora. */
+const diasConcedidos = (validUntil) =>
+	Math.round((new Date(validUntil) - Date.now()) / (24 * 60 * 60 * 1000));
 
 describe("criar assinatura", () => {
 	it("guarda os ids do provedor e devolve a cobrança", async () => {
@@ -193,12 +203,9 @@ describe("criar assinatura", () => {
 		}).expect(200);
 
 		const estado = await minhaAssinatura();
-		const dias = Math.round(
-			(new Date(estado.body.validUntil) - Date.now()) / (24 * 60 * 60 * 1000)
-		);
 
 		expect(estado.body.hasPaidAccess).toBe(true);
-		expect(dias).toBeGreaterThan(300);
+		expect(diasConcedidos(estado.body.validUntil)).toBeGreaterThan(300);
 	});
 
 	it("pagamento do mensal concede o mês", async () => {
@@ -211,10 +218,7 @@ describe("criar assinatura", () => {
 			payment: { subscription: "sub_000001" },
 		}).expect(200);
 
-		const estado = await minhaAssinatura();
-		const dias = Math.round(
-			(new Date(estado.body.validUntil) - Date.now()) / (24 * 60 * 60 * 1000)
-		);
+		const dias = diasConcedidos((await minhaAssinatura()).body.validUntil);
 
 		expect(dias).toBeGreaterThan(29);
 		expect(dias).toBeLessThan(35);
@@ -271,15 +275,54 @@ describe("webhook", () => {
 		expect(segunda.body.validUntil).toBe(primeira.body.validUntil);
 	});
 
+	/**
+	 * `WebhookEvent` desduplica evento; esta regra desduplica COBRANÇA. O
+	 * Asaas manda `PAYMENT_CONFIRMED` e depois `PAYMENT_RECEIVED` para a
+	 * mesma cobrança, com ids de evento distintos — no cartão, separados por
+	 * dias. Os dois liberam acesso, então sem a desduplicação por cobrança
+	 * uma mensalidade concederia 62 dias.
+	 */
+	it("confirmado e recebido da mesma cobrança concedem um ciclo só", async () => {
+		await notificar(cobranca("evt_conf", "PAYMENT_CONFIRMED", "pay_mesma")).expect(200);
+		const confirmado = await minhaAssinatura();
+
+		await notificar(cobranca("evt_receb", "PAYMENT_RECEIVED", "pay_mesma")).expect(200);
+		const recebido = await minhaAssinatura();
+
+		expect(recebido.body.validUntil).toBe(confirmado.body.validUntil);
+		// O anual é o plano padrão de `assinar()`.
+		expect(diasConcedidos(recebido.body.validUntil)).toBeGreaterThan(360);
+		expect(diasConcedidos(recebido.body.validUntil)).toBeLessThan(370);
+	});
+
+	it("duas cobranças diferentes concedem dois ciclos", async () => {
+		await notificar(cobranca("evt_cob_1", "PAYMENT_RECEIVED", "pay_001")).expect(200);
+		await notificar(cobranca("evt_cob_2", "PAYMENT_RECEIVED", "pay_002")).expect(200);
+
+		const dias = diasConcedidos((await minhaAssinatura()).body.validUntil);
+
+		expect(dias).toBeGreaterThan(720);
+	});
+
+	it("evento de cobrança já creditada conta como processado", async () => {
+		await notificar(cobranca("evt_antes", "PAYMENT_CONFIRMED", "pay_repetida")).expect(200);
+
+		const resposta = await notificar(
+			cobranca("evt_depois", "PAYMENT_RECEIVED", "pay_repetida")
+		).expect(200);
+
+		// Ignorar não é falhar: nada de `duplicate`, e o evento fica aplicado.
+		expect(resposta.body).toEqual({ received: true });
+		const gravado = await WebhookEvent.findById("evt_depois").lean();
+		expect(gravado.processed).toBe(true);
+		expect(gravado.error).toBeNull();
+	});
+
 	it("pagamento atrasado não derruba o período já pago", async () => {
 		await notificar(pagamentoRecebido("evt_pago")).expect(200);
 		const pago = await minhaAssinatura();
 
-		await notificar({
-			id: "evt_atraso",
-			event: "PAYMENT_OVERDUE",
-			payment: { id: "pay_002", subscription: "sub_000001" },
-		}).expect(200);
+		await notificar(cobranca("evt_atraso", "PAYMENT_OVERDUE", "pay_002")).expect(200);
 
 		const depois = await minhaAssinatura();
 		expect(depois.body.status).toBe("past_due");
