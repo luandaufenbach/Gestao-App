@@ -119,6 +119,32 @@ function createSubscription({ customerId, plan, firstDueDate, userId }) {
 }
 
 /**
+ * Página de pagamento da primeira cobrança da assinatura.
+ *
+ * EXISTE PORQUE O OBJETO DA ASSINATURA NÃO TEM `invoiceUrl`. Conferido contra
+ * a API de sandbox em 06/12/2026: `POST /subscriptions` e
+ * `GET /subscriptions/{id}` não trazem o campo, nem vazio — ele pertence a cada
+ * COBRANÇA que a assinatura gera, e é só lá que o Pix é exibido.
+ *
+ * Antes disso o controller lia `subscription.invoiceUrl`, que é sempre
+ * `undefined`, e a tela de planos fechava o formulário sem mostrar link nenhum:
+ * assinatura criada no provedor e nenhum jeito de pagar.
+ *
+ * Uma assinatura recém-criada tem exatamente uma cobrança, a de hoje, então
+ * `data[0]` é ela. Devolve `null` em vez de lançar: a assinatura já existe neste
+ * ponto, e derrubar a requisição por causa do link perderia o `subscriptionId`
+ * — que é o que liga o webhook ao usuário e não pode se perder.
+ */
+async function firstInvoiceUrl(subscriptionId) {
+	try {
+		const page = await request(`/subscriptions/${subscriptionId}/payments`);
+		return page?.data?.[0]?.invoiceUrl ?? null;
+	} catch {
+		return null;
+	}
+}
+
+/**
  * Encerra a recorrência.
  *
  * Remove as cobranças pendentes e mantém as já pagas, que é exatamente o
@@ -128,4 +154,11 @@ function cancelSubscription(subscriptionId) {
 	return request(`/subscriptions/${subscriptionId}`, { method: "DELETE" });
 }
 
-module.exports = { createCustomer, createSubscription, cancelSubscription, toReais, toDueDate };
+module.exports = {
+	createCustomer,
+	createSubscription,
+	firstInvoiceUrl,
+	cancelSubscription,
+	toReais,
+	toDueDate,
+};

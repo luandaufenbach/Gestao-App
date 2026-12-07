@@ -27,10 +27,23 @@ const WebhookEvent = mongoose.model("WebhookEvent");
 
 /** Respostas do Asaas, no formato que a documentação descreve. */
 const CUSTOMER = { id: "cus_000001", name: "Teste" };
-const SUBSCRIPTION = {
-	id: "sub_000001",
+const SUBSCRIPTION = { id: "sub_000001", status: "ACTIVE" };
+
+/**
+ * A cobrança que a assinatura gera, e onde o Pix de fato aparece.
+ *
+ * O `invoiceUrl` mora AQUI, não no objeto da assinatura. Conferido contra a API
+ * de sandbox em 06/12/2026: nem `POST /subscriptions` nem
+ * `GET /subscriptions/{id}` trazem esse campo.
+ *
+ * O mock antigo o devolvia junto da assinatura, e é por isso que esta suíte
+ * passava enquanto a tela de planos fechava o formulário sem mostrar link
+ * nenhum. Mock que inventa campo não testa integração: testa a si mesmo.
+ */
+const PAYMENT = {
+	id: "pay_000001",
 	invoiceUrl: "https://sandbox.asaas.com/i/abc123",
-	status: "ACTIVE",
+	status: "PENDING",
 };
 
 function mockAsaas() {
@@ -40,6 +53,7 @@ function mockAsaas() {
 
 		if (path.endsWith("/customers") && options?.method === "POST") return ok(CUSTOMER);
 		if (path.endsWith("/subscriptions") && options?.method === "POST") return ok(SUBSCRIPTION);
+		if (path.endsWith("/payments")) return ok({ totalCount: 1, data: [PAYMENT] });
 		if (path.includes("/subscriptions/") && options?.method === "DELETE") {
 			return ok({ deleted: true, id: "sub_000001" });
 		}
@@ -79,12 +93,43 @@ describe("criar assinatura", () => {
 		const resposta = await assinar().expect(201);
 
 		expect(resposta.body.subscriptionId).toBe("sub_000001");
-		expect(resposta.body.invoiceUrl).toBe(SUBSCRIPTION.invoiceUrl);
+		expect(resposta.body.invoiceUrl).toBe(PAYMENT.invoiceUrl);
 
 		const gravado = await User.findById(user.user.id ?? user.user._id);
 		expect(gravado.subscription.customerId).toBe("cus_000001");
 		expect(gravado.subscription.subscriptionId).toBe("sub_000001");
-		expect(fetchMock).toHaveBeenCalledTimes(2);
+		// Cliente, assinatura e a busca da cobrança: três idas ao provedor.
+		expect(fetchMock).toHaveBeenCalledTimes(3);
+	});
+
+	/**
+	 * A busca do link é a última etapa e a menos importante: quando ela acontece,
+	 * a assinatura JÁ existe no provedor. Derrubar a requisição aqui perderia o
+	 * `subscriptionId` gravado — a única alça que liga o webhook ao usuário —, e o
+	 * pagamento chegaria depois sem ninguém a quem creditar.
+	 */
+	it("falha ao buscar a cobrança não perde o vínculo com o provedor", async () => {
+		vi.spyOn(globalThis, "fetch").mockImplementation(async (url, options) => {
+			const path = String(url);
+
+			if (path.endsWith("/customers")) {
+				return new Response(JSON.stringify(CUSTOMER), { status: 200 });
+			}
+			if (path.endsWith("/subscriptions") && options?.method === "POST") {
+				return new Response(JSON.stringify(SUBSCRIPTION), { status: 200 });
+			}
+			if (path.endsWith("/payments")) return new Response("{}", { status: 500 });
+
+			throw new Error(`fetch não esperado no teste: ${options?.method} ${path}`);
+		});
+
+		const resposta = await assinar().expect(201);
+
+		expect(resposta.body.invoiceUrl).toBeNull();
+		expect(resposta.body.subscriptionId).toBe("sub_000001");
+
+		const gravado = await User.findById(user.user.id ?? user.user._id);
+		expect(gravado.subscription.subscriptionId).toBe("sub_000001");
 	});
 
 	it("NÃO libera acesso pago antes do pagamento", async () => {

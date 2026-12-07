@@ -397,6 +397,8 @@ describe("DELETE /account e a assinatura no Asaas", () => {
 
 			if (caminho.endsWith("/customers")) return ok({ id: "cus_conta_001" });
 			if (caminho.endsWith("/subscriptions") && ehPost) return ok(SUBSCRIPTION);
+			if (caminho.endsWith("/payments"))
+				return ok({ data: [{ invoiceUrl: "https://x/i/1" }] });
 			if (caminho.includes("/subscriptions/") && !ehPost) return aoCancelar();
 
 			throw new Error(`fetch não esperado: ${options?.method} ${caminho}`);
