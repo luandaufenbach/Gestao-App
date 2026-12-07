@@ -112,8 +112,15 @@ const subscribe = asyncHandler(async (req, res) => {
 
 	return res.status(201).json({
 		subscriptionId: subscription.id,
-		/** URL da fatura no Asaas, onde o Pix é exibido. */
-		invoiceUrl: subscription.invoiceUrl ?? null,
+		/**
+		 * A página do Asaas onde o Pix é exibido. Vem de uma segunda chamada, e
+		 * não do objeto da assinatura, que não tem esse campo — ver
+		 * `firstInvoiceUrl` em services/asaas.js.
+		 *
+		 * Depois do `user.save()` de propósito: se a busca do link falhar, o
+		 * vínculo com o provedor já está gravado.
+		 */
+		invoiceUrl: await asaas.firstInvoiceUrl(subscription.id),
 		status: user.subscription.status,
 	});
 });
