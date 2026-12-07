@@ -91,6 +91,26 @@ const UserSchema = new mongoose.Schema(
 				type: String,
 				default: null,
 			},
+
+			/**
+			 * Cobranças que já concederam dias de acesso.
+			 *
+			 * Guarda id de COBRANÇA (`pay_...`), não de evento. A unicidade do
+			 * `_id` em `WebhookEvent` impede aplicar o mesmo evento duas vezes,
+			 * mas não dois eventos diferentes da mesma cobrança: o Asaas emite
+			 * `PAYMENT_CONFIRMED` (pago) e depois `PAYMENT_RECEIVED` (saldo
+			 * creditado), com ids distintos. Sem esta lista, uma mensalidade
+			 * paga concederia 62 dias.
+			 *
+			 * Só as últimas cobranças, não o histórico: o que precisa ser
+			 * reconhecido é o que ainda pode ser reentregue, e a janela de
+			 * retentativa do provedor é de 14 dias. O histórico completo vive
+			 * em `WebhookEvent`.
+			 */
+			creditedPaymentIds: {
+				type: [String],
+				default: [],
+			},
 		},
 	},
 	{ timestamps: true }
