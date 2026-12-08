@@ -8,6 +8,11 @@ backend/.env
 # falhava em qualquer clone novo, porque o arquivo nunca era versionado.
 !.env.example
 
+# ...e do apontamento do frontend para o backend de homologação, que é uma URL
+# de localhost e nada mais. Versionado para o "dev:sandbox" funcionar em
+# qualquer clone, em vez de depender de cada pessoa recriar o arquivo à mão.
+!frontend/.env.sandbox
+
 # Logs
 logs
 *.log
