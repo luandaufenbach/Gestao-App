@@ -42,6 +42,7 @@ const SUBSCRIPTION = { id: "sub_000001", status: "ACTIVE" };
  */
 const PAYMENT = {
 	id: "pay_000001",
+	dueDate: "2027-01-06",
 	invoiceUrl: "https://sandbox.asaas.com/i/abc123",
 	status: "PENDING",
 };
@@ -53,7 +54,7 @@ function mockAsaas() {
 
 		if (path.endsWith("/customers") && options?.method === "POST") return ok(CUSTOMER);
 		if (path.endsWith("/subscriptions") && options?.method === "POST") return ok(SUBSCRIPTION);
-		if (path.endsWith("/payments")) return ok({ totalCount: 1, data: [PAYMENT] });
+		if (path.includes("/payments")) return ok({ totalCount: 1, data: [PAYMENT] });
 		if (path.includes("/subscriptions/") && options?.method === "DELETE") {
 			return ok({ deleted: true, id: "sub_000001" });
 		}
@@ -128,7 +129,7 @@ describe("criar assinatura", () => {
 			if (path.endsWith("/subscriptions") && options?.method === "POST") {
 				return new Response(JSON.stringify(SUBSCRIPTION), { status: 200 });
 			}
-			if (path.endsWith("/payments")) return new Response("{}", { status: 500 });
+			if (path.includes("/payments")) return new Response("{}", { status: 500 });
 
 			throw new Error(`fetch não esperado no teste: ${options?.method} ${path}`);
 		});
@@ -246,6 +247,95 @@ describe("criar assinatura", () => {
 
 		const gravado = await User.findById(user.user.id ?? user.user._id).lean();
 		expect(JSON.stringify(gravado)).not.toContain("12345678909");
+	});
+});
+
+/**
+ * O Pix pendente sobrevive ao F5 (ROADMAP 2.2).
+ *
+ * A resposta do `POST /subscriptions` existe por uma renderização só. Enquanto
+ * o link morava apenas nela, quem fechava a aba depois de gerar a cobrança
+ * voltava para uma tela que dizia "criada e ainda não paga" e não oferecia como
+ * pagar — com o botão já trocado para "Cancelar assinatura". A cobrança estava
+ * de pé no provedor e era inalcançável.
+ */
+describe("cobrança em aberto no estado da assinatura", () => {
+	/** Duas cobranças em aberto, na ordem em que o Asaas realmente devolve. */
+	const CICLO_ATUAL = {
+		id: "pay_atual",
+		dueDate: "2027-01-06",
+		invoiceUrl: "https://sandbox.asaas.com/i/atual",
+		status: "PENDING",
+	};
+	const CICLO_SEGUINTE = {
+		id: "pay_seguinte",
+		dueDate: "2027-02-06",
+		invoiceUrl: "https://sandbox.asaas.com/i/seguinte",
+		status: "PENDING",
+	};
+
+	it("devolve o link de quem tem cobrança em aberto, sem assinar de novo", async () => {
+		mockAsaas();
+		await assinar().expect(201);
+
+		const estado = await minhaAssinatura();
+
+		expect(estado.body.status).toBe("past_due");
+		expect(estado.body.invoiceUrl).toBe(PAYMENT.invoiceUrl);
+	});
+
+	/**
+	 * O Asaas ordena por vencimento DECRESCENTE — conferido contra o sandbox em
+	 * 07/12/2026. Pegar `data[0]` entregaria o Pix do mês seguinte a quem quer
+	 * quitar o atual, e a dívida que trava o acesso continuaria aberta.
+	 */
+	it("escolhe a cobrança mais antiga, não a primeira da lista", async () => {
+		mockAsaas();
+		await assinar().expect(201);
+
+		vi.restoreAllMocks();
+		vi.spyOn(globalThis, "fetch").mockImplementation(async (url) => {
+			if (String(url).includes("/payments")) {
+				return new Response(
+					JSON.stringify({ totalCount: 2, data: [CICLO_SEGUINTE, CICLO_ATUAL] }),
+					{ status: 200 }
+				);
+			}
+			throw new Error(`fetch não esperado no teste: ${url}`);
+		});
+
+		const estado = await minhaAssinatura();
+
+		expect(estado.body.invoiceUrl).toBe(CICLO_ATUAL.invoiceUrl);
+	});
+
+	it("quem nunca assinou não gera chamada ao provedor", async () => {
+		const fetchMock = vi.spyOn(globalThis, "fetch");
+
+		const estado = await minhaAssinatura();
+
+		expect(estado.body.status).toBe("none");
+		expect(estado.body.invoiceUrl).toBeNull();
+		expect(fetchMock).not.toHaveBeenCalled();
+	});
+
+	/**
+	 * Provedor fora do ar não pode derrubar a tela de planos: ela mostra o estado
+	 * da assinatura, cancelamento e cortesia, e nada disso depende do link.
+	 */
+	it("falha do provedor devolve link nulo, não erro", async () => {
+		mockAsaas();
+		await assinar().expect(201);
+
+		vi.restoreAllMocks();
+		vi.spyOn(globalThis, "fetch").mockImplementation(
+			async () => new Response("{}", { status: 500 })
+		);
+
+		const estado = await minhaAssinatura();
+
+		expect(estado.body.invoiceUrl).toBeNull();
+		expect(estado.body.status).toBe("past_due");
 	});
 });
 

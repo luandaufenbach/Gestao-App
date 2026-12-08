@@ -91,6 +91,15 @@ export function useSubscription() {
 	/** A cobranca esta ligada? Com ela desligada, nao ha o que oferecer. */
 	const paywallEnabled = computed(() => state.value?.paywallEnabled === true);
 
+	/**
+	 * A página do Asaas onde o Pix pendente é pago, ou vazio.
+	 *
+	 * Mora no estado, e não na tela, porque é informação do servidor e não da
+	 * sessão: guardada só em memória, ela sumia no primeiro F5 e deixava quem
+	 * tinha cobrança em aberto sem caminho para pagá-la.
+	 */
+	const invoiceUrl = computed(() => state.value?.invoiceUrl ?? "");
+
 	/** Cobrança criada e ainda não paga: a tela de planos mostra o Pix pendente. */
 	const isAwaitingPayment = computed(() => status.value === "past_due" && !hasPaidAccess.value);
 
@@ -105,6 +114,7 @@ export function useSubscription() {
 		defaultPlanId,
 		grandfatheredUntil,
 		paywallEnabled,
+		invoiceUrl,
 		isAwaitingPayment,
 		load,
 		subscribe,
