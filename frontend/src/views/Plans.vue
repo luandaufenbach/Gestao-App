@@ -29,9 +29,24 @@
         recursos do Pro passam a precisar de assinatura; o resto do app segue grátis, como sempre.
       </GaNote>
 
+      <!--
+        O aviso de cobrança em aberto carrega o link. Dizer que há dívida e não
+        dizer como pagá-la é um beco sem saída, ainda mais porque o botão ao
+        lado vira "Cancelar assinatura" para quem já tem cobrança de pé.
+      -->
       <GaNote v-else-if="isAwaitingPayment" tone="warning" icon="clock">
-        Cobrança criada e ainda não paga. O acesso abre assim que o Pix for compensado — costuma
-        levar poucos minutos.
+        Cobrança criada e ainda não paga.
+        <template v-if="invoiceUrl">
+          <a class="plans__link" :href="invoiceUrl" target="_blank" rel="noopener noreferrer">
+            Abrir a página de pagamento
+          </a>
+          — o acesso abre assim que o Pix for compensado, o que costuma levar poucos minutos.
+        </template>
+        <template v-else>
+          Não foi possível carregar a página de pagamento agora. Ela fica guardada no provedor:
+          recarregue esta tela em alguns minutos para tentar de novo. Não assine outra vez, ou a
+          cobrança vai duplicar.
+        </template>
       </GaNote>
 
       <!-- Comparação antes do preço: quem não entende o que ganha não assina. -->
@@ -200,14 +215,6 @@
           {{ busy ? "Gerando cobrança..." : "Gerar Pix" }}
         </GaButton>
       </section>
-
-      <GaNote v-if="invoiceUrl" tone="info" icon="external-link">
-        Cobrança criada.
-        <a class="plans__link" :href="invoiceUrl" target="_blank" rel="noopener noreferrer">
-          Abrir a página de pagamento
-        </a>
-        — o acesso abre sozinho quando o Pix for compensado.
-      </GaNote>
 
       <p v-if="error" class="plans__state plans__state--error">{{ error }}</p>
     </template>

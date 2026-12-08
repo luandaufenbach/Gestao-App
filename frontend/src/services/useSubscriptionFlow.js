@@ -24,14 +24,13 @@ import { trackEvent } from "./analytics";
  */
 export function useSubscriptionFlow() {
 	const { formatCurrency, formatDate } = useFormatters();
-	const { hasPaidAccess, validUntil, catalog, defaultPlanId, subscribe, cancel } =
+	const { hasPaidAccess, validUntil, catalog, defaultPlanId, invoiceUrl, subscribe, cancel } =
 		useSubscription();
 
 	const showForm = ref(false);
 	const cpfCnpj = ref("");
 	const formError = ref("");
 	const busy = ref(false);
-	const invoiceUrl = ref("");
 	const confirmingCancel = ref(false);
 
 	/** Anual primeiro: é o recomendado, e abre a leitura pelo melhor negócio. */
@@ -103,16 +102,18 @@ export function useSubscriptionFlow() {
 		busy.value = true;
 
 		try {
-			const charge = await subscribe(cpfCnpj.value, selectedPlanId.value);
+			await subscribe(cpfCnpj.value, selectedPlanId.value);
 
 			/**
 			 * Cobrança criada, dinheiro ainda não. É o último passo que o frontend
 			 * enxerga — quem confirma o pagamento é o webhook, e esse número se lê no
 			 * painel do provedor. Aqui fica o ciclo escolhido, que é o que responde se
 			 * o anual realmente vende.
+			 *
+			 * O link do Pix não é lido da resposta: `subscribe` já recarregou o
+			 * estado da assinatura, e é de lá que a tela o tira.
 			 */
 			trackEvent("assinatura_iniciada", { plano: selectedPlanId.value });
-			invoiceUrl.value = charge.invoiceUrl ?? "";
 			showForm.value = false;
 			cpfCnpj.value = "";
 		} catch (err) {
@@ -131,7 +132,6 @@ export function useSubscriptionFlow() {
 
 		try {
 			await cancel();
-			invoiceUrl.value = "";
 			confirmingCancel.value = false;
 		} catch (err) {
 			formError.value = err.displayMessage ?? "Não foi possível cancelar.";

@@ -48,6 +48,22 @@ const getMySubscription = asyncHandler(async (req, res) => {
 		 */
 		catalog: Object.values(PLANS),
 		defaultPlanId: DEFAULT_PLAN_ID,
+		/**
+		 * O Pix em aberto, para quem deve.
+		 *
+		 * Vem daqui, e não só da resposta do `subscribe`, porque aquela resposta
+		 * existe por uma renderização só. Quem fechava a aba depois de gerar a
+		 * cobrança voltava para uma tela que dizia "criada e ainda não paga" e
+		 * não oferecia como pagar — com o botão trocado para "Cancelar
+		 * assinatura", porque é isso que a tela mostra a quem já assinou.
+		 *
+		 * Só para `past_due`: quem está em dia não precisa do link, e oferecer
+		 * pagamento a quem já pagou é convite a pagar duas vezes.
+		 */
+		invoiceUrl:
+			user.subscription?.status === "past_due" && user.subscription?.subscriptionId
+				? await asaas.pendingInvoiceUrl(user.subscription.subscriptionId)
+				: null,
 	});
 });
 
@@ -115,12 +131,12 @@ const subscribe = asyncHandler(async (req, res) => {
 		/**
 		 * A página do Asaas onde o Pix é exibido. Vem de uma segunda chamada, e
 		 * não do objeto da assinatura, que não tem esse campo — ver
-		 * `firstInvoiceUrl` em services/asaas.js.
+		 * `pendingInvoiceUrl` em services/asaas.js.
 		 *
 		 * Depois do `user.save()` de propósito: se a busca do link falhar, o
 		 * vínculo com o provedor já está gravado.
 		 */
-		invoiceUrl: await asaas.firstInvoiceUrl(subscription.id),
+		invoiceUrl: await asaas.pendingInvoiceUrl(subscription.id),
 		status: user.subscription.status,
 	});
 });

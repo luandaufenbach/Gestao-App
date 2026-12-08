@@ -119,7 +119,7 @@ function createSubscription({ customerId, plan, firstDueDate, userId }) {
 }
 
 /**
- * Página de pagamento da primeira cobrança da assinatura.
+ * Página de pagamento da cobrança que a pessoa ainda deve.
  *
  * EXISTE PORQUE O OBJETO DA ASSINATURA NÃO TEM `invoiceUrl`. Conferido contra
  * a API de sandbox em 06/12/2026: `POST /subscriptions` e
@@ -130,15 +130,38 @@ function createSubscription({ customerId, plan, firstDueDate, userId }) {
  * `undefined`, e a tela de planos fechava o formulário sem mostrar link nenhum:
  * assinatura criada no provedor e nenhum jeito de pagar.
  *
- * Uma assinatura recém-criada tem exatamente uma cobrança, a de hoje, então
- * `data[0]` é ela. Devolve `null` em vez de lançar: a assinatura já existe neste
- * ponto, e derrubar a requisição por causa do link perderia o `subscriptionId`
- * — que é o que liga o webhook ao usuário e não pode se perder.
+ * A MAIS ANTIGA, não a primeira da lista. Conferido em 07/12/2026: o Asaas
+ * ordena por vencimento DECRESCENTE, então `data[0]` é a cobrança mais
+ * distante. Numa assinatura recém-criada só existe uma e os dois critérios
+ * coincidem — o engano só apareceria em quem volta à tela com dois ciclos em
+ * aberto, e entregaria o Pix do mês seguinte a quem quer quitar o atual.
+ *
+ * O filtro `status` é do servidor, e não da página: sem ele, uma assinatura
+ * antiga encheria a primeira página de cobranças já pagas e a pendente ficaria
+ * de fora.
+ *
+ * Devolve `null` em vez de lançar: quem chama já tem a assinatura gravada, e
+ * derrubar a requisição por causa do link perderia o `subscriptionId` — que é
+ * o que liga o webhook ao usuário e não pode se perder.
  */
-async function firstInvoiceUrl(subscriptionId) {
+async function pendingInvoiceUrl(subscriptionId) {
 	try {
-		const page = await request(`/subscriptions/${subscriptionId}/payments`);
-		return page?.data?.[0]?.invoiceUrl ?? null;
+		for (const status of ["PENDING", "OVERDUE"]) {
+			const page = await request(
+				`/subscriptions/${subscriptionId}/payments?status=${status}`
+			);
+			const cobrancas = page?.data ?? [];
+
+			if (cobrancas.length === 0) continue;
+
+			// `dueDate` é "YYYY-MM-DD": comparar como texto ordena certo e evita
+			// construir Date, que no fuso local jogaria o dia 1º para o mês anterior.
+			const maisAntiga = cobrancas.reduce((a, b) => (a.dueDate <= b.dueDate ? a : b));
+
+			return maisAntiga.invoiceUrl ?? null;
+		}
+
+		return null;
 	} catch {
 		return null;
 	}
@@ -157,7 +180,7 @@ function cancelSubscription(subscriptionId) {
 module.exports = {
 	createCustomer,
 	createSubscription,
-	firstInvoiceUrl,
+	pendingInvoiceUrl,
 	cancelSubscription,
 	toReais,
 	toDueDate,
