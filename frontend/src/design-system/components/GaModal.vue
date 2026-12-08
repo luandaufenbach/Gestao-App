@@ -6,8 +6,10 @@
  * o que o readme da skill pede abaixo de 768px. O CSS e o raciocínio da
  * composição estão em `./overlays.css`.
  *
- * Não adiciona fechar no Esc, nem armadilha de foco, nem travamento da rolagem
- * do fundo: nenhum dos modais tem isso hoje, e a etapa 1.4 era visual.
+ * Trava a rolagem do fundo enquanto está aberto — ver `useScrollLock`, que
+ * explica por que é `position: fixed` e não `overflow: hidden`. Não adiciona
+ * fechar no Esc nem armadilha de foco: nenhum dos modais tem isso hoje, e a
+ * etapa 1.4 era visual.
  *
  * ── O que ele PROTEGE ────────────────────────────────────────────────
  *
@@ -26,6 +28,7 @@
  * `useId`.
  */
 import { ref, useId } from "vue";
+import { useScrollLock } from "@/services/useScrollLock";
 import GaIcon from "./GaIcon.vue";
 
 const props = defineProps({
@@ -48,6 +51,8 @@ const props = defineProps({
 });
 
 const emit = defineEmits(["close"]);
+
+useScrollLock();
 
 const titleId = useId();
 const askingToDiscard = ref(false);
