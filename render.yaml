@@ -99,6 +99,45 @@ services:
       - key: SENTRY_DSN
         sync: false
 
+      # ── Assinatura por Pix (ROADMAP 2.2) ───────────────────
+      # Valem aqui os dois motivos do SENTRY_DSN: o Blueprint é a fonte da
+      # verdade, e variável que exista só no painel some na próxima
+      # sincronização. Com o Asaas o silêncio é pior: a rota de assinatura
+      # recusa com mensagem clara, então ninguém paga e nada dá erro no log.
+      #
+      # ASAAS_ENV é a única com valor fixo aqui, e é de propósito. A base da API
+      # só vira produção com esta string exata (config/env.js); qualquer outro
+      # valor — inclusive a variável ausente — manda a chave de produção para a
+      # API de sandbox, que responde 401 invalid_environment. Deixar isso a cargo
+      # do painel é confiar que ninguém vai esquecer o item mais fácil de
+      # esquecer da integração.
+      - key: ASAAS_ENV
+        value: production
+      # sync: false pelo critério do MAIL_API_KEY: a chave move dinheiro.
+      - key: ASAAS_API_KEY
+        sync: false
+      # Não é segredo do Asaas: é um segredo NOSSO, que escolhemos e cadastramos
+      # no painel dele. Ele volta no header `asaas-access-token` e é o que prova
+      # que a notificação veio de lá — sem ele o webhook recusa tudo, porque um
+      # endpoint que muda assinatura não pode ficar aberto à internet.
+      - key: ASAAS_WEBHOOK_TOKEN
+        sync: false
+
+      # ── Paywall (ROADMAP 2.3 e 2.4) ────────────────────────
+      # As duas são sync: false porque o valor é decisão, não constante — e
+      # porque assim o painel manda, e a sincronização do Blueprint não religa
+      # nem desliga a cobrança por conta própria.
+      #
+      # A ORDEM IMPORTA, e errá-la é irreversível para quem já usa o app:
+      # PAYWALL_STARTS_AT primeiro, PAYWALL_ENABLED=true só depois. Sem a data,
+      # `grandfatheredUntil()` devolve null (models/User.js) e a cortesia de 60
+      # dias simplesmente não existe: todo mundo que já usava perde projeção e
+      # relatórios no mesmo instante, sem aviso.
+      - key: PAYWALL_STARTS_AT
+        sync: false
+      - key: PAYWALL_ENABLED
+        sync: false
+
   # ── Frontend ────────────────────────────────────────────────
   - type: web
     name: gestao-app-web
