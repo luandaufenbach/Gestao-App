@@ -4,3 +4,8 @@
 # Mesma lista de `ignores` do eslint.config.js, mais o lockfile, que é do npm.
 coverage/
 package-lock.json
+
+# O banco local do `npm run sandbox`: 200+ MB de arquivos do mongod, que o
+# processo mantém abertos. Sem esta linha o format:check fica lento e chega a
+# falhar com EBUSY enquanto o sandbox está no ar.
+.sandbox-data/

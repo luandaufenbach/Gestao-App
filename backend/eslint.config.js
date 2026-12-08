@@ -12,7 +12,7 @@ const quality = require("../eslint-rules/index.cjs");
  */
 module.exports = [
 	{
-		ignores: ["node_modules/**", "coverage/**"],
+		ignores: ["node_modules/**", "coverage/**", ".sandbox-data/**"],
 	},
 	js.configs.recommended,
 	{
