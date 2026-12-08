@@ -104,10 +104,18 @@
  * do sistema que ela respeita no próprio padding (`env(safe-area-inset-bottom)`,
  * 0 em navegador de mesa), mais um `--space-6` de respiro — o mesmo espaço que
  * separa o conteúdo do topo.
+ *
+ * O FAB também não: ele flutua ACIMA da barra (ver `GaTabBar`), então sozinho
+ * taparia o último item mesmo com a folga da barra. Os 58px são a altura dele
+ * (46) mais o `--space-3` (12) que o separa da barra. O número está aqui, e
+ * não como token, porque é geometria de um componente só — se o FAB mudar de
+ * tamanho, o comentário do `GaTabBar` aponta para cá.
  */
 @media (max-width: 767px) {
 	.shell__main {
-		padding-bottom: calc(var(--space-6) + var(--tabbar-height) + env(safe-area-inset-bottom));
+		padding-bottom: calc(
+			var(--space-6) + var(--tabbar-height) + 58px + env(safe-area-inset-bottom)
+		);
 	}
 }
 

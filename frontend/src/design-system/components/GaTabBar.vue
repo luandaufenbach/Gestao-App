@@ -23,15 +23,31 @@
  * - `floating` não foi portado: é a variante de barra solta com margem e
  *   sombra, e esta é encostada na borda inferior da janela.
  *
- * A divisão dos itens em torno do FAB é a mesma conta do `TabBar.jsx`:
- * `ceil(n / 2)` antes, o resto depois. Com os quatro destinos do app, dois de
- * cada lado.
+ * ── Por que o FAB NÃO fica na fileira ───────────────────────────────────
+ *
+ * O `TabBar.jsx` divide os itens em torno do botão com `ceil(n / 2)` antes e o
+ * resto depois. Isso centra o botão só quando a quantidade é PAR. O app tem
+ * CINCO destinos, então a conta dava 3 de um lado e 2 do outro, e o "+" ficava
+ * 31px à direita do centro — perto o bastante do meio para parecer defeito, e
+ * foi exatamente assim que apareceu num vídeo de uso real.
+ *
+ * Centrar mantendo o botão na fileira não cabe: com o "+" ocupando 46px, os
+ * três itens da esquerda ficariam com 47,5px e "Transações" (53,1px) e
+ * "Dashboard" (52,5px) seriam cortados. Medido na fonte real, a 375px.
+ *
+ * Tirar um destino resolveria a largura, mas quem paga perderia um atalho.
+ * Então o botão sai da fileira: os cinco itens dividem a barra em partes
+ * iguais e o "+" flutua centralizado acima dela, preso ao meio da barra e não
+ * à contagem de itens. Fica centrado com qualquer quantidade, par ou ímpar.
+ *
+ * Ele flutua ACIMA da barra, sem encostar — com cinco itens o centro cai em
+ * cima do terceiro ("Reserva"), e um botão sobreposto taparia o ícone dele.
+ * A folga para o conteúdo que rola por baixo está no `.shell__main`.
  */
-import { computed } from "vue";
 import { RouterLink } from "vue-router";
 import GaIcon from "./GaIcon.vue";
 
-const props = defineProps({
+defineProps({
   /** `[{ to, label, icon }]`. O `icon` é um nome Lucide. */
   items: { type: Array, default: () => [] },
   /** Nome acessível do FAB: a ação de criar da tela atual. */
@@ -49,25 +65,10 @@ const props = defineProps({
 });
 
 defineEmits(["add"]);
-
-const half = computed(() => Math.ceil(props.items.length / 2));
-const before = computed(() => props.items.slice(0, half.value));
-const after = computed(() => props.items.slice(half.value));
 </script>
 
 <template>
   <nav class="ga-tabbar">
-    <RouterLink
-      v-for="item in before"
-      :key="item.to"
-      :to="item.to"
-      class="ga-tabbar__item"
-      active-class="ga-tabbar__item--active"
-    >
-      <GaIcon :name="item.icon" :size="20" />
-      <span>{{ item.label }}</span>
-    </RouterLink>
-
     <button
       v-if="showFab"
       type="button"
@@ -80,7 +81,7 @@ const after = computed(() => props.items.slice(half.value));
     </button>
 
     <RouterLink
-      v-for="item in after"
+      v-for="item in items"
       :key="item.to"
       :to="item.to"
       class="ga-tabbar__item"
@@ -96,6 +97,8 @@ const after = computed(() => props.items.slice(half.value));
 <style>
 /* Cópia de `.ga-tabbar*` de `components/navigation/navigation.css` da skill. */
 .ga-tabbar {
+  /* Âncora do FAB, que é absoluto e se prende ao MEIO da barra. */
+  position: relative;
   display: flex;
   align-items: center;
   justify-content: space-around;
@@ -113,6 +116,14 @@ const after = computed(() => props.items.slice(half.value));
 
 .ga-tabbar__item {
   flex: 1;
+  /*
+	 * Sem isto, `flex: 1` não garante larguras iguais: o mínimo automático de
+	 * um item flex é o tamanho do seu conteúdo, então um rótulo comprido
+	 * ("Transações") empurraria os vizinhos e a fileira voltaria a ficar
+	 * torta. Com `min-width: 0` o rótulo pode encolher e os cinco ficam
+	 * exatamente do mesmo tamanho.
+	 */
+  min-width: 0;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -141,7 +152,19 @@ const after = computed(() => props.items.slice(half.value));
 }
 
 .ga-tabbar__fab {
-  flex: 0 0 auto;
+  /*
+	 * Preso ao meio da BARRA, não à contagem de itens: `left: 50%` mais o
+	 * `translateX(-50%)` põem o centro do botão no centro exato, com cinco
+	 * destinos ou com qualquer outro número.
+	 *
+	 * `bottom: 100%` o apoia na borda de cima da barra; o `--space-3` separa
+	 * os dois. Ele não entra na barra porque, com cinco itens, o meio cai em
+	 * cima do terceiro e o botão taparia o ícone.
+	 */
+  position: absolute;
+  left: 50%;
+  bottom: calc(100% + var(--space-3));
+  transform: translateX(-50%);
   width: 46px;
   height: 46px;
   border-radius: var(--radius-lg);
@@ -161,7 +184,13 @@ const after = computed(() => props.items.slice(half.value));
   background: var(--brand-primary-hover);
 }
 .ga-tabbar__fab:active {
-  transform: scale(0.92);
+  /*
+	 * O `translateX` precisa ser repetido: `transform` troca o valor inteiro,
+	 * e deixar só o `scale` jogaria o botão de volta para a direita no toque —
+	 * justamente o defeito que esta mudança corrige, aparecendo de novo a cada
+	 * clique.
+	 */
+  transform: translateX(-50%) scale(0.92);
 }
 
 /*
