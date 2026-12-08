@@ -112,7 +112,15 @@ function createSubscription({ customerId, plan, firstDueDate, userId }) {
 			value: toReais(plan.priceInCents),
 			nextDueDate: toDueDate(firstDueDate),
 			cycle: plan.cycle,
-			description: `${plan.name} — ${plan.description}`,
+			/**
+			 * O nome do app vem na frente porque esta string é o ÚNICO lugar da
+			 * cobrança onde ele cabe. Numa conta de pessoa física o Asaas não
+			 * permite nome fantasia nem logo da marca, e o nome do beneficiário que
+			 * o banco do pagador exibe vem do DICT do Banco Central — é o titular da
+			 * chave Pix, e nada no nosso lado muda isso. Sem o nome aqui, a pessoa vê
+			 * uma cobrança de um desconhecido e não liga ao app que acabou de assinar.
+			 */
+			description: `Gestão App Pro ${plan.name} — ${plan.description}`,
 			externalReference: String(userId),
 		},
 	});

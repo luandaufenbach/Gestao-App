@@ -1,6 +1,7 @@
 import { describe, it, expect, beforeEach, afterEach, vi } from "vitest";
 import { app, request, createUser } from "./helpers.js";
 import mongoose from "mongoose";
+import { PLANS } from "../src/config/plans.js";
 
 /**
  * Assinatura por Pix (ROADMAP 2.2).
@@ -170,6 +171,23 @@ describe("criar assinatura", () => {
 		expect(enviado.billingType).toBe("PIX");
 		expect(enviado.cycle).toBe("MONTHLY");
 		expect(enviado.nextDueDate).toMatch(/^\d{4}-\d{2}-\d{2}$/);
+	});
+
+	/**
+	 * Numa conta de pessoa física o Asaas não permite nome fantasia nem logo, e
+	 * o nome do beneficiário que o banco do pagador mostra vem do DICT do Banco
+	 * Central. A descrição é o único lugar da cobrança onde a marca cabe — se
+	 * ela sumir daqui, o cliente vê um Pix de um desconhecido.
+	 */
+	it("a descrição leva o nome do app, o ciclo e o que o plano entrega", async () => {
+		const fetchMock = mockAsaas();
+		await assinar({ cpfCnpj: "12345678909", planId: "pro_mensal" }).expect(201);
+
+		const { description } = corpoEnviado(fetchMock);
+
+		expect(description).toMatch(/^Gestão App Pro /);
+		expect(description).toContain("Mensal");
+		expect(description).toContain(PLANS.pro_mensal.description);
 	});
 
 	it("sem plano informado, assina o anual — o padrão do catálogo", async () => {
