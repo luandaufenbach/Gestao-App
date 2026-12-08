@@ -62,9 +62,9 @@ Não houve registro a remover.
 | 1.6 | Lançamento rápido no celular | feito — abre com a data de hoje, foco no valor e teclado decimal; os 5 campos cabem sem rolar |
 | 1.7 | Metas mostram a reserva inteira | feito — total, com destino e sem destino, e resgate a partir da própria meta |
 | 2.1 | Planos e estado de assinatura no `User` | feito |
-| 2.2 | Gateway de pagamento com Pix | código feito (Asaas, Pix) — **falta a conta**: sem ASAAS_API_KEY e ASAAS_WEBHOOK_TOKEN a assinatura recusa com mensagem clara. A exclusão de conta já cancela a recorrência no provedor antes de apagar os dados |
+| 2.2 | Gateway de pagamento com Pix | **feito e homologado em produção** em 08/12/2026 — assinatura criada, Pix pago de verdade, webhook entregue e acesso liberado sozinho. A exclusão de conta já cancela a recorrência no provedor antes de apagar os dados |
 | 2.3 | Paywall por middleware | feito — interface trata o 402 e tem tela de planos; falta só ligar `PAYWALL_ENABLED` |
-| 2.4 | Cortesia a quem é anterior ao paywall | feito — 60 dias para quem já usava |
+| 2.4 | Cortesia a quem é anterior ao paywall | código feito e **desligado por decisão** de 08/12/2026: só quem paga tem acesso. Ver a nota ao fim da Fase 2 |
 | 2.5 | Momento de conversão | feito — convite ao voltar um mês que tem lançamentos |
 | 3.1 a 3.3 | — | **pendente** |
 | 3.4 | Detecção de assinaturas recorrentes | feito — fica no grátis |
@@ -175,10 +175,10 @@ vira conversão ou desistência.
 | # | Item | Aceite | Agente |
 | - | ---- | ------ | ------ |
 | 2.1 | Planos e estado de assinatura no `User` | Campo de plano, status e validade, com índice | **feito** |
-| 2.2 | Gateway de pagamento com Pix | Assinatura criada, renovada e cancelada; webhook idempotente | **feito** — falta a conta e as chaves |
+| 2.2 | Gateway de pagamento com Pix | Assinatura criada, renovada e cancelada; webhook idempotente | **feito** — homologado em produção em 08/12/2026 |
 | 2.2b | Exclusão de conta encerra a recorrência | Apagar a conta cancela a assinatura no provedor ANTES de apagar o `subscriptionId`; falha do provedor não apaga nada | **feito** em 06/12/2026 |
 | 2.3 | Paywall por middleware | Recurso pago recusa com 402 e mensagem clara; recurso grátis continua aberto | **feito** — falta só ligar `PAYWALL_ENABLED` |
-| 2.4 | Cortesia a quem é anterior ao paywall | Quem já usava não perde acesso de um dia para o outro, e sabe até quando | **feito** |
+| 2.4 | Cortesia a quem é anterior ao paywall | Quem já usava não perde acesso de um dia para o outro, e sabe até quando | **feito**, e **não será usado** — ver a nota ao fim desta fase |
 | 2.5 | Momento de conversão | O convite ao Pro aparece quando o histórico torna o recurso útil, não antes | `frontend-vue` |
 
 No Brasil, Pix é obrigatório. Asaas e Mercado Pago atendem; cartão recorrente sozinho
@@ -201,11 +201,29 @@ três endpoints distintos, não uma regra espalhada por controller.
 
 **Nunca atrás do paywall**, aconteça o que acontecer com a assinatura: ler o próprio
 histórico, exportar os dados e excluir a conta. Os dois últimos são direito do titular
-pela LGPD (artigo 18), e cobrar por eles seria ilegal, não só feio. É o mesmo que o
-aceite do 2.4 já exige.
+pela LGPD (artigo 18), e cobrar por eles seria ilegal, não só feio. Isso vale com o
+paywall ligado, desligado ou vencido, e não depende do 2.4.
 
 O risco assumido: quem só quer anotar gasto nunca paga. É aceitável porque essa pessoa
 não ia pagar em nenhum dos modelos, e de graça ela traz as outras.
+
+### A cortesia do 2.4 não será usada — decidido em 08/12/2026
+
+O 2.4 dá 60 dias de acesso pago a quem criou conta antes do paywall. O código está
+pronto e testado (`backend/tests/paywallCortesia.test.js`) e **fica desligado**: só
+quem paga tem acesso ao recurso pago, sem período de transição.
+
+Não exige mudar código. `grandfatheredUntil()` começa com `if (!paywallStartsAt)
+return null`, então basta deixar `PAYWALL_STARTS_AT` vazia e ligar `PAYWALL_ENABLED`.
+O mecanismo fica no lugar, inerte, e a decisão se reverte preenchendo a data.
+
+Quem não assinar perde, no instante em que o paywall subir, a projeção de caixa, os
+relatórios de 3 a 12 meses e as faturas de ciclos futuros. Continua com tudo da coluna
+"Grátis" acima, mais exportar e excluir a conta, que nunca entram no paywall.
+
+O risco assumido: tirar recurso de quem já usava, sem transição, gera cancelamento e
+reclamação. Está escrito aqui para que a cortesia desligada seja lida como escolha, e
+não como esquecimento a ser "consertado".
 
 ---
 
