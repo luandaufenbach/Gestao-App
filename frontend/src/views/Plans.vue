@@ -106,9 +106,7 @@
           >
             Cancelar assinatura
           </GaButton>
-          <GaButton v-else variant="primary" block @click="showForm = true">
-            Assinar com Pix
-          </GaButton>
+          <GaButton v-else variant="primary" block @click="openForm"> Assinar com Pix </GaButton>
         </article>
       </section>
 
@@ -190,7 +188,7 @@
         O CPF é exigência da API do provedor, não nossa. Dizer isso na tela
         evita a leitura de que estamos coletando documento por capricho.
       -->
-      <section v-if="showForm && !hasPaidAccess" class="plans__form">
+      <section v-if="showForm && !hasPaidAccess" ref="formSection" class="plans__form">
         <h2 class="plans__formTitle">Dados para a cobrança</h2>
 
         <GaField
@@ -203,6 +201,7 @@
         >
           <input
             :id="id"
+            ref="cpfInput"
             v-model="cpfCnpj"
             type="text"
             inputmode="numeric"
@@ -318,6 +317,9 @@ const {
   monthlyEquivalent,
   cancelMessage,
   submit,
+  formSection,
+  cpfInput,
+  openForm,
   askCancel,
   doCancel,
 } = useSubscriptionFlow();

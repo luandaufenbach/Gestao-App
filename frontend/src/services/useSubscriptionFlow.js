@@ -1,4 +1,4 @@
-import { computed, ref, watch } from "vue";
+import { computed, nextTick, ref, watch } from "vue";
 import { useSubscription } from "../stores/subscription";
 import { useFormatters } from "./useFormatters";
 import { trackEvent } from "./analytics";
@@ -123,6 +123,36 @@ export function useSubscriptionFlow() {
 		}
 	}
 
+	/**
+	 * Levar a pessoa até o formulário, e não só revelá-lo.
+	 *
+	 * O botão "Assinar com Pix" fica no cartão do plano; o formulário nasce
+	 * DEPOIS da tabela de comparação e da lista de garantias, fora da tela em
+	 * praticamente qualquer altura de janela. Revelar sem levar faz o clique
+	 * parecer que não funcionou: a pessoa fica olhando a mesma tela, esperando
+	 * algo acontecer, e desiste achando que o app travou.
+	 *
+	 * O foco no campo é metade do ganho — no celular ele abre o teclado, e o
+	 * passo seguinte já começa sem mais um toque.
+	 *
+	 * `preventScroll` porque o foco rolaria por conta própria e brigaria com a
+	 * rolagem suave abaixo, dando um salto no meio da animação.
+	 */
+	const formSection = ref(null);
+	const cpfInput = ref(null);
+
+	async function openForm() {
+		showForm.value = true;
+
+		await nextTick();
+
+		// Quem pediu menos movimento na interface do sistema não recebe animação.
+		const suave = !window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
+
+		formSection.value?.scrollIntoView({ behavior: suave ? "smooth" : "auto", block: "center" });
+		cpfInput.value?.focus({ preventScroll: true });
+	}
+
 	function askCancel() {
 		confirmingCancel.value = true;
 	}
@@ -153,6 +183,9 @@ export function useSubscriptionFlow() {
 		monthlyEquivalent,
 		cancelMessage,
 		submit,
+		formSection,
+		cpfInput,
+		openForm,
 		askCancel,
 		doCancel,
 	};
