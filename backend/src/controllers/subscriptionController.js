@@ -3,6 +3,7 @@ const WebhookEvent = require("../models/WebhookEvent");
 const AppError = require("../utils/AppError");
 const asyncHandler = require("../utils/asyncHandler");
 const asaas = require("../services/asaas");
+const { eventoAssinaturaPaga, enviarEvento } = require("../services/analytics");
 const { PLANS, DEFAULT_PLAN_ID, findPlan, daysForPlanId } = require("../config/plans");
 const { asaasWebhookToken, paywallEnabled } = require("../config/env");
 const { reportServerError } = require("../config/monitoring");
@@ -246,6 +247,29 @@ async function applyEvent(event, body) {
 		}
 
 		await user.save();
+
+		/**
+		 * O evento de conversão sai AQUI, e não na tela de planos: quem sabe
+		 * que o Pix foi pago é este webhook. O navegador da pessoa costuma
+		 * estar fechado — ela pagou pelo app do banco.
+		 *
+		 * Depois da desduplicação por cobrança, de propósito: `PAYMENT_CONFIRMED`
+		 * e `PAYMENT_RECEIVED` são a MESMA cobrança, e contar os dois dobraria a
+		 * conversão no relatório. O `return` acima já barrou o segundo.
+		 *
+		 * `primeira` sai de `credited` ANTES da mutação: lista vazia é quem
+		 * nunca teve cobrança creditada. Quando o corpo vem sem `payment.id`
+		 * não há o que desduplicar — a mesma limitação que o crédito já tem
+		 * logo acima, e aí a renovação pode se parecer com uma primeira compra.
+		 */
+		await enviarEvento(
+			eventoAssinaturaPaga({
+				userId: user.id,
+				planId: user.subscription.plan,
+				primeira: credited.length === 0,
+			})
+		);
+
 		return;
 	}
 

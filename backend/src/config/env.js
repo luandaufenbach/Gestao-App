@@ -130,6 +130,19 @@ module.exports = {
 	 */
 	asaasWebhookToken: (process.env.ASAAS_WEBHOOK_TOKEN || "").trim(),
 
+	/**
+	 * PostHog, lado servidor (ver `services/analytics.js`).
+	 *
+	 * É a MESMA chave de projeto do `VITE_POSTHOG_KEY` do front — a de captura,
+	 * que começa com `phc_` e é pública por natureza: ela já vai no pacote que
+	 * todo navegador baixa. Não é chave pessoal de API e não lê nada.
+	 *
+	 * VAZIA = desligado, sem abrir conexão. É o padrão em desenvolvimento e nos
+	 * testes, para que tráfego de teste não entre no funil de produção.
+	 */
+	posthogKey: (process.env.POSTHOG_KEY || "").trim(),
+	posthogHost: (process.env.POSTHOG_HOST || "https://us.i.posthog.com").trim(),
+
 	isProduction: process.env.NODE_ENV === "production",
 	isTest: process.env.NODE_ENV === "test",
 };

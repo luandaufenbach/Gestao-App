@@ -128,15 +128,36 @@ services:
       # porque assim o painel manda, e a sincronização do Blueprint não religa
       # nem desliga a cobrança por conta própria.
       #
-      # A ORDEM IMPORTA, e errá-la é irreversível para quem já usa o app:
-      # PAYWALL_STARTS_AT primeiro, PAYWALL_ENABLED=true só depois. Sem a data,
-      # `grandfatheredUntil()` devolve null (models/User.js) e a cortesia de 60
-      # dias simplesmente não existe: todo mundo que já usava perde projeção e
-      # relatórios no mesmo instante, sem aviso.
+      # PAYWALL_STARTS_AT fica VAZIA DE PROPÓSITO, e isso é decisão tomada em
+      # 08/12/2026, não esquecimento — ver a nota ao fim da Fase 2 no
+      # ROADMAP.md. Sem a data, `grandfatheredUntil()` devolve null
+      # (models/User.js) e a cortesia de 60 dias do item 2.4 não acontece: só
+      # quem paga tem acesso ao recurso pago, sem transição.
+      #
+      # Para LIGAR a cortesia um dia, basta preencher a data aqui — o código
+      # continua no lugar, inerte. Se fizer isso, preencha a data ANTES de
+      # ligar o PAYWALL_ENABLED: na ordem inversa, quem já usava perde o acesso
+      # no intervalo entre as duas.
       - key: PAYWALL_STARTS_AT
         sync: false
       - key: PAYWALL_ENABLED
         sync: false
+
+      # ── Funil (services/analytics.js) ──────────────────────
+      # MESMA chave de projeto do VITE_POSTHOG_KEY do frontend: a de captura,
+      # que começa com phc_. Não é chave pessoal de API e não lê nada.
+      #
+      # É ela que fecha o funil. Quem sabe que o Pix foi PAGO é o webhook do
+      # Asaas, não o navegador — que costuma estar fechado, porque a pessoa
+      # pagou pelo app do banco. Sem esta variável o relatório para em
+      # "assinatura_iniciada" e uma campanha paga otimizaria para quem gera
+      # Pix e não paga.
+      #
+      # Vazia = desligado, sem abrir conexão.
+      - key: POSTHOG_KEY
+        sync: false
+      - key: POSTHOG_HOST
+        value: https://us.i.posthog.com
 
   # ── Frontend ────────────────────────────────────────────────
   - type: web
