@@ -100,6 +100,14 @@
 	font: var(--type-caption);
 	color: var(--text-tertiary);
 }
+/* Mesmo motivo do `.shell__verifyActions`: ao lado de um parágrafo de duas ou
+   três linhas o botão não cabe no celular, e descer é melhor que quebrar. */
+.acc__noteActions {
+	display: flex;
+	flex-wrap: wrap;
+	gap: var(--space-2);
+	margin-top: var(--space-3);
+}
 .acc__filename {
 	/* Nome de arquivo longo quebra em qualquer ponto, senão estoura a caixa. */
 	word-break: break-all;

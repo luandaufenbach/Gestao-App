@@ -13,6 +13,56 @@
       </p>
     </header>
 
+    <!-- ── E-mail de acesso ────────────────────────────────── -->
+    <!--
+      Estado permanente, nos dois sentidos. A casca já avisa de passagem quem não
+      confirmou — e se esconde nesta rota, ver `AppShell` —, mas ela nunca diz nada
+      a quem confirmou. E "meu caminho de recuperação está de pé?" é exatamente o
+      tipo de pergunta que se vem fazer nesta tela.
+    -->
+    <section class="acc__card">
+      <div class="acc__cardHead">
+        <span class="acc__label">E-mail de acesso</span>
+        <span class="acc__labelIcon">
+          <GaIcon name="mail" :size="16" />
+        </span>
+      </div>
+
+      <p class="acc__text">
+        É por este endereço que você recupera o acesso se esquecer a senha. Não existe outro caminho
+        de volta para a conta.
+      </p>
+
+      <GaNote v-if="emailResent" tone="success" icon="mail" title="Enviamos outro e-mail">
+        Abra a mensagem mais recente e clique no link. Ele vale por 24 horas.
+      </GaNote>
+
+      <GaNote
+        v-else-if="emailPending"
+        tone="warning"
+        icon="triangle-alert"
+        title="E-mail não confirmado"
+      >
+        Confirmar não é obrigatório para usar o app, mas sem isso a recuperação de senha não tem
+        para onde mandar o link.
+
+        <span class="acc__noteActions">
+          <GaButton variant="secondary" size="sm" :disabled="emailResending" @click="resendEmail">
+            {{ emailResending ? "Enviando..." : "Enviar outro e-mail" }}
+          </GaButton>
+        </span>
+      </GaNote>
+
+      <GaNote
+        v-else-if="emailVerified"
+        tone="success"
+        icon="circle-check"
+        title="E-mail confirmado"
+      >
+        Confirmado em {{ formatDate(emailVerifiedAt) }}.
+      </GaNote>
+    </section>
+
     <!-- ── Exportar ────────────────────────────────────────── -->
     <section class="acc__card">
       <div class="acc__cardHead">
@@ -207,6 +257,8 @@ import GaIcon from "@/design-system/components/GaIcon.vue";
 import GaNote from "@/design-system/components/GaNote.vue";
 import { useAuth } from "../stores/auth";
 import { useAccount } from "../services/useAccount";
+import { useEmailVerification } from "../services/useEmailVerification";
+import { useFormatters } from "../services/useFormatters";
 
 const router = useRouter();
 const { user, logout } = useAuth();
@@ -220,6 +272,17 @@ const {
   deleteError,
   removeAccount,
 } = useAccount();
+
+const { formatDate } = useFormatters();
+
+const {
+  pending: emailPending,
+  verified: emailVerified,
+  verifiedAt: emailVerifiedAt,
+  resending: emailResending,
+  resent: emailResent,
+  resend: resendEmail,
+} = useEmailVerification();
 
 const confirming = ref(false);
 const password = ref("");

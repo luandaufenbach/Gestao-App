@@ -55,7 +55,7 @@ import Navbar from "./navbar.vue";
 import { useAuth } from "../stores/auth";
 import { usePageAction } from "../stores/pageAction";
 import { useSidebar } from "../services/useSidebar";
-import { resendVerification } from "@/services/api";
+import { useEmailVerification } from "../services/useEmailVerification";
 
 /**
  * Os quatro destinos do app, na ordem em que as abas de topo os mostravam.
@@ -103,7 +103,7 @@ const DESTINATIONS = [
 
 const router = useRouter();
 const route = useRoute();
-const { user, logout, refreshUser } = useAuth();
+const { user, logout } = useAuth();
 const { pageAction } = usePageAction();
 const { rail, toggle } = useSidebar();
 
@@ -115,39 +115,35 @@ const { rail, toggle } = useSidebar();
  * sabendo que havia algo pendente. O e-mail era o único sinal, e e-mail que cai
  * em spam torna o recurso inteiro invisível.
  *
- * `=== false` e não `!...`: enquanto o `restoreSession` não terminou, `user` é
- * `null`, e a negação mostraria o aviso por um instante para todo mundo.
+ * O estado e o reenvio saíram daqui para `services/useEmailVerification.js`,
+ * porque a tela de conta mostra os mesmos dois e o reenvio é o mesmo. O que
+ * continua sendo só desta casca é o DISPENSAR: some até recarregar a página,
+ * de propósito, para que quem clica em `Agora não` volte a ver depois.
  *
  * CONTA ANTIGA aparece como não confirmada aqui, porque o documento foi criado
  * antes de o campo existir (ver a nota de compatibilidade em
  * controllers/authController.js). O botão de reenviar resolve conta por conta;
  * dispensar a base toda exige um backfill, que não roda daqui.
  */
-const verifyResending = ref(false);
-const verifyResent = ref(false);
+const {
+  pending: verifyPending,
+  resending: verifyResending,
+  resent: verifyResent,
+  resend: resendVerify,
+} = useEmailVerification();
+
 const verifyDismissed = ref(false);
 
+/**
+ * Na tela da conta a casca cala a boca.
+ *
+ * Lá o mesmo estado aparece como seção fixa, nos dois sentidos, com o mesmo
+ * botão de reenviar. Dois avisos na mesma tela seriam a mesma frase duas vezes,
+ * e depois de um reenvio eles discordariam: o estado é por chamada.
+ */
 const showVerifyNotice = computed(
-  () => user.value?.emailVerified === false && !verifyDismissed.value
+  () => verifyPending.value && !verifyDismissed.value && route.name !== "account"
 );
-
-async function resendVerify() {
-  verifyResending.value = true;
-
-  try {
-    const response = await resendVerification();
-
-    // Já confirmado: reler a conta faz o aviso sumir sozinho, em vez de
-    // anunciar um envio que não aconteceu.
-    if (response?.emailVerified) await refreshUser();
-    else verifyResent.value = true;
-  } catch {
-    // Falha de envio não vira erro na tela: o aviso continua lá, e tentar de
-    // novo é o próprio botão. Barulho aqui atrapalha quem só queria usar o app.
-  } finally {
-    verifyResending.value = false;
-  }
-}
 
 function handleLogout() {
   logout();
