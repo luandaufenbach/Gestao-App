@@ -6,10 +6,30 @@ App de finanças pessoais. Backend Node/Express 5 + Mongoose 9 + Zod; frontend V
 ## Comandos
 
 ```bash
-cd backend && npm test          # 331 testes, MongoDB em memória, sem mocks
+cd backend && npm test          # 356 testes, MongoDB em memória, sem mocks
 cd backend && npm run lint:check
 cd frontend && npm run build
 ```
+
+## Quem faz o quê
+
+Sete agentes em `.claude/agents/`. Cada um tem limite de pasta, e o limite é o que
+impede dois trabalhos de se atropelarem no mesmo arquivo.
+
+| Agente | Território |
+| ------ | ---------- |
+| `backend-api` | `backend/src/**`, `backend/tests/**` |
+| `frontend-vue` | `frontend/src/**` |
+| `design-system` | o visual das telas, pela skill `gestaoapp-design` |
+| `qa-testes` | a suíte inteira |
+| `seguranca-lgpd` | login, sessão, segredo, dado pessoal |
+| `fiscal-nfce` | leitura de cupom fiscal (ROADMAP 3.1 a 3.3) |
+| `crescimento` | funil, métricas e tráfego pago — **não edita código** |
+
+Trabalho de áreas diferentes merece conversa diferente: produto e crescimento
+disputam contexto e não se ajudam. Mas o que decide fica NO REPOSITÓRIO — decisão
+só no histórico da conversa morre junto com ela. É para isso que existem o
+`ROADMAP.md` e este arquivo.
 
 ## Regras que não se negociam
 
