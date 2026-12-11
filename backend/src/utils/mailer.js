@@ -185,11 +185,22 @@ async function sendPasswordResetEmail({ to, token }) {
  */
 async function sendEmailVerification({ to, token }) {
 	const verificationUrl = buildEmailVerificationUrl(token);
+	/**
+	 * O texto tem duas tarefas, e a primeira é não parecer um portão.
+	 *
+	 * O cadastro não depende desta confirmação, e um e-mail pedindo para
+	 * confirmar, que chega depois de a pessoa já estar dentro, passa a
+	 * impressão contrária. Daí a primeira linha. O motivo vem depois: este
+	 * endereço é o único caminho de volta, e o custo de um endereço errado
+	 * não aparece agora — aparece na senha perdida, meses depois.
+	 */
 	const subject = "Confirme seu e-mail — Gestão App";
 	const text =
-		`Bem-vindo ao Gestão App.\n\n` +
-		`Abra o link abaixo para confirmar que este endereço é seu. Ele vale por 24\n` +
-		`horas e só pode ser usado uma vez:\n\n${verificationUrl}\n\n` +
+		`Bem-vindo ao Gestão App. Sua conta já está ativa: você não precisa\n` +
+		`confirmar nada para começar a usar.\n\n` +
+		`Vale confirmar porque este endereço é o seu caminho de volta. Se um dia\n` +
+		`você esquecer a senha, é por aqui que recupera o acesso — e só por aqui.\n\n` +
+		`O link abaixo vale por 24 horas e só pode ser usado uma vez:\n\n${verificationUrl}\n\n` +
 		`Se não foi você quem se cadastrou, ignore este e-mail.`;
 
 	try {
