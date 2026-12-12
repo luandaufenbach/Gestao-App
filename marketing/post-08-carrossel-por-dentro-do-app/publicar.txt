@@ -1,0 +1,56 @@
+===========================================================
+  post-08-carrossel-por-dentro-do-app
+===========================================================
+
+--- LEGENDA ---
+Colar inteiro no campo de legenda. Os pontos isolados empurram
+as hashtags para baixo do "mais", para elas não poluírem a leitura.
+
+Essas telas não foram desenhadas para o post. É o app rodando.
+
+Saldo do mês, faturas em aberto e pagas, o que já saiu no débito e o que está guardado — tudo numa tela só, sem exportar nada.
+
+E repare numa coisa: a compra feita em dezembro aparece marcada como "fatura jan/2027". O app sabe o ciclo do seu cartão e põe cada compra no mês em que ela realmente vence. Você não calcula nada.
+
+Grátis para começar — link na bio.
+
+.
+.
+.
+
+#financaspessoais #controlefinanceiro #organizacaofinanceira #appdefinancas #cartaodecredito #dinheiro #educacaofinanceira #controledegastos
+
+
+--- TEXTO ALTERNATIVO ---
+Um por slide, na ordem. No app: toque na imagem já selecionada;
+no computador: Configurações avançadas, Texto alternativo.
+O campo aceita 1.000 caracteres.
+
+[01]  147 caracteres
+Slide de texto "Um app para controlar o seu dinheiro. Você anota o que gasta. Ele mostra quanto sobra — contando a fatura do cartão que ainda vem."
+
+[02]  326 caracteres
+Slide de texto "O mês inteiro. Quanto entrou, quanto sobrou." e, abaixo, um iPhone mostrando o painel do app em dezembro de 2026, com saldo do mês de R$ 5.920,90 aberto em saldo anterior, receitas, despesas no débito, guardado e fatura paga, e abaixo as faturas do cartão: janeiro de 2027 em aberto, dezembro e novembro pagas.
+
+[03]  392 caracteres
+Slide de texto "Cartão de crédito. Comprado em dezembro. Cobrado em janeiro." e, abaixo, um iPhone mostrando a lista de transações de dezembro de 2026, com filtros de mês, ano, tipo e categoria no topo, e três compras no crédito — Streaming de R$ 39,90 em 20/12, Farmácia de R$ 96,80 em 18/12 e Notebook de R$ 280,00 em 15/12, na parcela 3 de 10 — todas marcadas com o rótulo fatura jan/2027.
+
+[04]  270 caracteres
+Slide de texto "Metas. Você diz quanto guardar. Ele acompanha." e, abaixo, um iPhone mostrando a tela Reserva do app, com total guardado de R$ 1.600,00 e a meta Reserva de emergência em R$ 1.600,00 de R$ 10.000,00, barra de progresso em 16% concluído e prazo 20/10/2027.
+
+[05]  114 caracteres
+Slide de texto "Comece de graça em gestaoapp.app.br. Sem cartão para testar. Funciona no celular, pelo navegador."
+
+--- LOCALIZAÇÃO ---
+
+Brasil
+
+
+--- OS OUTROS CAMPOS ---
+
+Marcar pessoas: ninguém.
+Colaboradores: ninguém.
+Compartilhar no Facebook: só se a página existir e for a mesma marca.
+Desativar comentários: não — comentário é sinal de alcance e é onde
+  a dúvida aparece.
+Ocultar contagem de curtidas: não.

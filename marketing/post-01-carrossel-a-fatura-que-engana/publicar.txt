@@ -1,0 +1,56 @@
+===========================================================
+  post-01-carrossel-a-fatura-que-engana
+===========================================================
+
+--- LEGENDA ---
+Colar inteiro no campo de legenda. Os pontos isolados empurram
+as hashtags para baixo do "mais", para elas não poluírem a leitura.
+
+Você comprou dia 2 de setembro. Essa compra não vence em setembro — ela cai na fatura de outubro.
+
+Parece detalhe, mas é o motivo de a conta do mês nunca fechar. Você soma os gastos pela data da compra, o cartão cobra pela data do vencimento, e os dois números nunca batem.
+
+O gestaoApp resolve isso sozinho: você informa quando o seu cartão fecha e quando vence, e cada compra vai para a fatura certa. Você não calcula nada.
+
+Grátis para começar — link na bio.
+
+.
+.
+.
+
+#financaspessoais #controlefinanceiro #organizacaofinanceira #appdefinancas #cartaodecredito #educacaofinanceira #dinheiro #controledegastos
+
+
+--- TEXTO ALTERNATIVO ---
+Um por slide, na ordem. No app: toque na imagem já selecionada;
+no computador: Configurações avançadas, Texto alternativo.
+O campo aceita 1.000 caracteres.
+
+[01]  115 caracteres
+Slide de texto "Comprou dia 2 de setembro? Isso vence em outubro. E é por isso que a sua conta do mês nunca fecha."
+
+[02]  189 caracteres
+Slide de texto "O erro de sempre. Você soma pela data da compra. O cartão cobra pela data do vencimento. Os dois números nunca batem — e o mês que vem chega mais caro do que você esperava."
+
+[03]  262 caracteres
+Slide de texto "No app. Cada compra vai para a fatura certa." e, abaixo, um iPhone mostrando o cartão de faturas do app: janeiro de 2027 em aberto com R$ 416,70, dezembro paga com R$ 660,40 e novembro paga com R$ 596,70, cada uma com a data em que fecha e vence.
+
+[04]  135 caracteres
+Slide de texto "Como ele sabe. Você diz quando o cartão fecha e quando vence. Uma vez só, quando cadastra o cartão. O resto é com ele."
+
+[05]  114 caracteres
+Slide de texto "Comece de graça em gestaoapp.app.br. Sem cartão para testar. Funciona no celular, pelo navegador."
+
+--- LOCALIZAÇÃO ---
+
+Brasil
+
+
+--- OS OUTROS CAMPOS ---
+
+Marcar pessoas: ninguém.
+Colaboradores: ninguém.
+Compartilhar no Facebook: só se a página existir e for a mesma marca.
+Desativar comentários: não — comentário é sinal de alcance e é onde
+  a dúvida aparece.
+Ocultar contagem de curtidas: não.

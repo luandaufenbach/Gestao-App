@@ -1,0 +1,104 @@
+/* Peças de Instagram do gestaoApp — 1080x1350.
+ *
+ * Reconstruído a partir do design system do projeto, não de CSS improvisado.
+ * Três correções sobre a versão anterior:
+ *
+ * 1. Nada de fundo #141823. Quase-preto some dentro da interface escura do
+ *    Instagram: a peça fica sem borda e parece print cortado. Momento de marca
+ *    usa o "fluted-glass sky" do sistema (assets/imagery/bg-sky.png).
+ * 2. Zest só sobre azul. O sistema reserva zest para vitória, 4% do uso, e o
+ *    par de acento é cobalt sobre claro / zest sobre azul.
+ * 3. O conteúdo ocupa o quadro. Antes sobrava um terço vazio embaixo nos slides
+ *    de texto enquanto os de celular iam até a borda — lado a lado pareciam
+ *    tamanhos diferentes.
+ */
+@font-face{font-family:'Outfit';font-style:normal;font-weight:300 700;
+  src:url('fonts/Outfit-normal-latin.woff2') format('woff2');font-display:block}
+@font-face{font-family:'Jakarta';font-style:normal;font-weight:400 700;
+  src:url('fonts/PlusJakartaSans-normal-latin.woff2') format('woff2');font-display:block}
+@font-face{font-family:'Jakarta';font-style:italic;font-weight:400 600;
+  src:url('fonts/PlusJakartaSans-italic-latin.woff2') format('woff2');font-display:block}
+
+:root{
+  --cobalt:#2E44F0; --cobalt-600:#2337D6; --cobalt-800:#17208A;
+  --zest:#D4F55A; --cloud:#FAFBFD; --white:#fff;
+  --ink-100:#ECEEF3; --ink-400:#9DA2AE; --ink-500:#737886;
+  --ink-600:#555A67; --ink-800:#232733; --ink-900:#141823;
+  --marg:88px;              /* margem segura */
+}
+*{margin:0;padding:0;box-sizing:border-box}
+/* sem subpixel: em fundo escuro ele vira franja colorida nas letras */
+html,body{-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+
+.slide{
+  width:1080px;height:1350px;overflow:hidden;position:relative;
+  background:var(--cloud);color:var(--ink-900);
+  font-family:'Outfit',sans-serif;
+  display:flex;flex-direction:column;
+}
+/* momento de marca: o céu do sistema + véu cobalt para o branco ter contraste */
+.slide--sky{color:var(--white);
+  background:linear-gradient(180deg,rgba(23,32,138,.46),rgba(23,32,138,.20)),
+             url('bg-sky.png') center/cover no-repeat}
+.slide--cobalt{color:var(--white);background:var(--cobalt)}
+
+/* assinatura no topo: libera a base inteira para a imagem */
+.top{position:absolute;top:56px;left:var(--marg);right:var(--marg);
+  display:flex;justify-content:space-between;align-items:center;z-index:3}
+.wordmark{font-size:30px;font-weight:600;letter-spacing:-.03em;color:var(--ink-800)}
+.slide--sky .wordmark,.slide--cobalt .wordmark{color:#fff}
+.site{font-size:26px;font-weight:500;color:var(--ink-400)}
+.slide--sky .site,.slide--cobalt .site{color:rgba(255,255,255,.72)}
+
+.head{padding:140px var(--marg) 0;position:relative;z-index:2}
+.kicker{font-size:25px;font-weight:600;letter-spacing:.09em;text-transform:uppercase;
+  color:var(--ink-400);margin-bottom:26px}
+.slide--sky .kicker,.slide--cobalt .kicker{color:rgba(255,255,255,.66)}
+h1{font-size:84px;line-height:1.045;font-weight:500;letter-spacing:-.025em}
+h1.sm{font-size:70px}
+h1 em{font-family:'Jakarta',sans-serif;font-style:italic;font-weight:600;color:var(--cobalt)}
+.slide--sky h1 em,.slide--cobalt h1 em{color:var(--zest)}
+p.body{font-family:'Jakarta',sans-serif;font-size:33px;line-height:1.52;
+  font-weight:400;color:var(--ink-600);margin-top:38px;max-width:880px}
+.slide--sky p.body,.slide--cobalt p.body{color:rgba(255,255,255,.88)}
+
+/* slide de texto puro: centraliza e ocupa, em vez de deixar vão embaixo */
+.slide--texto{justify-content:center}
+.slide--texto .head{padding-top:0;padding-bottom:40px}
+.slide--texto h1{font-size:87px}
+.slide--texto h1.sm{font-size:74px}
+
+/* ===== iPhone =====
+ * 500px de largura contra os 374 de antes: a tela do app fica 34% maior, que
+ * era a queixa de legibilidade. Ele encosta na base de propósito — assim o
+ * slide termina em imagem, nao em vazio.
+ */
+.palco{flex:1;position:relative;display:flex;justify-content:center;align-items:flex-end}
+.iphone{width:500px;height:1047px;position:relative;flex:none;
+  border-radius:75px;padding:15px;box-sizing:border-box;
+  background:linear-gradient(145deg,#4a4f5c 0%,#20242e 18%,#161a24 50%,#2b303b 82%,#515766 100%);
+  box-shadow:0 36px 80px rgba(20,24,35,.26),0 8px 22px rgba(20,24,35,.14);margin-bottom:-118px}
+.slide--sky .iphone,.slide--cobalt .iphone{box-shadow:0 36px 90px rgba(11,13,20,.40)}
+.iphone__screen{width:470px;height:1017px;border-radius:61px;overflow:hidden;
+  position:relative;background:#fff}
+.iphone__bar{height:67px;display:flex;align-items:center;justify-content:space-between;
+  padding:0 34px;background:#fff;position:relative}
+.iphone__time{font-size:25px;font-weight:600;color:#141823;letter-spacing:-.01em}
+.iphone__island{position:absolute;top:12px;left:50%;transform:translateX(-50%);
+  width:139px;height:43px;background:#000;border-radius:24px}
+.iphone__shot{width:470px;height:950px;overflow:hidden;position:relative}
+.iphone__shot img{width:470px;display:block;position:absolute;left:0;top:0}
+.iphone__btn{position:absolute;background:#2a2f3a;border-radius:3px}
+.iphone__btn--sil{left:-3px;top:150px;width:4px;height:36px}
+.iphone__btn--up{left:-4px;top:216px;width:5px;height:66px}
+.iphone__btn--dn{left:-4px;top:300px;width:5px;height:66px}
+.iphone__btn--pw{right:-4px;top:250px;width:5px;height:104px}
+
+/* lista de negações */
+.list{margin-top:54px;display:flex;flex-direction:column;gap:30px}
+.li{display:flex;align-items:center;gap:26px;font-size:42px;font-weight:400;color:var(--ink-800)}
+.slide--sky .li,.slide--cobalt .li{color:rgba(255,255,255,.95)}
+.li__x{width:58px;height:58px;border-radius:50%;background:var(--ink-100);
+  display:flex;align-items:center;justify-content:center;font-size:30px;
+  color:var(--ink-500);flex:none}
+.slide--sky .li__x,.slide--cobalt .li__x{background:rgba(255,255,255,.18);color:#fff}
