@@ -6,12 +6,44 @@
  * de SFC trata como se o conteúdo estivesse inline.
  */
 
-/* `.ga-task--stacked` da skill: raio 12, fio que escurece no hover. */
+/*
+ * `.ga-task--stacked` da skill: raio 12, fio que escurece no hover.
+ *
+ * GRID, E NÃO FLEX, POR CAUSA DO CELULAR.
+ *
+ * A linha era uma caixa flex com dois blocos — texto à esquerda, valor e
+ * botões à direita — e o bloco da direita não encolhe (`flex-shrink: 0`),
+ * porque valor cortado pela metade não é informação. Medido a 390px: a linha
+ * tem 290px de conteúdo, a direita leva 139,5px e sobram 94,5px para a
+ * legenda, que precisa de 236px. Faltavam 141,5px. Nessa conta o rótulo da
+ * fatura nunca aparecia — e nem a categoria inteira: a reticência caía em
+ * "20/12/2026 · La…".
+ *
+ * Esconder "Crédito" devolveria 47px dos 141,5. Não é largura que falta no
+ * texto, é a faixa inteira que está ocupada; o jeito de pagar a conta é a
+ * legenda deixar de dividir a faixa com o valor. Num grid ela desce para uma
+ * segunda faixa e se estende até debaixo dos botões — 246px, mais que os 236
+ * do caso completo, e quebra em duas linhas quando a categoria é longa.
+ *
+ *   ┌──────┬──────────────────┬──────────────┐
+ *   │ ícone│ descrição        │ valor  ✎  🗑 │
+ *   ├──────┼──────────────────┴──────────────┤
+ *   │      │ 20/12 · Lazer · fatura jan/2027 │   ← só no celular
+ *   └──────┴─────────────────────────────────┘
+ *
+ * De 768px para cima nada muda de lugar: as mesmas quatro células ficam no
+ * desenho de sempre (ícone e valor centrados na altura das duas linhas de
+ * texto), com a legenda de volta à coluna do meio. Isso importa além do
+ * visual — `useFitToHeight` divide a altura do card pela altura da PRIMEIRA
+ * linha, e só age a partir de 768px. Manter o desktop em 58px cravados é o
+ * que impede a conta de se realimentar; o celular pode crescer porque lá o
+ * ajuste está desligado.
+ */
 .trow {
-	display: flex;
+	display: grid;
+	grid-template-columns: auto minmax(0, 1fr) auto;
 	align-items: center;
-	justify-content: space-between;
-	gap: var(--space-3);
+	column-gap: var(--space-3);
 	min-height: var(--row-height);
 	padding: var(--space-2-5) var(--space-3);
 	border: 1px solid var(--border-subtle);
@@ -26,11 +58,18 @@
 	box-shadow: var(--shadow-sm);
 }
 
-.trow__main {
-	display: flex;
-	align-items: center;
-	gap: var(--space-3);
-	min-width: 0;
+/* O ícone e o par valor+botões acompanham as DUAS linhas de texto. */
+.trow__tile {
+	grid-area: 1 / 1 / span 2 / auto;
+}
+.trow__desc {
+	grid-area: 1 / 2;
+}
+.trow__meta {
+	grid-area: 2 / 2;
+}
+.trow__end {
+	grid-area: 1 / 3 / span 2 / auto;
 }
 
 /* Quadradinho tingido do padrão `.ga-stat__icon`, redondo como já era. */
@@ -73,9 +112,6 @@
 	color: var(--text-tertiary);
 }
 
-.trow__text {
-	min-width: 0;
-}
 /*
  * ALTURA INTEIRA, DE PROPÓSITO — não é capricho tipográfico.
  *
@@ -124,7 +160,6 @@
 	display: flex;
 	align-items: center;
 	gap: var(--space-2);
-	flex-shrink: 0;
 }
 
 /* ── O par que carrega o significado central da lista ──────────────────── */
@@ -188,7 +223,43 @@
 	outline: none;
 	box-shadow: var(--ring-focus);
 }
+/*
+ * ── O CELULAR, NUM BLOCO SÓ ────────────────────────────────────────────────
+ *
+ * Fica no fim do arquivo de propósito: `.trow__meta` é declarado acima com
+ * `white-space: nowrap`, e as duas regras têm a mesma especificidade. Daqui
+ * a quebra de linha vence; lá de cima, perdia calada — a legenda ganhava a
+ * faixa inteira e continuava cortada na reticência.
+ */
 @media (max-width: 767px) {
+	/*
+	 * O vão entre as duas faixas é o mesmo 6px do `inset` logo abaixo: a área
+	 * de toque dos botões cresce até o vão e para antes da legenda, em vez de
+	 * cobrir os primeiros pixels dela e roubar o toque.
+	 */
+	.trow {
+		row-gap: var(--space-1-5);
+	}
+
+	/* Ícone e valor param na primeira faixa; a legenda passa por baixo deles. */
+	.trow__tile,
+	.trow__end {
+		grid-row: 1;
+	}
+
+	/*
+	 * Os 246px da faixa inteira contra os 236px do caso completo
+	 * ("data · categoria · Crédito · fatura mês/ano"). Cabe numa linha, e
+	 * quando a categoria é comprida quebra em duas em vez de sumir: aqui a
+	 * reticência era o defeito, não o recurso.
+	 */
+	.trow__meta {
+		grid-column: 2 / -1;
+		white-space: normal;
+		overflow: visible;
+		text-overflow: clip;
+	}
+
 	.trow__action::after {
 		content: "";
 		position: absolute;
