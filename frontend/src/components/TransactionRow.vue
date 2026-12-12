@@ -1,30 +1,34 @@
 <template>
+  <!--
+    Quatro filhos diretos, não dois blocos aninhados: são as células de um
+    grid, e é o grid que decide onde cada uma cai em cada largura. No celular
+    a legenda precisa ocupar a faixa inteira, até debaixo do valor, e célula
+    presa dentro de um wrapper não alcança a coluna do vizinho.
+  -->
   <li class="trow">
-    <div class="trow__main">
-      <span
-        class="trow__tile"
-        :class="`trow__tile--${style.tone}`"
-        :title="formatType(transaction.type)"
-      >
-        <GaIcon :name="style.icon" :size="16" :class="style.spin ? 'trow__flip' : undefined" />
+    <span
+      class="trow__tile"
+      :class="`trow__tile--${style.tone}`"
+      :title="formatType(transaction.type)"
+    >
+      <GaIcon :name="style.icon" :size="16" :class="style.spin ? 'trow__flip' : undefined" />
+    </span>
+
+    <p class="trow__desc">{{ transaction.description }}</p>
+
+    <p class="trow__meta">
+      {{ formatDate(transaction.date) }} · {{ formatSource(transaction) }}
+      <template v-if="showType"> · {{ formatType(transaction.type) }}</template>
+      <!--
+        Em qual fatura a compra caiu. É a única forma de alguém perceber
+        um lançamento na fatura errada antes da cobrança chegar — e de
+        entender que novembro cair em dezembro é a regra, não um defeito.
+      -->
+      <template v-if="faturaCurta"> · fatura {{ faturaCurta }}</template>
+      <span v-if="transaction.installment?.total > 1" class="trow__installment">
+        {{ transaction.installment.current }}/{{ transaction.installment.total }}
       </span>
-      <div class="trow__text">
-        <p class="trow__desc">{{ transaction.description }}</p>
-        <p class="trow__meta">
-          {{ formatDate(transaction.date) }} · {{ formatSource(transaction) }}
-          <template v-if="showType"> · {{ formatType(transaction.type) }}</template>
-          <!--
-            Em qual fatura a compra caiu. É a única forma de alguém perceber
-            um lançamento na fatura errada antes da cobrança chegar — e de
-            entender que novembro cair em dezembro é a regra, não um defeito.
-          -->
-          <template v-if="faturaCurta"> · fatura {{ faturaCurta }}</template>
-          <span v-if="transaction.installment?.total > 1" class="trow__installment">
-            {{ transaction.installment.current }}/{{ transaction.installment.total }}
-          </span>
-        </p>
-      </div>
-    </div>
+    </p>
 
     <div class="trow__end">
       <span
