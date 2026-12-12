@@ -16,15 +16,26 @@
 
     <p class="trow__desc">{{ transaction.description }}</p>
 
+    <!--
+      A legenda é um flex de duas partes porque as duas têm prioridades
+      diferentes quando falta espaço: a primeira encurta, a segunda não.
+    -->
     <p class="trow__meta">
-      {{ formatDate(transaction.date) }} · {{ formatSource(transaction) }}
-      <template v-if="showType"> · {{ formatType(transaction.type) }}</template>
+      <span class="trow__metaText"
+        >{{ formatDate(transaction.date) }} · {{ formatSource(transaction)
+        }}<template v-if="showType"> · {{ formatType(transaction.type) }}</template></span
+      >
       <!--
         Em qual fatura a compra caiu. É a única forma de alguém perceber
         um lançamento na fatura errada antes da cobrança chegar — e de
         entender que novembro cair em dezembro é a regra, não um defeito.
+
+        Elemento próprio, e não mais texto no meio da frase, porque era o
+        ÚLTIMO pedaço da legenda: quando ela não cabia, a reticência comia
+        exatamente este rótulo e nada mais. Agora quem encurta é a parte da
+        esquerda — ver `flex-shrink: 0` no CSS.
       -->
-      <template v-if="faturaCurta"> · fatura {{ faturaCurta }}</template>
+      <span v-if="faturaCurta" class="trow__invoice">· fatura {{ faturaCurta }}</span>
       <span v-if="transaction.installment?.total > 1" class="trow__installment">
         {{ transaction.installment.current }}/{{ transaction.installment.total }}
       </span>
