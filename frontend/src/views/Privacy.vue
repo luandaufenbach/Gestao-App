@@ -62,7 +62,7 @@ import LegalShell from "../components/LegalShell.vue";
       <li>Responsável: Luan Daufembach de Oliveira</li>
       <li>
         Contato para assuntos de privacidade:
-        <a href="mailto:luan.daufenbach@gmail.com">luan.daufenbach@gmail.com</a>
+        <a href="mailto:contato@gestaoapp.app.br">contato@gestaoapp.app.br</a>
       </li>
     </ul>
     <p>
@@ -441,7 +441,7 @@ import LegalShell from "../components/LegalShell.vue";
     <h2>Contato</h2>
     <p>
       Dúvida, pedido ou reclamação sobre privacidade:
-      <a href="mailto:luan.daufenbach@gmail.com">luan.daufenbach@gmail.com</a>.
+      <a href="mailto:contato@gestaoapp.app.br">contato@gestaoapp.app.br</a>.
     </p>
   </LegalShell>
 </template>

@@ -55,7 +55,7 @@ import LegalShell from "../components/LegalShell.vue";
     <h2>Quem oferece o serviço</h2>
     <ul>
       <li>Responsável: Luan Daufembach de Oliveira</li>
-      <li>Contato: <a href="mailto:luan.daufenbach@gmail.com">luan.daufenbach@gmail.com</a></li>
+      <li>Contato: <a href="mailto:contato@gestaoapp.app.br">contato@gestaoapp.app.br</a></li>
     </ul>
     <p>
       Ao criar uma conta você concorda com estes termos. Se não concordar com algum ponto, o caminho
@@ -255,7 +255,7 @@ import LegalShell from "../components/LegalShell.vue";
     <h2>Contato</h2>
     <p>
       Dúvida sobre estes termos:
-      <a href="mailto:luan.daufenbach@gmail.com">luan.daufenbach@gmail.com</a>.
+      <a href="mailto:contato@gestaoapp.app.br">contato@gestaoapp.app.br</a>.
     </p>
   </LegalShell>
 </template>
