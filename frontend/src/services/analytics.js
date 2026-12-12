@@ -77,6 +77,69 @@ function stripQuery(url) {
 	return corte === -1 ? url : url.slice(0, corte);
 }
 
+/**
+ * Identificadores de clique, que o posthog-js recolhe sozinho da URL.
+ *
+ * ── Isto não é precaução teórica ─────────────────────────────────────────
+ *
+ * O `stripQuery` acima corta a query de `$current_url`, mas o posthog-js lê os
+ * parâmetros de campanha ANTES disso, direto do `window.location`, e os manda
+ * como propriedades próprias. Verificado com um coletor local: uma visita a
+ * `/?fbclid=...&gclid=...` sai daqui com `fbclid`, `gclid` e os gêmeos
+ * `$session_entry_*` preenchidos, sem ninguém ter pedido.
+ *
+ * Hoje isso não acontece porque ninguém chega por anúncio. No dia em que a
+ * primeira campanha subir, TODO visitante chega com um `fbclid` na URL — e aí
+ * a política de privacidade, que promete medição de uso e não rastreamento de
+ * indivíduo, passa a mentir sem ninguém ter mexido em nada.
+ *
+ * ── Por que o utm_* FICA e o fbclid SAI ──────────────────────────────────
+ *
+ * `utm_source=meta` é rótulo de campanha: diz de qual anúncio a pessoa veio, e
+ * é igual para as mil pessoas que viram o mesmo anúncio. É o que responde
+ * "quantos cadastros a verba trouxe", e não identifica ninguém.
+ *
+ * `fbclid` é o oposto: único por clique, emitido pela Meta, e é com ele que se
+ * liga esta visita ao perfil de lá. Guardar isso no nosso painel de medição
+ * seria juntar o que a política diz que não juntamos.
+ */
+const IDS_DE_CLIQUE = [
+	"fbclid",
+	"gclid",
+	"gad_source",
+	"gclsrc",
+	"dclid",
+	"gbraid",
+	"wbraid",
+	"msclkid",
+	"twclid",
+	"li_fat_id",
+	"mc_cid",
+	"igshid",
+	"ttclid",
+	"rdt_cid",
+	"irclid",
+	"epik",
+	"qclid",
+	"sccid",
+	"_kx",
+];
+
+/**
+ * Os três lugares onde o mesmo identificador aparece: cru, como propriedade de
+ * entrada da sessão e como propriedade inicial da pessoa.
+ */
+const PREFIXOS_DE_CLIQUE = ["", "$session_entry_", "$initial_"];
+
+/** Remove no lugar. Aceita `undefined` porque `$set` e `$set_once` são opcionais. */
+function podarIdsDeClique(alvo) {
+	if (!alvo) return;
+
+	for (const nome of IDS_DE_CLIQUE) {
+		for (const prefixo of PREFIXOS_DE_CLIQUE) delete alvo[prefixo + nome];
+	}
+}
+
 function sanitize(properties) {
 	for (const campo of [
 		"$current_url",
@@ -86,6 +149,11 @@ function sanitize(properties) {
 	]) {
 		if (properties[campo]) properties[campo] = stripQuery(properties[campo]);
 	}
+
+	podarIdsDeClique(properties);
+	podarIdsDeClique(properties.$set);
+	podarIdsDeClique(properties.$set_once);
+
 	return properties;
 }
 

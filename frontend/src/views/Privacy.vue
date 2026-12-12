@@ -243,14 +243,22 @@ import LegalShell from "../components/LegalShell.vue";
         (PostHog, Inc.) — medição de uso. Serve para uma pergunta só: de cada cem pessoas que chegam
         ao app, quantas criam conta e quantas chegam a lançar a primeira transação. Recebe o
         <strong>caminho da tela</strong> que você abriu, sem nada do que vem depois do
-        <code>?</code> no endereço, e o <strong>identificador interno da sua conta</strong>. Junto
-        com eles vão o registro da visita a cada tela e sete marcos de uso, e nenhum outro: cadastro
-        concluído, transação criada, aviso de recurso pago exibido, convite ao plano Pro exibido,
-        convite ao plano Pro clicado, tela de planos aberta e início de assinatura. O tipo do
-        lançamento vai junto — receita, despesa, guardado —, e o nome do recurso ou do plano quando
-        o marco for sobre assinatura, mas <strong>nunca o valor nem a descrição</strong> de nada que
-        você lança. A captura automática de cliques e a gravação de tela, que a ferramenta oferece,
-        estão <strong>desligadas</strong>.
+        <code>?</code> no endereço — com uma exceção, os
+        <strong>parâmetros de campanha</strong> (<code>utm_source</code>, <code>utm_medium</code>,
+        <code>utm_campaign</code>, <code>utm_content</code> e <code>utm_term</code>), que dizem de
+        qual anúncio ou link você chegou. Eles são rótulo de campanha, não identificador: dizem qual
+        anúncio, não quem clicou. Identificadores de clique, como o <code>fbclid</code> do Facebook
+        e o <code>gclid</code> do Google, ficam de fora de propósito — eles são únicos por clique, e
+        é com eles que se liga uma visita a um perfil de rede social. Recebe ainda o
+        <strong>endereço da página de onde você veio</strong>, também sem nada depois do
+        <code>?</code>, e o <strong>identificador interno da sua conta</strong>. Junto com eles vão
+        o registro da visita a cada tela e sete marcos de uso, e nenhum outro: cadastro concluído,
+        transação criada, aviso de recurso pago exibido, convite ao plano Pro exibido, convite ao
+        plano Pro clicado, tela de planos aberta e início de assinatura. O tipo do lançamento vai
+        junto — receita, despesa, guardado —, e o nome do recurso ou do plano quando o marco for
+        sobre assinatura, mas <strong>nunca o valor nem a descrição</strong> de nada que você lança.
+        A captura automática de cliques e a gravação de tela, que a ferramenta oferece, estão
+        <strong>desligadas</strong>.
       </li>
     </ul>
     <p>
