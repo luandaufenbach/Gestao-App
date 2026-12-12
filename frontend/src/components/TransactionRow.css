@@ -28,20 +28,24 @@
  *   ┌──────┬──────────────────┬──────────────┐
  *   │ ícone│ descrição        │ valor  ✎  🗑 │
  *   ├──────┼──────────────────┴──────────────┤
- *   │      │ 20/12 · Lazer · fatura jan/2027 │   ← só no celular
+ *   │      │ 20/12 · Lazer · fatura jan/2027 │   ← celular e linha estreita
  *   └──────┴─────────────────────────────────┘
  *
- * De 768px para cima nada muda de lugar: as mesmas quatro células ficam no
- * desenho de sempre (ícone e valor centrados na altura das duas linhas de
- * texto), com a legenda de volta à coluna do meio. Isso importa além do
- * visual — `useFitToHeight` divide a altura do card pela altura da PRIMEIRA
- * linha, e só age a partir de 768px. Manter o desktop em 58px cravados é o
- * que impede a conta de se realimentar; o celular pode crescer porque lá o
- * ajuste está desligado.
+ * De 768px para cima a decisão deixa de ser da janela e passa a ser da
+ * LARGURA DA PRÓPRIA LINHA, via `@container` (ver o bloco adiante): numa linha
+ * larga as quatro células ficam no desenho de sempre, com a legenda na coluna
+ * do meio; numa linha estreita — o card do dashboard, que divide a linha do
+ * grid com o de categorias — ela desce para a faixa de baixo do mesmo jeito
+ * que no celular, mas SEM quebrar em duas linhas. Isso importa além do
+ * visual: `useFitToHeight` divide a altura do card por um passo único de
+ * linha, então as linhas precisam ser iguais entre si (58px numa faixa, 76px
+ * em duas — ver adiante). O celular pode quebrar a legenda porque lá o ajuste
+ * está desligado.
  */
 .trow {
 	display: grid;
 	grid-template-columns: auto minmax(0, 1fr) auto;
+	container: trow / inline-size;
 	align-items: center;
 	column-gap: var(--space-3);
 	min-height: var(--row-height);
@@ -136,13 +140,37 @@
 	text-overflow: ellipsis;
 	white-space: nowrap;
 }
+/*
+ * A LEGENDA TEM DUAS PARTES COM PRIORIDADES DIFERENTES.
+ *
+ * Era um texto só com reticência no fim. Como o rótulo da fatura é o ÚLTIMO
+ * pedaço da frase, a reticência comia justamente ele: a legenda cortada virava
+ * "20/12/2026 · Laz…" e o "fatura jan/2027" — a razão de a linha existir —
+ * desaparecia sem deixar sinal. Em flex, quem encurta é a parte da esquerda
+ * (data, categoria, tipo) e o rótulo fica inteiro em qualquer largura.
+ *
+ * `overflow: hidden` fica na legenda inteira: se um dia nem o rótulo sozinho
+ * couber, ele é cortado no limite da faixa em vez de passar por cima do valor.
+ */
 .trow__meta {
+	display: flex;
+	align-items: baseline;
+	column-gap: var(--space-1);
 	margin: 0;
 	font: var(--fw-regular) var(--fs-caption) / 16px var(--font-ui);
 	color: var(--text-tertiary);
 	overflow: hidden;
+}
+/* `min-width: 0` é o que permite encurtar: sem ele o mínimo de um item flex é
+ * o próprio conteúdo, e com `nowrap` isso é a frase inteira — não encolhia. */
+.trow__metaText {
+	min-width: 0;
+	overflow: hidden;
 	text-overflow: ellipsis;
 	white-space: nowrap;
+}
+.trow__invoice {
+	flex-shrink: 0;
 }
 /*
  * O contador de parcela era `text-blue-600`: destaque, não sinal — não diz
@@ -150,7 +178,7 @@
  * cobalt.
  */
 .trow__installment {
-	margin-left: var(--space-1);
+	flex-shrink: 0;
 	font-weight: var(--fw-semibold);
 	color: var(--text-brand);
 	font-variant-numeric: tabular-nums;
@@ -224,12 +252,76 @@
 	box-shadow: var(--ring-focus);
 }
 /*
+ * ── A FAIXA PRÓPRIA DA LEGENDA É DECISÃO DO CARD, NÃO DA JANELA ────────────
+ *
+ * Mesma causa do bloco do celular, outra origem: a legenda não cabe porque a
+ * LINHA é estreita. No dashboard o card de "Últimas transações" divide a linha
+ * do grid com o de categorias, então ele fica estreito mesmo numa tela larga —
+ * e a mesma linha, na tela de Transações, tem espaço sobrando. Medido:
+ *
+ *   tela               janela   linha   legenda tem   precisa   cortadas
+ *   dashboard           1280px   281px      86px       222px      6 de 6
+ *   dashboard           1440px   341px     146px       222px      3 de 6
+ *   dashboard           1920px   440px     245px       245px      0 de 6
+ *   transações           768px   381px     186px       269px     7 de 12
+ *   transações          1024px   637px     442px       269px     0 de 12
+ *
+ * Reparar isso por `@media` erraria as duas pontas: a largura da janela não diz
+ * nada sobre a largura do card. `@container` pergunta à própria linha, que é
+ * onde a resposta está — daí o mesmo conserto valer para o dashboard a 1280 e
+ * para a tela de Transações a 768, que também cortava.
+ *
+ * O LIMIAR DE 420px É MEDIDO, não escolhido: ícone, valor e botões levam 195px
+ * da linha, e uma legenda completa ("20/12/2026 · Lazer · fatura jan/2027")
+ * pede 222px. Abaixo de 420px de linha não há como o meio comportar a legenda,
+ * e ela desce para uma faixa só sua.
+ *
+ * ORDEM NO ARQUIVO: este bloco vem DEPOIS das declarações de `.trow__meta`
+ * porque `@container` não muda especificidade — com ele acima, o `margin: 0`
+ * da regra base apagava o vão entre as faixas sem avisar.
+ *
+ * ALTURA: empilhada a linha mede 76px cravados (32 do ícone + 6 do vão + 16 da
+ * legenda + 20 de padding + 2 de borda), inteiros como os 58px do caso de uma
+ * faixa — a legenda segue em UMA linha aqui, que é o que mantém todas as linhas
+ * da mesma altura. É isso que o `useFitToHeight` precisa: ele divide a altura
+ * do card por um passo único, e passo único só existe se as linhas forem
+ * iguais entre si. O celular pode quebrar a legenda em duas porque lá o ajuste
+ * está desligado (`minWidth: 768`); aqui, não pode.
+ *
+ * E não há realimentação: o card tem altura própria a partir de 768px (ditada
+ * pelo card de categorias ao lado), então mostrar menos linhas não o encolhe.
+ * A largura consultada vem do grid do dashboard e não depende de quantas
+ * linhas a lista mostra.
+ */
+@media (min-width: 768px) {
+	@container trow (max-width: 420px) {
+		/* Ícone e valor param na primeira faixa; a legenda passa por baixo deles. */
+		.trow__tile,
+		.trow__end {
+			grid-row: 1;
+		}
+
+		.trow__meta {
+			grid-column: 2 / -1;
+			/* O mesmo 6px do `row-gap` do celular, só que sem tocar na linha de
+			 * uma faixa, onde um `row-gap` cresceria a altura de 58px. */
+			margin-top: var(--space-1-5);
+		}
+	}
+}
+
+/*
  * ── O CELULAR, NUM BLOCO SÓ ────────────────────────────────────────────────
  *
- * Fica no fim do arquivo de propósito: `.trow__meta` é declarado acima com
- * `white-space: nowrap`, e as duas regras têm a mesma especificidade. Daqui
- * a quebra de linha vence; lá de cima, perdia calada — a legenda ganhava a
- * faixa inteira e continuava cortada na reticência.
+ * Fica no fim do arquivo de propósito: `.trow__metaText` é declarado acima
+ * com `white-space: nowrap`, e as duas regras têm a mesma especificidade.
+ * Daqui a quebra de linha vence; lá de cima, perdia calada — a legenda ganhava
+ * a faixa inteira e continuava cortada na reticência.
+ *
+ * O empilhamento daqui repete o do `@container` acima em vez de confiar nele:
+ * o bloco de lá só vale de 768px para cima, de propósito, para que o celular
+ * — que é onde a legenda pode quebrar em duas linhas — continue respondendo à
+ * janela e nada no desktop dependa disso.
  */
 @media (max-width: 767px) {
 	/*
@@ -252,9 +344,17 @@
 	 * ("data · categoria · Crédito · fatura mês/ano"). Cabe numa linha, e
 	 * quando a categoria é comprida quebra em duas em vez de sumir: aqui a
 	 * reticência era o defeito, não o recurso.
+	 *
+	 * `flex-wrap` é o que deixa o rótulo da fatura descer para a segunda
+	 * linha junto com o texto, agora que ele é um item flex e não mais o fim
+	 * da frase.
 	 */
 	.trow__meta {
 		grid-column: 2 / -1;
+		flex-wrap: wrap;
+		overflow: visible;
+	}
+	.trow__metaText {
 		white-space: normal;
 		overflow: visible;
 		text-overflow: clip;
