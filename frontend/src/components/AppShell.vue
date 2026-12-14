@@ -202,6 +202,16 @@ function runPageAction() {
           <GaNavSection>
             <GaNavItem to="/plans" icon="star" label="Plano" />
             <GaNavItem to="/account" icon="user" label="Minha conta" />
+            <!--
+              Painel do dono. Fica fora do menu principal de propósito: é
+              ferramenta de operação, não destino do dia a dia, e a barra de
+              abas do celular já tem suas cinco vagas ocupadas.
+
+              `isAdmin` vem do servidor, no payload do usuário. Esconder o
+              item é cortesia visual — quem digitar /admin sem estar em
+              `ADMIN_EMAILS` recebe 404 da API de qualquer jeito.
+            -->
+            <GaNavItem v-if="user?.isAdmin" to="/admin" icon="sliders-horizontal" label="Painel" />
             <GaNavItem icon="log-out" label="Sair" @click="handleLogout" />
           </GaNavSection>
         </template>

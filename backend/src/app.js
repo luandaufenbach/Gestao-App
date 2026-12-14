@@ -16,6 +16,7 @@ const goalsRoutes = require("./routes/goals");
 const bankCardsRoutes = require("./routes/bankCards");
 const accountRoutes = require("./routes/account");
 const subscriptionsRoutes = require("./routes/subscriptions");
+const adminRoutes = require("./routes/admin");
 const { handleAsaasWebhook } = require("./controllers/subscriptionController");
 
 const app = express();
@@ -118,6 +119,12 @@ app.use("/bank-cards", authenticate, bankCardsRoutes);
  */
 app.use("/account", authenticate, accountRoutes);
 app.use("/subscriptions", authenticate, subscriptionsRoutes);
+
+/**
+ * Painel do dono. Fechado por `ADMIN_EMAILS`, que vazio desliga a rota
+ * inteira — para quem não é administrador ela responde 404, e não 403.
+ */
+app.use("/admin", authenticate, adminRoutes);
 
 // Precisam vir por último, nesta ordem.
 app.use(notFoundHandler);

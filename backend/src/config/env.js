@@ -112,6 +112,22 @@ module.exports = {
 	paywallStartsAt: process.env.PAYWALL_STARTS_AT ? new Date(process.env.PAYWALL_STARTS_AT) : null,
 
 	/**
+	 * Quem pode abrir o painel do dono (`/admin`).
+	 *
+	 * Em variável de ambiente e NÃO em código porque este repositório é PÚBLICO:
+	 * um e-mail no fonte vira endereço conhecido de alvo, e o histórico do git
+	 * não esquece nem depois de removido.
+	 *
+	 * Vazia DESLIGA o painel inteiro, inclusive para o dono. É o padrão de
+	 * propósito: a rota lê dado pessoal de TODOS os usuários, então precisa de um
+	 * ato explícito de configuração para passar a existir — nunca de um descuido.
+	 */
+	adminEmails: (process.env.ADMIN_EMAILS || "")
+		.split(",")
+		.map((email) => email.trim().toLowerCase())
+		.filter(Boolean),
+
+	/**
 	 * Asaas (ROADMAP 2.2). VAZIO = assinatura indisponível, e tentar assinar
 	 * falha com mensagem clara em vez de um 401 do provedor.
 	 *

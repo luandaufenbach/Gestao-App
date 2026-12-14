@@ -245,3 +245,13 @@ export const createSubscription = (cpfCnpj, planId) =>
 	http.post("/subscriptions", { cpfCnpj, planId });
 
 export const cancelSubscription = () => http.delete("/subscriptions");
+
+// ── Painel do dono ────────────────────────────────────────────
+/**
+ * Visão geral da operação: contas, assinantes e receita.
+ *
+ * Só abre para quem está em `ADMIN_EMAILS` no servidor; para todo o resto a
+ * rota responde 404. A interface decide se oferece o link pelo `isAdmin` que
+ * vem no usuário, sem sondar esta rota.
+ */
+export const getAdminOverview = () => http.get("/admin/overview");
