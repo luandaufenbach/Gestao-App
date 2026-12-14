@@ -1,0 +1,50 @@
+===========================================================
+  post-06-carrossel-o-que-nao-fazemos
+===========================================================
+
+--- LEGENDA ---
+Colar inteiro no campo de legenda. Os pontos isolados empurram
+as hashtags para baixo do "mais", para elas não poluírem a leitura.
+
+O gestaoApp é um app de finanças pessoais que não entra na sua conta bancária.
+
+Não conecta no banco. Não importa extrato. Não usa Open Finance. Não pede token nem senha.
+
+Você digita o que gastou. Dá mais trabalho, e é de propósito: em troca, ninguém — nem a gente — enxerga a sua conta. E quando quiser, você baixa tudo num arquivo e vai embora.
+
+Grátis para começar — link na bio.
+
+.
+.
+.
+
+#financaspessoais #controlefinanceiro #privacidade #organizacaofinanceira #appdefinancas #educacaofinanceira #dinheiro
+
+
+--- TEXTO ALTERNATIVO ---
+Um por slide, na ordem. No app: toque na imagem já selecionada;
+no computador: Configurações avançadas, Texto alternativo.
+O campo aceita 1.000 caracteres.
+
+[01]  116 caracteres
+Slide de texto "Sem Open Finance. Um app de finanças que não entra na sua conta. Você digita o que gastou. Só isso."
+
+[02]  145 caracteres
+Slide de texto "Sendo honesto. O que ele não faz: Não conecta no seu banco. Não importa extrato. Não usa Open Finance. Não pede token nem senha."
+
+[03]  163 caracteres
+Slide de texto "Dá mais trabalho. E em troca, ninguém enxerga a sua conta. Nem a gente. Quando quiser, você baixa tudo num arquivo e vai embora. gestaoapp.app.br."
+
+--- LOCALIZAÇÃO ---
+
+Brasil
+
+
+--- OS OUTROS CAMPOS ---
+
+Marcar pessoas: ninguém.
+Colaboradores: ninguém.
+Compartilhar no Facebook: só se a página existir e for a mesma marca.
+Desativar comentários: não — comentário é sinal de alcance e é onde
+  a dúvida aparece.
+Ocultar contagem de curtidas: não.

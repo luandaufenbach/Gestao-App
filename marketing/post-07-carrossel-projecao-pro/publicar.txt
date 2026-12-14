@@ -1,0 +1,53 @@
+===========================================================
+  post-07-carrossel-projecao-pro
+===========================================================
+
+--- LEGENDA ---
+Colar inteiro no campo de legenda. Os pontos isolados empurram
+as hashtags para baixo do "mais", para elas não poluírem a leitura.
+
+"Quanto eu vou ter no fim do mês?"
+
+Nenhum app de banco responde isso, porque saldo é passado. Falta a fatura que ainda fecha, a parcela 4 de 10, o débito que já está agendado.
+
+A projeção de caixa do gestaoApp soma tudo o que já está comprometido daqui para a frente e mostra mês a mês. Dá para ver em dezembro que março aperta.
+
+Isso faz parte do Pro: R$ 179 por ano, o que dá R$ 14,92 por mês. No mensal sai R$ 24,90.
+
+.
+.
+.
+
+#financaspessoais #controlefinanceiro #organizacaofinanceira #appdefinancas #cartaodecredito #educacaofinanceira #dinheiro #controledegastos
+
+
+--- TEXTO ALTERNATIVO ---
+Um por slide, na ordem. No app: toque na imagem já selecionada;
+no computador: Configurações avançadas, Texto alternativo.
+O campo aceita 1.000 caracteres.
+
+[01]  140 caracteres
+Slide de texto "Quanto você vai ter no fim do mês? Nenhum app de banco responde isso. Saldo é passado — ele não conta o que ainda vai sair."
+
+[02]  175 caracteres
+Slide de texto "Projeção de caixa. O que já está comprometido." e, abaixo, um iPhone mostrando a tela de projeção de caixa do app, com o saldo previsto para os próximos meses.
+
+[03]  206 caracteres
+Slide de texto "Mês a mês. Fatura em aberto, parcela que ainda cai." e, abaixo, um iPhone mostrando a tela de projeção rolada até a seção A sair, mês a mês, com o valor já comprometido de cada mês seguinte.
+
+[04]  243 caracteres
+Slide de texto "Isso é o Pro. R$ 179 por ano. R$ 14,92 por mês." e, abaixo, um iPhone mostrando a tela de planos do app: o plano grátis em R$ 0 e o Pro em duas opções, anual por R$ 179,00 (equivalente a R$ 14,92 por mês) e mensal por R$ 24,90.
+
+--- LOCALIZAÇÃO ---
+
+Brasil
+
+
+--- OS OUTROS CAMPOS ---
+
+Marcar pessoas: ninguém.
+Colaboradores: ninguém.
+Compartilhar no Facebook: só se a página existir e for a mesma marca.
+Desativar comentários: não — comentário é sinal de alcance e é onde
+  a dúvida aparece.
+Ocultar contagem de curtidas: não.

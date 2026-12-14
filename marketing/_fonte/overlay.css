@@ -1,0 +1,18 @@
+@font-face{font-family:'Outfit';font-weight:300 700;src:url('fonts/Outfit-normal-latin.woff2') format('woff2');}
+@font-face{font-family:'Jakarta';font-weight:400 700;src:url('fonts/PlusJakartaSans-normal-latin.woff2') format('woff2');}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{background:transparent}
+body{width:1080px;height:1920px;font-family:'Outfit',sans-serif}
+.stage{width:1080px;height:1920px;display:flex;padding:0 64px;position:relative}
+.stage--top{align-items:flex-start;padding-top:300px}
+.stage--bottom{align-items:flex-end;padding-bottom:520px}
+.cardx{background:#fff;border-radius:28px;padding:48px 52px;width:100%;
+  box-shadow:0 24px 64px rgba(20,24,35,.22),0 4px 12px rgba(20,24,35,.10)}
+.cardx--cobalt{background:#2E44F0}
+.t{font-size:62px;line-height:1.12;font-weight:500;color:#141823;letter-spacing:-.02em}
+.cardx--cobalt .t{color:#fff}
+.s{font-family:'Jakarta',sans-serif;font-size:30px;color:#737886;margin-top:16px}
+.cardx--cobalt .s{color:rgba(255,255,255,.8)}
+.tag{display:inline-block;background:#D4F55A;color:#6E8714;border-radius:999px;
+  padding:14px 30px;font-size:30px;font-weight:600;margin-bottom:24px}
+.huge{font-size:132px;font-weight:600;letter-spacing:-.03em;color:#141823;line-height:1}

@@ -1,0 +1,56 @@
+===========================================================
+  post-02-carrossel-lancar-em-segundos
+===========================================================
+
+--- LEGENDA ---
+Colar inteiro no campo de legenda. Os pontos isolados empurram
+as hashtags para baixo do "mais", para elas não poluírem a leitura.
+
+Anotar um gasto no gestaoApp é uma tela só: tipo, categoria, valor e descrição.
+
+E o saldo do mês se corrige na hora. Nas imagens: o saldo era R$ 5.920,90, virou R$ 5.833,50 depois do mercado de R$ 87,40. Você não soma nada.
+
+É por isso que o app não conecta no seu banco — você digita, e em troca ninguém enxerga a sua conta.
+
+Grátis para começar — link na bio.
+
+.
+.
+.
+
+#financaspessoais #controlefinanceiro #organizacaofinanceira #appdefinancas #cartaodecredito #educacaofinanceira #dinheiro #controledegastos
+
+
+--- TEXTO ALTERNATIVO ---
+Um por slide, na ordem. No app: toque na imagem já selecionada;
+no computador: Configurações avançadas, Texto alternativo.
+O campo aceita 1.000 caracteres.
+
+[01]  103 caracteres
+Slide de texto "Anotar um gasto é uma tela só. Sem planilha. Sem conectar banco. Sem importar extrato."
+
+[02]  256 caracteres
+Slide de texto "Um formulário. Tipo, categoria, valor e descrição." e, abaixo, um iPhone mostrando o formulário Nova transação aberto sobre o painel, preenchido com tipo Débito, data 12/12/2026, categoria Mercado, valor 87,40 e descrição Mercado da semana.
+
+[03]  209 caracteres
+Slide de texto "E pronto. O saldo do mês já se corrigiu." e, abaixo, um iPhone mostrando o painel do app em dezembro de 2026, com o saldo do mês em R$ 5.833,50, já descontado o gasto que acabou de ser lançado.
+
+[04]  148 caracteres
+Slide de texto "O que mudou na tela. Era R$ 5.920,90. Virou R$ 5.833,50. Os R$ 87,40 do mercado, descontados na hora. Nenhuma conta feita por você."
+
+[05]  114 caracteres
+Slide de texto "Comece de graça em gestaoapp.app.br. Sem cartão para testar. Funciona no celular, pelo navegador."
+
+--- LOCALIZAÇÃO ---
+
+Brasil
+
+
+--- OS OUTROS CAMPOS ---
+
+Marcar pessoas: ninguém.
+Colaboradores: ninguém.
+Compartilhar no Facebook: só se a página existir e for a mesma marca.
+Desativar comentários: não — comentário é sinal de alcance e é onde
+  a dúvida aparece.
+Ocultar contagem de curtidas: não.

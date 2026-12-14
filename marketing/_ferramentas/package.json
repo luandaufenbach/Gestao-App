@@ -1,0 +1,12 @@
+{
+  "name": "gestaoapp-marketing",
+  "private": true,
+  "description": "Ferramentas de conferência das peças de Instagram",
+  "scripts": {
+    "legendas": "node publicar.js",
+    "margens": "node margens.js",
+    "linhas": "node ajustar.js",
+    "vertical": "node vertical.js"
+  },
+  "dependencies": { "puppeteer-core": "^26.1.0" }
+}

@@ -1,0 +1,53 @@
+===========================================================
+  post-05-carrossel-o-banco-e-um-retrovisor
+===========================================================
+
+--- LEGENDA ---
+Colar inteiro no campo de legenda. Os pontos isolados empurram
+as hashtags para baixo do "mais", para elas não poluírem a leitura.
+
+O app do seu banco te mostra o saldo de agora. Mas o saldo de agora já descontou o que você gastou e ainda não descontou o que vai gastar.
+
+Falta a fatura que fecha semana que vem. Falta a parcela 4 de 10. Falta o aluguel do dia 10.
+
+O gestaoApp mostra o mês inteiro numa tela: o que entrou, o que já saiu, o que ainda vai sair e quanto sobra de verdade.
+
+Grátis para começar — link na bio.
+
+.
+.
+.
+
+#financaspessoais #controlefinanceiro #organizacaofinanceira #appdefinancas #cartaodecredito #educacaofinanceira #dinheiro #controledegastos
+
+
+--- TEXTO ALTERNATIVO ---
+Um por slide, na ordem. No app: toque na imagem já selecionada;
+no computador: Configurações avançadas, Texto alternativo.
+O campo aceita 1.000 caracteres.
+
+[01]  124 caracteres
+Slide de texto "O app do banco mostra o que já aconteceu. Saldo é passado. Ele não conta a fatura que fecha semana que vem."
+
+[02]  160 caracteres
+Slide de texto "O que falta na conta. A parcela 4 de 10. O aluguel do dia 10. Tudo isso já é seu compromisso, mas nenhum banco desconta do saldo que te mostra."
+
+[03]  324 caracteres
+Slide de texto "No app. O que já saiu e o que ainda vence." e, abaixo, um iPhone mostrando o painel do app em dezembro de 2026, com saldo do mês de R$ 5.920,90 aberto em saldo anterior, receitas, despesas no débito, guardado e fatura paga, e abaixo as faturas do cartão: janeiro de 2027 em aberto, dezembro e novembro pagas.
+
+[04]  114 caracteres
+Slide de texto "Comece de graça em gestaoapp.app.br. Sem cartão para testar. Funciona no celular, pelo navegador."
+
+--- LOCALIZAÇÃO ---
+
+Brasil
+
+
+--- OS OUTROS CAMPOS ---
+
+Marcar pessoas: ninguém.
+Colaboradores: ninguém.
+Compartilhar no Facebook: só se a página existir e for a mesma marca.
+Desativar comentários: não — comentário é sinal de alcance e é onde
+  a dúvida aparece.
+Ocultar contagem de curtidas: não.
