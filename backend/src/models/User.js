@@ -1,7 +1,7 @@
 const mongoose = require("mongoose");
 const bcrypt = require("bcryptjs");
 const { PLAN_IDS } = require("../config/plans");
-const { paywallStartsAt } = require("../config/env");
+const { paywallStartsAt, adminEmails } = require("../config/env");
 const emailedTokens = require("./plugins/emailedTokens");
 
 /**
@@ -228,6 +228,18 @@ UserSchema.methods.toPublicJSON = function toPublicJSON() {
 			// A interface não deve repetir a regra de acesso: ela pergunta e pronto.
 			hasPaidAccess: this.hasPaidAccess(),
 		},
+		/**
+		 * Se esta conta abre o painel do dono (ver middlewares/requireAdmin.js).
+		 *
+		 * Vai no payload para que a interface não precise SONDAR a rota para
+		 * descobrir — um 404 de teste a cada carregamento, só para decidir se
+		 * mostra um item de menu. Para todo mundo isto é `false`, e saber que
+		 * não se é administrador não informa nada a ninguém.
+		 *
+		 * Depende de `email` estar na projeção: numa consulta que o omita vira
+		 * `false`, que é o lado seguro de errar.
+		 */
+		isAdmin: Boolean(this.email && adminEmails.includes(this.email)),
 		emailVerified: this.isEmailVerified(),
 		emailVerifiedAt: this.emailVerifiedAt ?? null,
 	};

@@ -140,6 +140,18 @@ const routes = [
 		// Sem botão de criar na barra inferior: ver `showFab` em GaTabBar.vue.
 		meta: { hideFab: true },
 	},
+	{
+		/**
+		 * Painel do dono. `meta.admin` faz o guard desviar quem não é — mas quem
+		 * MANDA é o servidor: `GET /admin/overview` responde 404 para quem não
+		 * está em `ADMIN_EMAILS`. O guard aqui é conveniência, para a tela não
+		 * abrir e mostrar um erro; a segurança nunca mora no router.
+		 */
+		path: "/admin",
+		name: "admin",
+		component: () => import("../views/Admin.vue"),
+		meta: { admin: true, hideFab: true },
+	},
 	// Antes, uma URL inexistente renderizava uma página em branco sem aviso.
 	// Precisa ser a ÚLTIMA rota: ela casa com qualquer caminho.
 	{
@@ -188,7 +200,7 @@ const router = createRouter({
  * `meta.public`. Assim, uma rota nova nasce protegida, e não o contrário.
  */
 router.beforeEach(async (to) => {
-	const { isAuthenticated, initialized, restoreSession } = useAuth();
+	const { isAuthenticated, initialized, restoreSession, user } = useAuth();
 
 	// Na primeira navegação, revalida o token guardado no localStorage.
 	if (!initialized.value) {
@@ -206,6 +218,17 @@ router.beforeEach(async (to) => {
 	if (!isAuthenticated.value) {
 		// Guarda o destino para retomar depois do login.
 		return { path: "/login", query: to.fullPath !== "/" ? { redirect: to.fullPath } : {} };
+	}
+
+	/**
+	 * Painel do dono: quem não é administrador é mandado ao dashboard.
+	 *
+	 * Desvia em vez de mostrar "acesso negado" pelo mesmo motivo do 404 no
+	 * servidor (ver middlewares/requireAdmin.js): uma tela de negativa confirma
+	 * que a rota existe e que guarda algo.
+	 */
+	if (to.meta.admin && !user.value?.isAdmin) {
+		return { path: "/dashboard" };
 	}
 
 	return true;

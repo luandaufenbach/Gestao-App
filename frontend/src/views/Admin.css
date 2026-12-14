@@ -1,0 +1,217 @@
+/*
+ * Folha do painel do dono. Fora do `.vue` pelo mesmo motivo do Account.css:
+ * tamanho. Continua `scoped` — quem importa é `<style scoped src>`, que o
+ * compilador de SFC trata como se estivesse inline.
+ */
+
+.adm {
+	display: flex;
+	flex-direction: column;
+	gap: var(--space-6);
+	/* Largura do conteúdo da casca: aqui há tabela e números, não texto corrido. */
+	max-width: var(--content-max);
+	margin: 0 auto;
+}
+
+.adm__head {
+	display: flex;
+	flex-direction: column;
+	gap: var(--space-1);
+}
+.adm__title {
+	font: var(--type-page-title);
+	letter-spacing: var(--ls-heading);
+}
+.adm__subtitle {
+	font: var(--type-small);
+	color: var(--text-secondary);
+}
+.adm__loading {
+	font: var(--type-small);
+	color: var(--text-tertiary);
+}
+.adm__noteActions {
+	display: block;
+	margin-top: var(--space-3);
+}
+
+/* ── Os quatro números ─────────────────────────────────────────────────── */
+/*
+ * `auto-fit` com mínimo de 150px: no celular cabem duas colunas, no desktop as
+ * quatro. Sem media query — o número de colunas é consequência do espaço, não
+ * de um breakpoint que alguém precisa manter em dia.
+ */
+.adm__stats {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+	gap: var(--space-3);
+}
+
+.adm__stat {
+	display: flex;
+	flex-direction: column;
+	gap: var(--space-1);
+	padding: var(--card-pad-sm);
+	border: 1px solid var(--border-subtle);
+	border-radius: var(--radius-card);
+	background: var(--surface-card);
+	box-shadow: var(--shadow-xs);
+}
+/* O único destaque da tela é o dinheiro que entra. */
+.adm__stat--accent {
+	border-color: var(--brand-primary-soft-strong);
+	background: var(--brand-primary-soft);
+}
+
+.adm__statLabel {
+	font: var(--type-label);
+	letter-spacing: var(--ls-label);
+	text-transform: uppercase;
+	color: var(--text-tertiary);
+}
+.adm__statValue {
+	font: var(--type-stat);
+	letter-spacing: var(--ls-title);
+	color: var(--text-primary);
+	/* Tabular para os números não dançarem quando o valor muda. */
+	font-variant-numeric: tabular-nums;
+}
+.adm__stat--accent .adm__statValue {
+	color: var(--text-brand);
+}
+.adm__statFoot {
+	font: var(--type-caption);
+	color: var(--text-secondary);
+}
+
+/* ── Cards ─────────────────────────────────────────────────────────────── */
+.adm__grid {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+	gap: var(--space-3);
+}
+
+.adm__card {
+	display: flex;
+	flex-direction: column;
+	gap: var(--space-3);
+	padding: var(--card-pad);
+	border: 1px solid var(--border-subtle);
+	border-radius: var(--radius-card);
+	background: var(--surface-card);
+	box-shadow: var(--shadow-xs);
+}
+.adm__cardHead {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: var(--space-3);
+}
+.adm__label {
+	font: var(--type-label);
+	letter-spacing: var(--ls-label);
+	text-transform: uppercase;
+	color: var(--text-tertiary);
+}
+.adm__labelIcon {
+	display: inline-flex;
+	color: var(--text-tertiary);
+}
+.adm__empty {
+	font: var(--type-small);
+	color: var(--text-secondary);
+}
+
+/* ── Distribuições ─────────────────────────────────────────────────────── */
+.adm__list {
+	display: flex;
+	flex-direction: column;
+	gap: var(--space-2);
+	margin: 0;
+}
+.adm__listRow {
+	display: flex;
+	align-items: baseline;
+	justify-content: space-between;
+	gap: var(--space-3);
+	font: var(--type-body);
+}
+.adm__listRow dt {
+	color: var(--text-secondary);
+}
+.adm__listRow dd {
+	margin: 0;
+	font-weight: var(--fw-semibold);
+	font-variant-numeric: tabular-nums;
+	color: var(--text-primary);
+}
+
+.adm__vencendo {
+	display: flex;
+	flex-direction: column;
+	gap: var(--space-1);
+	margin: 0;
+	padding-left: var(--space-4);
+}
+
+/* ── Assinantes ────────────────────────────────────────────────────────── */
+.adm__pessoas {
+	display: flex;
+	flex-direction: column;
+	gap: var(--space-2);
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+/*
+ * Empilhado no celular, em linha a partir de 640px. Não vira `<table>` de
+ * propósito: com cinco campos curtos, a tabela obriga a rolar na horizontal
+ * justamente no aparelho em que este painel mais é aberto.
+ */
+.adm__pessoa {
+	display: flex;
+	flex-direction: column;
+	gap: var(--space-0-5);
+	padding: var(--space-3);
+	border: 1px solid var(--border-subtle);
+	border-radius: var(--radius-md);
+	background: var(--surface-sunken);
+}
+.adm__pessoaNome {
+	font: var(--type-body-strong);
+	color: var(--text-primary);
+}
+.adm__pessoaEmail {
+	font: var(--type-caption);
+	color: var(--text-secondary);
+	/* E-mail longo quebra em vez de empurrar o card. */
+	overflow-wrap: anywhere;
+}
+.adm__pessoaPlano,
+.adm__pessoaData {
+	font: var(--type-caption);
+	color: var(--text-secondary);
+}
+.adm__pessoaStatus {
+	font: var(--type-micro);
+	letter-spacing: var(--ls-label);
+	text-transform: uppercase;
+	color: var(--text-tertiary);
+}
+/* Só os dois estados que pedem ação ganham cor. O resto é silêncio. */
+.adm__pessoaStatus[data-status="past_due"] {
+	color: var(--feedback-danger);
+}
+.adm__pessoaStatus[data-status="canceled"] {
+	color: var(--feedback-warning);
+}
+
+@media (min-width: 640px) {
+	.adm__pessoa {
+		display: grid;
+		grid-template-columns: 1.2fr 1.6fr 0.8fr 1fr 0.9fr;
+		align-items: center;
+		gap: var(--space-3);
+	}
+}
