@@ -249,34 +249,65 @@ export function trackEvent(name, properties = {}) {
 }
 
 /**
- * Dispara `name` uma vez, quando a pessoa passa da metade do documento.
+ * Dispara `secao_vista` uma vez por seção que sobe até a tela, com o nome que
+ * a própria seção declara no atributo `data-secao`. Seção sem o atributo é
+ * ignorada: medir é escolha da página, não consequência de existir uma tag.
  *
- * Mora aqui, e não na página, porque é mecanismo e não conteúdo: a página só
- * declara que quer o marco. Devolve a função que desfaz o listener, e quem
- * chama é responsável por ela — numa SPA a landing desmonta a cada navegação,
- * e sem isso cada visita deixaria um listener preso ao `window`.
+ * Mora aqui, e não na página, porque é mecanismo e não conteúdo. Devolve a
+ * função que desliga o observador, e quem chama é responsável por ela — numa
+ * SPA a landing desmonta a cada navegação, e sem isso cada visita deixaria um
+ * observador vivo preso ao documento anterior.
  *
- * Quem não rola não dispara, e essa é a resposta certa: não rolou.
+ * Quem não rola dispara só a primeira, e essa é a resposta certa: viu só ela.
  *
- * `passive` porque este listener não cancela nada. Sem a marca, o navegador
- * precisa esperar o retorno dele antes de desenhar cada quadro da rolagem.
+ * ── Por que vai junto a `ordem` ──────────────────────────────────────────
+ *
+ * "Até onde leu" é `max(ordem)` por pessoa, e `max()` sobre o NOME não dá
+ * ordem de página — alfabeticamente `preco` vem antes de `privacidade`. A
+ * ordem também torna a medida imune ao caso abaixo: num flick de celular o
+ * observador perde entrada, e uma seção do meio pode não disparar. Pelo
+ * máximo isso não importa, porque ter visto a 6ª já prova que passou da 5ª.
+ *
+ * ── Por que `rootMargin`, e não um `threshold` alto ──────────────────────
+ *
+ * Uma seção mais alta que a tela NUNCA fica 50% visível, então `threshold:
+ * 0.5` deixaria de disparar justamente nas seções longas — que são as que
+ * interessam, porque são onde a pessoa desiste. Encurtar a base da tela em
+ * 25% resolve pelo outro lado: a seção conta como vista quando entra nos três
+ * quartos de cima, seja ela do tamanho que for.
  */
-export function observarMetadeDaPagina(name) {
-	let disparado = false;
+export function observarSecoes(seletor) {
+	const ordens = new Map();
 
-	function aoRolar() {
-		if (disparado) return;
+	const observador = new IntersectionObserver(
+		(entradas) => {
+			for (const entrada of entradas) {
+				if (!entrada.isIntersecting) continue;
 
-		const metade = document.documentElement.scrollHeight / 2;
-		if (window.scrollY + window.innerHeight < metade) return;
+				// Desinscreve ANTES de disparar. Uma seção alta volta a aparecer
+				// em várias entradas na mesma rolagem, e sem isto a mesma seção
+				// sairia repetida na mesma visita — o que estragaria a contagem
+				// por seção, que é o único motivo deste evento existir.
+				observador.unobserve(entrada.target);
+				trackEvent("secao_vista", {
+					secao: entrada.target.dataset.secao,
+					ordem: ordens.get(entrada.target),
+				});
+			}
+		},
+		{ rootMargin: "0px 0px -25% 0px" }
+	);
 
-		disparado = true;
-		trackEvent(name);
-		window.removeEventListener("scroll", aoRolar);
+	for (const secao of document.querySelectorAll(seletor)) {
+		if (!secao.dataset.secao) continue;
+
+		// 1 e não 0: a ordem aparece em gráfico, e "seção 0" não quer dizer nada
+		// para quem lê o painel.
+		ordens.set(secao, ordens.size + 1);
+		observador.observe(secao);
 	}
 
-	window.addEventListener("scroll", aoRolar, { passive: true });
-	return () => window.removeEventListener("scroll", aoRolar);
+	return () => observador.disconnect();
 }
 
 /**

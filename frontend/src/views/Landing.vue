@@ -4,7 +4,7 @@
 
     <main>
       <!-- ── Herói ───────────────────────────────────────────────── -->
-      <section class="lp__secao lp__heroi">
+      <section class="lp__secao lp__heroi" data-secao="heroi">
         <div class="lp__container lp__heroiCorpo">
           <h1 class="lp__h1">
             Você sabe quanto ganha.
@@ -31,7 +31,7 @@
       </section>
 
       <!-- ── Prova visual ────────────────────────────────────────── -->
-      <section class="lp__secao lp__secao--clara">
+      <section class="lp__secao lp__secao--clara" data-secao="sem-planilha">
         <div class="lp__container">
           <h2 class="lp__h2">
             Tudo num lugar só.
@@ -47,7 +47,7 @@
       </section>
 
       <!-- ── Confiança: o que ele NÃO faz ────────────────────────── -->
-      <section class="lp__secao">
+      <section class="lp__secao" data-secao="privacidade">
         <div class="lp__container lp__estreito">
           <h2 class="lp__h2">
             Ele não pede a senha do seu banco.
@@ -71,7 +71,7 @@
       </section>
 
       <!-- ── Capacidades ─────────────────────────────────────────── -->
-      <section class="lp__secao lp__secao--clara">
+      <section class="lp__secao lp__secao--clara" data-secao="quatro-coisas">
         <div class="lp__container">
           <h2 class="lp__h2">
             Quatro coisas, bem feitas.
@@ -98,7 +98,7 @@
       </section>
 
       <!-- ── O detalhe da fatura ─────────────────────────────────── -->
-      <section class="lp__secao">
+      <section class="lp__secao" data-secao="fatura">
         <div class="lp__container lp__duas">
           <div>
             <h2 class="lp__h2 lp__h2--esquerda">
@@ -145,7 +145,7 @@
       </section>
 
       <!-- ── Preço ───────────────────────────────────────────────── -->
-      <section id="precos" class="lp__secao lp__secao--marca">
+      <section id="precos" class="lp__secao lp__secao--marca" data-secao="preco">
         <div class="lp__container">
           <h2 class="lp__h2 lp__h2--inverso">
             O essencial é grátis.
@@ -211,7 +211,7 @@
               chapado. Branco a 16% sobre azul também seria pouco contraste
               para o botão mais importante da página.
             -->
-            <BotaoCriarConta posicao="privacidade" variante="secondary" />
+            <BotaoCriarConta posicao="preco" variante="secondary" />
           </div>
 
           <p class="lp__risco lp__risco--inverso">{{ RISCO }}</p>
@@ -219,7 +219,7 @@
       </section>
 
       <!-- ── Dúvidas ─────────────────────────────────────────────── -->
-      <section class="lp__secao lp__secao--clara">
+      <section class="lp__secao lp__secao--clara" data-secao="duvidas">
         <div class="lp__container lp__estreito">
           <h2 class="lp__h2">
             O que costumam perguntar
@@ -246,7 +246,7 @@
       </section>
 
       <!-- ── Fechamento ──────────────────────────────────────────── -->
-      <section class="lp__secao lp__fechamento">
+      <section class="lp__secao lp__fechamento" data-secao="fechamento">
         <div class="lp__container lp__estreito">
           <h2 class="lp__h2">
             Você leu até aqui.
@@ -298,7 +298,7 @@
  */
 import { onMounted, onUnmounted } from "vue";
 import GaIcon from "@/design-system/components/GaIcon.vue";
-import { observarMetadeDaPagina } from "@/services/analytics";
+import { observarSecoes } from "@/services/analytics";
 import { useFormatters } from "@/services/useFormatters";
 import BotaoCriarConta from "../components/landing/BotaoCriarConta.vue";
 import PainelDemo from "../components/landing/PainelDemo.vue";
@@ -321,17 +321,21 @@ import {
 const { formatCurrency } = useFormatters();
 
 /**
- * `rolou_metade`: o único sinal de que alguém leu a página.
+ * `secao_vista`: até onde a pessoa leu, seção a seção.
  *
  * Entre o `$pageview` e o `cadastro_concluido` não existia evento nenhum. A
  * primeira campanha paga trouxe 27 pessoas e zero cadastros, e não havia como
  * separar "ninguém se interessou" de "ninguém chegou a ver a oferta" — que
  * pedem conserto em lugares opostos da página.
+ *
+ * Um marco único na metade do documento dizia só "leu ou não leu". A seção
+ * mais funda vista sai de um `max()` sobre este evento, e aí a pergunta vira
+ * ONDE parou — que é o que aponta qual pedaço reescrever.
  */
 let pararDeObservar;
 
 onMounted(() => {
-  pararDeObservar = observarMetadeDaPagina("rolou_metade");
+  pararDeObservar = observarSecoes(".lp__secao");
 });
 
 onUnmounted(() => pararDeObservar?.());
