@@ -49,7 +49,7 @@ Thumbs.db
 
 # Diretório do Claude Code.
 #
-# Ignorado por padrão, com três exceções versionadas de propósito: são o
+# Ignorado por padrão, com quatro exceções versionadas de propósito: são o
 # contexto do projeto, e sem elas quem clona em outra máquina perde a
 # linguagem visual e as regras de cada frente de trabalho.
 #
@@ -58,6 +58,8 @@ Thumbs.db
 #   agents/                  o que cada agente sabe sobre centavos, UTC e ciclo
 #                            de fatura
 #   launch.json              como subir o dev server
+#   instagram/               a voz da marca que as skills ig-* leem, e de
+#                            onde elas vieram
 #
 # Fora: `worktrees/` (são checkouts do próprio git) e `settings.local.json`
 # (permissões desta máquina, não do projeto).
@@ -68,6 +70,7 @@ Thumbs.db
 !.claude/agents/
 !.claude/skills/
 !.claude/launch.json
+!.claude/instagram/
 
 # Pacote do design system exportado do Claude Design: 116 MB, nao versionado.
 # A copia consumida vive em frontend/src/design-system/ e em .claude/skills/.
