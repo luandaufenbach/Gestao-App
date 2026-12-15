@@ -180,6 +180,7 @@ vira conversão ou desistência.
 | 2.3 | Paywall por middleware | Recurso pago recusa com 402 e mensagem clara; recurso grátis continua aberto | **feito** — falta só ligar `PAYWALL_ENABLED` |
 | 2.4 | Cortesia a quem é anterior ao paywall | Quem já usava não perde acesso de um dia para o outro, e sabe até quando | **feito**, e **não será usado** — ver a nota ao fim desta fase |
 | 2.5 | Momento de conversão | O convite ao Pro aparece quando o histórico torna o recurso útil, não antes | `frontend-vue` |
+| 2.6 | Táticas de preço na tela de planos | Âncora, isca, preço quebrado e diluição aplicados; selo no anual sem afirmar popularidade | `frontend-vue` — ver a seção ao fim desta fase |
 
 No Brasil, Pix é obrigatório. Asaas e Mercado Pago atendem; cartão recorrente sozinho
 reduz muito a conversão.
@@ -224,6 +225,87 @@ relatórios de 3 a 12 meses e as faturas de ciclos futuros. Continua com tudo da
 O risco assumido: tirar recurso de quem já usava, sem transição, gera cancelamento e
 reclamação. Está escrito aqui para que a cortesia desligada seja lida como escolha, e
 não como esquecimento a ser "consertado".
+
+---
+
+### Táticas de preço — valores do projeto, decidido em 14/12/2026
+
+Sete táticas conhecidas de precificação, registradas aqui para serem aplicadas
+conforme a oportunidade aparecer — não de uma vez, e não todas. Cinco entram
+como estão. Três entram mudadas, e o motivo de cada mudança está escrito junto,
+porque decisão sem motivo volta a ser discutida daqui a três meses.
+
+**Antes de tudo, a ordem.** Todas estas táticas agem sobre quem CHEGA na tela de
+planos. Em 14/12/2026, da primeira campanha paga, 27 pessoas visitaram o site e
+**nenhuma** abriu os planos. Mexer no preço antes de alguém ver o preço é
+otimizar uma tela vazia. Isto é 2.6, depois que o funil entregar gente no
+paywall — não antes.
+
+| # | Tática | Onde cai no gestaoApp |
+| - | ------ | --------------------- |
+| a | Âncora de preço | O tier caro da Fase 5 entra em cima, e os R$ 24,90 passam a ser lidos como o barato |
+| b | Plano isca | O mensal já é a isca do anual: 12 × R$ 24,90 = R$ 298,80 contra R$ 179. Falta mostrar a conta |
+| c | Preço quebrado | R$ 179 → R$ 177 lê como "cento e setenta". O mensal já é quebrado |
+| d | Preço diluído | R$ 179/ano = R$ 14,92/mês = **R$ 0,49 por dia**, ao lado do total, nunca no lugar dele |
+| e | Selo no plano de maior margem | No anual: à vista, sem churn mensal e com menos taxa de gateway |
+| f | Teste grátis com cartão | Possível, com ressalvas abaixo |
+| g | Taxas que aparecem no caminho | **Não entra** |
+
+#### (e) O selo vai no anual — mas não escrito "Mais popular"
+
+Destacar o plano de maior margem é prática normal e fica. O que não fica é a
+palavra.
+
+"Mais popular" é afirmação de fato sobre o que outros compradores fizeram. Se o
+anual não for o mais vendido, é informação falsa sobre o produto — publicidade
+enganosa pelo artigo 37 do CDC, e a frase está num site público, versionado,
+fácil de conferir contra o próprio banco.
+
+"Recomendado" e "Melhor custo-benefício" são opinião do vendedor, fazem o mesmo
+serviço visual e não afirmam nada verificável. O selo chama a mesma atenção e
+não dá a ninguém um print para reclamar. **Custo comercial da troca: zero.**
+
+Se um dia o anual virar de fato o mais vendido, "Mais popular" passa a ser
+verdade e pode ser usado. Aí é só uma consulta.
+
+#### (f) Teste com cartão: a mecânica fica, a aposta no esquecimento não
+
+Pedir cartão para liberar 7 dias é padrão de mercado e filtra curioso — fica
+disponível como opção.
+
+O que não entra no projeto é desenhar o cancelamento para falhar: esconder o
+botão, exigir contato humano, não avisar antes da cobrança. No Brasil cancelar
+precisa ser tão fácil quanto assinar, e esta regra já está do nosso lado no
+2.2b, que cancela a recorrência no provedor antes de apagar qualquer coisa.
+Um aviso por e-mail no sexto dia é o que separa "7 dias grátis" de armadilha.
+
+**Ressalva de sequência, e esta é a que importa agora:** hoje a bio, a landing e
+as oito legendas prometem "teste grátis, **sem cartão**". E o problema atual do
+funil é zero cadastro em 27 visitas — ou seja, o topo. Exigir cartão agora
+estreita ainda mais o topo e obriga a reescrever a promessa em todo lugar. Só
+faz sentido quando o problema for qualidade do cadastro, e não falta dele.
+
+#### (g) Taxa que aparece no caminho — não entra, e não é só por regra
+
+Duas razões, e a segunda sozinha já resolve.
+
+Primeira: assinatura plana não tem taxa para revelar. Não há entrega, serviço
+nem embalagem. Inventar uma linha no checkout para depois "absorvê-la" seria
+criar o problema para vender a solução.
+
+Segunda: preço que cresce enquanto a pessoa avança é exatamente o que o artigo
+31 do CDC proíbe — preço total, à vista, antes da decisão. É o tipo de coisa que
+rende processo em app de delivery, e lá existe uma taxa real para justificar.
+
+A prima legítima disso fica disponível: **adicional opcional**, com preço na
+mesma tela do plano, somado na frente da pessoa. Isso é venda, não surpresa.
+
+#### Risco assumido
+
+Âncora, isca, preço quebrado e diluição movem a escolha de quem já decidiu
+comprar. Nenhuma delas faz alguém querer o produto. Se a tela de planos continuar
+recebendo zero visita, as sete juntas valem zero — e o trabalho que move o número
+hoje está na Fase 0 e no 2.5, não aqui.
 
 ---
 
