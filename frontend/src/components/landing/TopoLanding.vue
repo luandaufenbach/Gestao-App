@@ -12,9 +12,7 @@
         -->
         <a href="#precos" class="lp__topoLink">Preços</a>
         <RouterLink to="/login" class="ga-btn ga-btn--ghost ga-btn--sm">Entrar</RouterLink>
-        <RouterLink :to="CRIAR_CONTA" class="ga-btn ga-btn--primary ga-btn--sm">
-          Criar conta grátis
-        </RouterLink>
+        <BotaoCriarConta posicao="topo" tamanho="sm" />
       </nav>
     </div>
   </header>
@@ -28,7 +26,7 @@
  * argumenta nada, só dá saída para entrar e para o preço. O que a página diz
  * está nas seções; o que ela oferece de navegação está aqui e no rodapé.
  */
-import { CRIAR_CONTA } from "./conteudo";
+import BotaoCriarConta from "./BotaoCriarConta.vue";
 </script>
 
 <style scoped>
