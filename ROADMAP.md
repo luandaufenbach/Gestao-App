@@ -135,6 +135,84 @@ foi roubado é deslogado a cada sete dias. Acesso curto com renovação resolve 
 dois lados, e é pré-requisito para cobrar — a partir do 2.x existe dado de
 pagamento atrás dessa sessão.
 
+### Primeiro teste pago — como ler, decidido em 14/12/2026
+
+A campanha de lançamento (Instagram/Feed, Post 08 impulsionado) termina em
+**20/12/2026**. Esta seção existe para que a leitura do resultado não dependa
+de ninguém lembrar do que foi combinado.
+
+**O que o 0.5 não cobria.** Entre o `$pageview` e o `cadastro_concluido` não
+havia evento nenhum. Com 27 visitas pagas e zero cadastros, não dava para
+separar "ninguém se interessou" de "ninguém chegou a ver a oferta" — que pedem
+conserto em lugares opostos da página. Daí os três eventos abaixo.
+
+| evento | propriedades | o que responde |
+| ------ | ------------ | -------------- |
+| `secao_vista` | `secao`, `ordem` | até onde leu |
+| `cta_clicado` | `posicao` | quis, e de que altura |
+| `calculadora_usada` | nenhuma | mexeu na projeção |
+
+**O mapa da landing**, na ordem em que `ordem` numera:
+
+| 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 |
+| - | - | - | - | - | - | - | - |
+| `heroi` | `sem-planilha` | `privacidade` | `quatro-coisas` | `fatura` | `preco` | `duvidas` | `fechamento` |
+
+Os quatro CTA ficam em `topo` e `hero` (seção 1), `preco` (seção 6) e `final`
+(seção 8). A calculadora mora no herói, então `calculadora_usada` mede
+engajamento de primeira tela, não profundidade.
+
+**Leia por `max(ordem)` por pessoa, nunca por contagem de cada seção.** Num
+flick de celular o `IntersectionObserver` perde entrada e uma seção do meio
+pode não disparar; pelo máximo isso não importa, porque ter visto a 6ª prova
+que passou da 5ª. Contagem por seção subestima as do meio.
+
+**A amostra.** Sobraram R$ 118,68 de R$ 150, a R$ 0,85 por visita: **~140
+visitas** até 20/12. Os eventos só contam a partir de 15/12 — as 37
+visualizações anteriores não têm mapa.
+
+**As linhas**, contra essas ~140 visitas:
+
+| | `cta_clicado` | `secao_vista` | `calculadora_usada` |
+| --- | --- | --- | --- |
+| não acontece | ≤ 2 | ≤ 2 | ≤ 2 |
+| acontece | ≥ 14 | ≥ 14 | ≥ 14 |
+
+O piso de 2 é derivado: com 140 visitas, observar 2 ou menos tem ~2,5% de
+chance se a taxa real fosse 5%. O corte de 14 (10%) é proposta, não referência
+de mercado — não existe base histórica destes eventos para derivar melhor.
+
+**O que cada combinação decide:**
+
+| leu | clicou | está quebrado | mexer em |
+| --- | ------ | ------------- | -------- |
+| ≤ 2 | ≤ 2 | ninguém viu a oferta | anúncio: criativo, promessa, público |
+| ≥ 14 | ≤ 2 | leram e não quiseram | a oferta e o texto |
+| ≥ 14 | ≥ 14 | travaram no cadastro | o formulário de criar conta |
+| ≤ 2 | ≥ 14 | converteram sem ler | nada — a página é longa demais |
+
+A última linha não é absurda: o CTA do herói fica acima da dobra, e a página
+tem 8,8 telas num aparelho de 375×812.
+
+**Nenhuma linha decide sobre cadastro, e isso é deliberado.** A base real é 1
+cadastro — o outro que aparecia no histórico foi um teste em `localhost`, hoje
+excluído pelo filtro de contas de teste do PostHog. Com essa base, 140 visitas
+não separam um funil que funciona de um quebrado: seriam precisas ~230, mais
+do que o orçamento. A pergunta que o teste responde não é "continuar?", é
+"qual dos quatro consertar primeiro?".
+
+**Duas correções de medição que valem para sempre:**
+
+- Tráfego de `localhost` entrava no funil de produção. O filtro de contas de
+  teste agora exclui, com expressão à prova de nulo — evento de backend não
+  tem `$host`, e um filtro ingênuo derrubaria o `assinatura_paga` em silêncio.
+- A Meta renderiza o destino do anúncio a partir dos data centers dela
+  (Luleå, Clonee, Forest City, Prineville), com UA de navegador real e a UTM
+  da campanha. São ~13% da contagem paga. Desconte antes de ler.
+
+**Não mexer na campanha até 20/12.** Alterar criativo, público ou orçamento no
+meio invalida a contagem.
+
 ---
 
 ## Fase 1 — Valor visível antes do paywall
