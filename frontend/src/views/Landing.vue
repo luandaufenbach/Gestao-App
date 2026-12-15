@@ -20,9 +20,7 @@
           <ProjecaoInterativa />
 
           <div class="lp__acoes">
-            <RouterLink :to="CRIAR_CONTA" class="ga-btn ga-btn--primary ga-btn--lg">
-              Criar conta grátis
-            </RouterLink>
+            <BotaoCriarConta posicao="hero" />
             <RouterLink to="/login" class="ga-btn ga-btn--secondary ga-btn--lg">
               Já tenho conta
             </RouterLink>
@@ -213,9 +211,7 @@
               chapado. Branco a 16% sobre azul também seria pouco contraste
               para o botão mais importante da página.
             -->
-            <RouterLink :to="CRIAR_CONTA" class="ga-btn ga-btn--secondary ga-btn--lg">
-              Criar conta grátis
-            </RouterLink>
+            <BotaoCriarConta posicao="privacidade" variante="secondary" />
           </div>
 
           <p class="lp__risco lp__risco--inverso">{{ RISCO }}</p>
@@ -263,9 +259,7 @@
           </p>
 
           <div class="lp__acoes lp__acoes--centro">
-            <RouterLink :to="CRIAR_CONTA" class="ga-btn ga-btn--primary ga-btn--lg">
-              Criar conta grátis
-            </RouterLink>
+            <BotaoCriarConta posicao="final" />
           </div>
 
           <p class="lp__risco">{{ RISCO }}</p>
@@ -302,15 +296,17 @@
  * se promete sobre preço e exclusão de dados é o que os termos de uso já
  * garantem — se um mudar, o outro tem que mudar junto.
  */
+import { onMounted, onUnmounted } from "vue";
 import GaIcon from "@/design-system/components/GaIcon.vue";
+import { observarMetadeDaPagina } from "@/services/analytics";
 import { useFormatters } from "@/services/useFormatters";
+import BotaoCriarConta from "../components/landing/BotaoCriarConta.vue";
 import PainelDemo from "../components/landing/PainelDemo.vue";
 import ProjecaoInterativa from "../components/landing/ProjecaoInterativa.vue";
 import RodapeLanding from "../components/landing/RodapeLanding.vue";
 import TopoLanding from "../components/landing/TopoLanding.vue";
 import {
   CAPACIDADES,
-  CRIAR_CONTA,
   DUVIDAS,
   NAO_FAZ,
   PLANO_GRATIS,
@@ -323,6 +319,22 @@ import {
 } from "../components/landing/conteudo";
 
 const { formatCurrency } = useFormatters();
+
+/**
+ * `rolou_metade`: o único sinal de que alguém leu a página.
+ *
+ * Entre o `$pageview` e o `cadastro_concluido` não existia evento nenhum. A
+ * primeira campanha paga trouxe 27 pessoas e zero cadastros, e não havia como
+ * separar "ninguém se interessou" de "ninguém chegou a ver a oferta" — que
+ * pedem conserto em lugares opostos da página.
+ */
+let pararDeObservar;
+
+onMounted(() => {
+  pararDeObservar = observarMetadeDaPagina("rolou_metade");
+});
+
+onUnmounted(() => pararDeObservar?.());
 </script>
 
 <style scoped src="./Landing.css"></style>

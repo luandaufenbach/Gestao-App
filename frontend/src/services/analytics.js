@@ -249,6 +249,37 @@ export function trackEvent(name, properties = {}) {
 }
 
 /**
+ * Dispara `name` uma vez, quando a pessoa passa da metade do documento.
+ *
+ * Mora aqui, e não na página, porque é mecanismo e não conteúdo: a página só
+ * declara que quer o marco. Devolve a função que desfaz o listener, e quem
+ * chama é responsável por ela — numa SPA a landing desmonta a cada navegação,
+ * e sem isso cada visita deixaria um listener preso ao `window`.
+ *
+ * Quem não rola não dispara, e essa é a resposta certa: não rolou.
+ *
+ * `passive` porque este listener não cancela nada. Sem a marca, o navegador
+ * precisa esperar o retorno dele antes de desenhar cada quadro da rolagem.
+ */
+export function observarMetadeDaPagina(name) {
+	let disparado = false;
+
+	function aoRolar() {
+		if (disparado) return;
+
+		const metade = document.documentElement.scrollHeight / 2;
+		if (window.scrollY + window.innerHeight < metade) return;
+
+		disparado = true;
+		trackEvent(name);
+		window.removeEventListener("scroll", aoRolar);
+	}
+
+	window.addEventListener("scroll", aoRolar, { passive: true });
+	return () => window.removeEventListener("scroll", aoRolar);
+}
+
+/**
  * Liga os eventos a uma pessoa pelo id interno da conta.
  *
  * O id e nada mais: e-mail e nome ficam no nosso banco. Sem isto o funil não

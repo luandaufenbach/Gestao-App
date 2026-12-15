@@ -1,6 +1,10 @@
 <template>
   <div class="play">
-    <p class="play__frase">
+    <!--
+      O `@input` fica no parágrafo, e não nos quatro campos: `input` borbulha,
+      então um listener só cobre renda, gasto, parcelado e número de parcelas.
+    -->
+    <p class="play__frase" @input="registrarUso">
       Eu ganho
       <span class="play__campo">
         <span class="play__prefixo">R$</span>
@@ -115,9 +119,33 @@
  * e um número errado aqui é pior do que no app — é a primeira impressão.
  */
 import { computed, ref } from "vue";
+import { trackEvent } from "@/services/analytics";
 import { useFormatters } from "@/services/useFormatters";
 
 const { formatCurrency } = useFormatters();
+
+/**
+ * `calculadora_usada`: uma vez por visita, na primeira tecla.
+ *
+ * Esta conta é a única coisa da página com que dá para interagir, e até agora
+ * ela não contava nada. No funil, quem digitava o próprio salário e via a
+ * diferença aparecer era idêntico a quem fechou a aba na primeira dobra.
+ *
+ * ── Sem propriedade nenhuma, e isso é requisito ──────────────────────────
+ *
+ * Os campos são renda, gasto e dívida parcelada de uma pessoa real. A regra do
+ * analytics já diz que evento não carrega valor nem descrição; aqui ela pesa
+ * mais do que no resto do app, porque quem digita isto nem conta tem — não
+ * aceitou termo nenhum e não há nada prometido de volta. A pergunta que
+ * interessa é binária: mexeu ou não mexeu.
+ */
+let usoRegistrado = false;
+
+function registrarUso() {
+  if (usoRegistrado) return;
+  usoRegistrado = true;
+  trackEvent("calculadora_usada");
+}
 
 /**
  * Valores iniciais: uma renda mediana brasileira e um parcelamento comum.
