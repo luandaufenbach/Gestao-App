@@ -17,8 +17,11 @@
             <strong>Sem conectar ao seu banco.</strong>
           </p>
 
-          <ProjecaoInterativa />
-
+          <!--
+            O botão vem antes da projeção: com ela na frente ele nascia no pixel
+            838 num 375×812, cuja dobra é 812 — nascia fora da tela. Mexeu na
+            ordem? Meça: o botão tem que caber inteiro acima de 812px.
+          -->
           <div class="lp__acoes">
             <BotaoCriarConta posicao="hero" />
             <RouterLink to="/login" class="ga-btn ga-btn--secondary ga-btn--lg">
@@ -27,6 +30,8 @@
           </div>
 
           <p class="lp__risco">{{ RISCO }}</p>
+
+          <ProjecaoInterativa />
         </div>
       </section>
 
