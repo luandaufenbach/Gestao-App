@@ -4,7 +4,7 @@
     :class="`ga-btn ga-btn--${variante} ga-btn--${tamanho}`"
     @click="trackEvent('cta_clicado', { posicao })"
   >
-    Criar conta grátis
+    {{ texto }}
   </RouterLink>
 </template>
 
@@ -32,5 +32,13 @@ defineProps({
   variante: { type: String, default: "primary" },
   /** `sm` na barra do topo, `lg` no corpo da página. */
   tamanho: { type: String, default: "lg" },
+  /**
+   * O rótulo. Só a projeção troca: lá o botão aparece DEPOIS de a pessoa ter
+   * feito a conta, e "criar conta grátis" ignoraria o que ela acabou de ver.
+   *
+   * O texto não pode prometer guardar a projeção — nada é salvo, o clique vai
+   * para o cadastro e os quatro números se perdem no caminho.
+   */
+  texto: { type: String, default: "Criar conta grátis" },
 });
 </script>
