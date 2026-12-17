@@ -6,58 +6,27 @@
     -->
     <p class="play__frase" @input="registrarUso">
       Eu ganho
-      <span class="play__campo">
-        <span class="play__prefixo">R$</span>
-        <input
-          v-model.number="renda"
-          class="play__input"
-          type="number"
-          min="0"
-          step="100"
-          inputmode="numeric"
-          aria-label="Quanto você ganha por mês, em reais"
-        />
-      </span>
+      <CampoNumero v-model="renda" prefixo="R$" exemplo="4200" rotulo="Quanto você ganha por mês" />
       por mês, gasto
-      <span class="play__campo">
-        <span class="play__prefixo">R$</span>
-        <input
-          v-model.number="gasto"
-          class="play__input"
-          type="number"
-          min="0"
-          step="100"
-          inputmode="numeric"
-          aria-label="Quanto você gasta por mês, em reais"
-        />
-      </span>
+      <CampoNumero v-model="gasto" prefixo="R$" exemplo="2800" rotulo="Quanto você gasta por mês" />
       e tenho
-      <span class="play__campo">
-        <span class="play__prefixo">R$</span>
-        <input
-          v-model.number="parcelado"
-          class="play__input"
-          type="number"
-          min="0"
-          step="100"
-          inputmode="numeric"
-          aria-label="Quanto você tem parcelado no cartão, em reais"
-        />
-      </span>
+      <CampoNumero
+        v-model="parcelado"
+        prefixo="R$"
+        exemplo="2800"
+        rotulo="Quanto você tem parcelado no cartão"
+      />
       parcelado em
-      <span class="play__campo play__campo--curto">
-        <input
-          v-model.number="parcelas"
-          class="play__input play__input--curto"
-          type="number"
-          min="1"
-          max="24"
-          step="1"
-          inputmode="numeric"
-          aria-label="Em quantas vezes está parcelado"
-        />
-        <span class="play__sufixo">x</span>
-      </span>
+      <CampoNumero
+        v-model="parcelas"
+        sufixo="x"
+        exemplo="10"
+        rotulo="Em quantas vezes está parcelado"
+        curto
+        :min="1"
+        :max="24"
+        :step="1"
+      />
     </p>
 
     <!--
@@ -66,34 +35,48 @@
       pausa na digitação em vez de interromper a cada tecla.
     -->
     <div class="play__saida" aria-live="polite">
-      <p class="play__linha">
-        Você acha que sobram
-        <strong class="play__aparente">{{ formatCurrency(sobraAparenteInCents) }}</strong>
-        por mês.
-      </p>
+      <template v-if="respondeu">
+        <p class="play__linha">
+          Você acha que sobram
+          <strong class="play__aparente">{{ formatCurrency(sobraAparenteInCents) }}</strong>
+          por mês.
+        </p>
 
-      <p v-if="temParcela" class="play__linha play__linha--destaque">
-        <template v-if="sobraRealInCents >= 0">
-          Sobram
-          <strong class="play__real">{{ formatCurrency(sobraRealInCents) }}</strong
-          >, porque <strong>{{ formatCurrency(parcelaInCents) }}</strong> já estão comprometidos até
-          <strong>{{ mesFinal }}</strong
-          >.
-        </template>
-        <template v-else>
-          Na verdade faltam
-          <strong class="play__falta">{{ formatCurrency(-sobraRealInCents) }}</strong> por mês, até
-          <strong>{{ mesFinal }}</strong
-          >, por causa da parcela de {{ formatCurrency(parcelaInCents) }}.
-        </template>
-      </p>
+        <p v-if="temParcela" class="play__linha play__linha--destaque">
+          <template v-if="sobraRealInCents >= 0">
+            Sobram
+            <strong class="play__real">{{ formatCurrency(sobraRealInCents) }}</strong
+            >, porque <strong>{{ formatCurrency(parcelaInCents) }}</strong> já estão comprometidos
+            até <strong>{{ mesFinal }}</strong
+            >.
+          </template>
+          <template v-else>
+            Na verdade faltam
+            <strong class="play__falta">{{ formatCurrency(-sobraRealInCents) }}</strong> por mês,
+            até <strong>{{ mesFinal }}</strong
+            >, por causa da parcela de {{ formatCurrency(parcelaInCents) }}.
+          </template>
+        </p>
 
-      <p v-else class="play__linha play__linha--destaque">
-        Sem parcela nenhuma, sobra o que sobra. Preencha o parcelado para ver a diferença.
+        <p v-else class="play__linha play__linha--destaque">
+          Falta o parcelado — é dele que vem a diferença.
+        </p>
+      </template>
+
+      <p v-else class="play__linha play__linha--convite">
+        Põe os seus números na frase. A conta aparece aqui.
       </p>
     </div>
 
     <p class="play__nota">É essa diferença que o app calcula sozinho, com os seus lançamentos.</p>
+
+    <!--
+      O botão só existe depois da conta, e é o único da página que aparece
+      depois de a pessoa ter feito alguma coisa. Os outros quatro pedem
+      cadastro a quem ainda não recebeu nada; este pede a quem acabou de ver o
+      próprio número. É a diferença que o `posicao="projecao"` vai medir.
+    -->
+    <BotaoCriarConta v-if="respondeu" posicao="projecao" texto="Quero isso com os meus gastos" />
   </div>
 </template>
 
@@ -108,8 +91,22 @@
  * melhor que uma planilha: separar o que sobra do que PARECE sobrar, porque a
  * parcela do mês que vem não aparece no extrato de hoje.
  *
- * É a mesma ideia da projeção (views/Projection.vue), reduzida ao mínimo que
- * cabe numa frase — sem login, sem lançamento, sem explicação.
+ * ── Por que os campos nascem VAZIOS ───────────────────────────────────────
+ *
+ * Nasciam preenchidos com uma renda mediana e uma parcela comum, e o painel
+ * já mostrava o resultado. Parecia melhor: quem não mexesse em nada leria uma
+ * demonstração pronta. Na prática o bloco virou ilustração — em 70 visitas
+ * pagas de 16 e 17/12/2026, com a página inteira instrumentada, o
+ * `calculadora_usada` ficou em ZERO. Ninguém digitou um dígito.
+ *
+ * Campo preenchido não pede nada, e resposta dada antes da pergunta não
+ * desperta curiosidade nenhuma: os números eram de um estranho e a conta já
+ * estava feita. Vazio, a frase vira pergunta, e a resposta só aparece quando
+ * a pessoa paga três números por ela.
+ *
+ * O custo é real e foi aceito de propósito: quem não mexer não vê conta
+ * nenhuma. Trocamos uma demonstração que ninguém olhava por uma pergunta que
+ * exige resposta.
  *
  * ── Centavos, mesmo aqui ──────────────────────────────────────────────────
  *
@@ -121,15 +118,13 @@
 import { computed, ref } from "vue";
 import { trackEvent } from "@/services/analytics";
 import { useFormatters } from "@/services/useFormatters";
+import BotaoCriarConta from "./BotaoCriarConta.vue";
+import CampoNumero from "./CampoNumero.vue";
 
 const { formatCurrency } = useFormatters();
 
 /**
  * `calculadora_usada`: uma vez por visita, na primeira tecla.
- *
- * Esta conta é a única coisa da página com que dá para interagir, e até agora
- * ela não contava nada. No funil, quem digitava o próprio salário e via a
- * diferença aparecer era idêntico a quem fechou a aba na primeira dobra.
  *
  * ── Sem propriedade nenhuma, e isso é requisito ──────────────────────────
  *
@@ -147,19 +142,23 @@ function registrarUso() {
   trackEvent("calculadora_usada");
 }
 
-/**
- * Valores iniciais: uma renda mediana brasileira e um parcelamento comum.
- *
- * Eles importam mais do que parece. Quem não mexe em nada lê o resultado
- * destes números, então eles precisam produzir uma diferença visível entre o
- * aparente e o real — com parcela pequena demais, a demonstração não demonstra.
- */
-const renda = ref(4200);
-const gasto = ref(2800);
-const parcelado = ref(2800);
-const parcelas = ref(10);
+const renda = ref(null);
+const gasto = ref(null);
+const parcelado = ref(null);
+const parcelas = ref(null);
 
-/** Campo vazio vira 0, e não NaN: `v-model.number` entrega string vazia. */
+/**
+ * A conta só aparece com renda E gasto respondidos: com um só, "quanto sobra"
+ * não tem resposta, e mostrar metade da conta ensinaria que o painel responde
+ * antes da hora — que é o hábito que esta versão está desfazendo.
+ *
+ * O parcelado fica de fora de propósito. Ele é o terceiro passo, e deixar a
+ * conta aparecer sem ele é o que cria o gancho: o painel mostra o número
+ * aparente e diz que falta o parcelado para ver a diferença.
+ */
+const respondeu = computed(() => renda.value !== null && gasto.value !== null);
+
+/** Campo vazio vira 0 na soma, e não NaN. */
 const emCentavos = (valor) => Math.round((Number(valor) || 0) * 100);
 
 const sobraAparenteInCents = computed(() => emCentavos(renda.value) - emCentavos(gasto.value));
@@ -204,6 +203,7 @@ const mesFinal = computed(() => {
   display: flex;
   flex-direction: column;
   gap: var(--space-5);
+  align-items: flex-start;
 }
 
 .play__frase {
@@ -213,64 +213,8 @@ const mesFinal = computed(() => {
   color: var(--text-primary);
 }
 
-/* O campo é inline para a frase continuar sendo uma frase, e não um formulário. */
-.play__campo {
-  display: inline-flex;
-  align-items: baseline;
-  gap: 2px;
-  padding: 2px var(--space-3);
-  border: 1px solid var(--cobalt-200);
-  border-radius: var(--radius-pill);
-  background: var(--cobalt-50);
-  color: var(--brand-primary);
-  transition: border-color var(--dur-fast) var(--ease-out);
-}
-
-.play__campo:focus-within {
-  border-color: var(--border-focus);
-  box-shadow: var(--ring-focus);
-}
-
-.play__prefixo,
-.play__sufixo {
-  font-size: 0.7em;
-  font-weight: var(--fw-medium);
-  opacity: 0.75;
-}
-
-.play__input {
-  width: 4.2ch;
-  min-width: 0;
-  padding: 0;
-  border: 0;
-  background: transparent;
-  color: inherit;
-  font: inherit;
-  text-align: center;
-  /* Campo numérico com largura de 4 caracteres não comporta a setinha. */
-  appearance: textfield;
-  -moz-appearance: textfield;
-}
-
-.play__input::-webkit-outer-spin-button,
-.play__input::-webkit-inner-spin-button {
-  margin: 0;
-  appearance: none;
-}
-
-.play__input:focus {
-  outline: none;
-}
-
-.play__campo--curto {
-  padding-right: var(--space-2);
-}
-
-.play__input--curto {
-  width: 2.2ch;
-}
-
 .play__saida {
+  align-self: stretch;
   display: flex;
   flex-direction: column;
   gap: var(--space-1);
@@ -288,6 +232,13 @@ const mesFinal = computed(() => {
 }
 
 .play__linha--destaque {
+  font-size: var(--fs-subtitle);
+  color: var(--text-primary);
+}
+
+/* O convite ocupa o lugar da conta, então herda o peso dela: a caixa não pode
+   parecer um aviso apagado, ela é a chamada para a ação. */
+.play__linha--convite {
   font-size: var(--fs-subtitle);
   color: var(--text-primary);
 }
@@ -316,20 +267,6 @@ const mesFinal = computed(() => {
 @media (max-width: 640px) {
   .play__frase {
     line-height: 2;
-  }
-
-  /*
-	 * Os 44px da regra do celular. Sem isto o campo fica em 40px, que é a
-	 * caixa da fonte — e estes são os elementos MAIS tocados da página:
-	 * a conta do herói só acontece se o dedo acertar o número.
-	 *
-	 * O padding vai nos dois lados para a linha de base não escorregar: o
-	 * pill alinha prefixo e sufixo por `baseline`, e crescer só para baixo
-	 * desalinharia o "R$" do número.
-	 */
-  .play__input {
-    min-height: var(--hit-min);
-    padding-block: 2px;
   }
 
   .play__saida {
