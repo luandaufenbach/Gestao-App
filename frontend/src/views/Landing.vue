@@ -24,9 +24,7 @@
           -->
           <div class="lp__acoes">
             <BotaoCriarConta posicao="hero" />
-            <RouterLink to="/login" class="ga-btn ga-btn--secondary ga-btn--lg">
-              Já tenho conta
-            </RouterLink>
+            <BotaoEntrar />
           </div>
 
           <p class="lp__risco">{{ RISCO }}</p>
@@ -306,6 +304,7 @@ import GaIcon from "@/design-system/components/GaIcon.vue";
 import { observarSecoes } from "@/services/analytics";
 import { useFormatters } from "@/services/useFormatters";
 import BotaoCriarConta from "../components/landing/BotaoCriarConta.vue";
+import BotaoEntrar from "../components/landing/BotaoEntrar.vue";
 import PainelDemo from "../components/landing/PainelDemo.vue";
 import ProjecaoInterativa from "../components/landing/ProjecaoInterativa.vue";
 import RodapeLanding from "../components/landing/RodapeLanding.vue";
