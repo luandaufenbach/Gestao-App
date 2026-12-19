@@ -1,6 +1,6 @@
 const express = require("express");
 
-const { getOverview } = require("../controllers/adminController");
+const { getOverview, getAnalytics } = require("../controllers/adminController");
 const requireAdmin = require("../middlewares/requireAdmin");
 
 const router = express.Router();
@@ -16,5 +16,6 @@ const router = express.Router();
 router.use(requireAdmin);
 
 router.get("/overview", getOverview);
+router.get("/analytics", getAnalytics);
 
 module.exports = router;

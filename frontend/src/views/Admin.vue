@@ -130,6 +130,12 @@
         </ul>
       </section>
     </template>
+
+    <!--
+      Fora do `v-else-if="data"`: a medição carrega sozinha, e uma falha do
+      overview não pode levar junto o único bloco que não depende dele.
+    -->
+    <PainelAnalytics />
   </div>
 </template>
 
@@ -151,6 +157,7 @@ import { ref, computed, onMounted } from "vue";
 import GaButton from "@/design-system/components/GaButton.vue";
 import GaIcon from "@/design-system/components/GaIcon.vue";
 import GaNote from "@/design-system/components/GaNote.vue";
+import PainelAnalytics from "../components/admin/PainelAnalytics.vue";
 // Por nome, nunca `import * as api`: com o namespace, uma função que não existe
 // vira `undefined` em tempo de execução e o build não acusa nada.
 import { getAdminOverview } from "../services/api";

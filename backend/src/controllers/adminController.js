@@ -1,6 +1,7 @@
 const User = require("../models/User");
 const Transaction = require("../models/Transaction");
 const { PLANS, findPlan } = require("../config/plans");
+const { lerAnalytics } = require("../services/posthogAnalytics");
 const asyncHandler = require("../utils/asyncHandler");
 
 /**
@@ -169,4 +170,25 @@ const getOverview = asyncHandler(async (req, res) => {
 	});
 });
 
-module.exports = { getOverview };
+/**
+ * Medição de uso, lida do PostHog (`GET /admin/analytics`).
+ *
+ * Endpoint SEPARADO do `/overview`, de propósito. O overview é uma leitura do
+ * Mongo e responde em milissegundos; isto são cinco idas a um servidor nos
+ * Estados Unidos. Juntos, uma lentidão ou uma queda do PostHog deixaria o dono
+ * sem ver a própria operação — que é a parte que importa e não depende dele.
+ *
+ * Falha de terceiro não vira 500: a tela recebe `{ erro }` e mostra o aviso no
+ * lugar do bloco, com o resto do painel intacto. O `console.error` fica porque
+ * é o único rastro de uma chave errada ou vencida.
+ */
+const getAnalytics = asyncHandler(async (req, res) => {
+	try {
+		res.json(await lerAnalytics());
+	} catch (e) {
+		console.error("Painel: falha ao ler o PostHog —", e.message);
+		res.json({ configurado: true, erro: "Não deu para ler o PostHog agora." });
+	}
+});
+
+module.exports = { getOverview, getAnalytics };

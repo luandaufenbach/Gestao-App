@@ -1,0 +1,193 @@
+/*
+ * Folha do bloco de medição do painel. Mesmas medidas e tokens da Admin.css,
+ * em prefixo próprio: estilo `scoped` não atravessa a fronteira do componente,
+ * então reaproveitar `.adm__card` daqui não funcionaria.
+ */
+
+.anl {
+	display: flex;
+	flex-direction: column;
+	gap: var(--space-4);
+}
+
+.anl__head {
+	display: flex;
+	flex-direction: column;
+	gap: var(--space-1);
+}
+.anl__title {
+	font: var(--type-title);
+	letter-spacing: var(--ls-heading);
+	color: var(--text-primary);
+}
+.anl__sub {
+	font: var(--type-small);
+	color: var(--text-secondary);
+}
+.anl__cache {
+	color: var(--text-tertiary);
+}
+.anl__aviso {
+	font: var(--type-small);
+	color: var(--text-tertiary);
+}
+.anl__acoes {
+	display: block;
+	margin-top: var(--space-3);
+}
+
+/* ── Os quatro números ─────────────────────────────────────────────────── */
+.anl__stats {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+	gap: var(--space-3);
+}
+
+.anl__stat {
+	display: flex;
+	flex-direction: column;
+	gap: var(--space-1);
+	padding: var(--card-pad-sm);
+	border: 1px solid var(--border-subtle);
+	border-radius: var(--radius-card);
+	background: var(--surface-card);
+	box-shadow: var(--shadow-xs);
+}
+.anl__statLabel {
+	font: var(--type-label);
+	letter-spacing: var(--ls-label);
+	text-transform: uppercase;
+	color: var(--text-tertiary);
+}
+.anl__statValue {
+	font: var(--type-stat);
+	letter-spacing: var(--ls-title);
+	color: var(--text-primary);
+	font-variant-numeric: tabular-nums;
+}
+.anl__statFoot {
+	font: var(--type-caption);
+	color: var(--text-secondary);
+}
+/*
+ * Cor só nos dois extremos, e nunca sozinha: o texto já diz "+22%" ou "-8%".
+ * Quem não distingue verde de vermelho lê a mesma informação.
+ */
+.anl__statFoot[data-tom="alta"] {
+	color: var(--feedback-success);
+}
+.anl__statFoot[data-tom="baixa"] {
+	color: var(--feedback-danger);
+}
+
+/* ── Cards ─────────────────────────────────────────────────────────────── */
+.anl__grid {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+	gap: var(--space-3);
+}
+
+.anl__card {
+	display: flex;
+	flex-direction: column;
+	gap: var(--space-3);
+	padding: var(--card-pad);
+	border: 1px solid var(--border-subtle);
+	border-radius: var(--radius-card);
+	background: var(--surface-card);
+	box-shadow: var(--shadow-xs);
+}
+.anl__cardHead {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: var(--space-3);
+	color: var(--text-tertiary);
+}
+.anl__label {
+	font: var(--type-label);
+	letter-spacing: var(--ls-label);
+	text-transform: uppercase;
+	color: var(--text-tertiary);
+}
+.anl__vazio {
+	font: var(--type-small);
+	color: var(--text-tertiary);
+}
+.anl__nota {
+	font: var(--type-caption);
+	color: var(--text-tertiary);
+}
+
+/* ── Lista simples: rótulo à esquerda, número à direita ────────────────── */
+.anl__lista {
+	display: flex;
+	flex-direction: column;
+	gap: var(--space-2);
+	margin: 0;
+}
+.anl__linha {
+	display: flex;
+	align-items: baseline;
+	justify-content: space-between;
+	gap: var(--space-3);
+	font: var(--type-small);
+}
+.anl__linha dt {
+	color: var(--text-secondary);
+}
+.anl__linha dd {
+	margin: 0;
+	color: var(--text-primary);
+	font-weight: 500;
+	font-variant-numeric: tabular-nums;
+}
+
+/* ── O funil, em barras ────────────────────────────────────────────────── */
+.anl__barras {
+	display: flex;
+	flex-direction: column;
+	gap: var(--space-3);
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+.anl__barra {
+	display: flex;
+	flex-direction: column;
+	gap: var(--space-1);
+}
+.anl__barraTopo {
+	display: flex;
+	align-items: baseline;
+	justify-content: space-between;
+	gap: var(--space-3);
+	font: var(--type-small);
+	color: var(--text-secondary);
+}
+.anl__barraNum {
+	color: var(--text-primary);
+	font-weight: 500;
+	font-variant-numeric: tabular-nums;
+	white-space: nowrap;
+}
+.anl__barraNum small {
+	margin-left: var(--space-1);
+	font: var(--type-caption);
+	font-weight: 400;
+	color: var(--text-tertiary);
+}
+
+.anl__trilho {
+	display: block;
+	height: 6px;
+	border-radius: var(--radius-pill);
+	background: var(--surface-sunken);
+	overflow: hidden;
+}
+.anl__preenche {
+	display: block;
+	height: 100%;
+	border-radius: var(--radius-pill);
+	background: var(--brand-primary);
+}

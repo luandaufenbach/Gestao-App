@@ -22,6 +22,10 @@
  *                             routes/account.js
  *   - monitoramento ......... backend/src/config/monitoring.js
  *   - medição de uso ........ frontend/src/services/analytics.js
+ *   - localização ........... NÃO vem de código nosso: o PostHog a deduz do
+ *                             endereço de IP no servidor dele (GeoIP). Conferido
+ *                             nos dados em 18/12/2026 — cidade presente em 984
+ *                             de 1.040 eventos, país e coordenadas em 100%.
  *   - hospedagem ............ render.yaml (API e site no Render; banco no Atlas)
  *
  * ATENÇÃO AO ALTERAR O SISTEMA: se um destes pontos mudar — provedor novo,
@@ -35,6 +39,7 @@ import LegalShell from "../components/LegalShell.vue";
 <template>
   <LegalShell
     title="Política de privacidade"
+    effective-date="18 de dezembro de 2026"
     counterpart-to="/terms"
     counterpart-label="Ler também os Termos de uso"
   >
@@ -122,18 +127,28 @@ import LegalShell from "../components/LegalShell.vue";
         <strong>Registros do servidor</strong> (logs), gerados automaticamente pela hospedagem, com
         data, rota acessada e código de resposta. Servem para investigar falha e abuso.
       </li>
+      <li>
+        <strong>Localização aproximada</strong> — país, estado, cidade e um par de coordenadas com
+        raio de erro de dezenas de quilômetros. Ela não é pedida a você nem enviada pelo app: a
+        ferramenta de medição descrita abaixo a <strong>deduz do endereço de IP</strong>, no
+        servidor dela, porque todo acesso à internet carrega o IP. É estimativa, não a sua posição:
+        costuma apontar a central da sua operadora, e não onde você está.
+      </li>
     </ul>
 
     <h3>O que NÃO coletamos</h3>
     <p>
       Esta lista é tão importante quanto a de cima. O app não pede e não armazena: RG, CNH ou
       qualquer outro documento de identidade; endereço residencial; telefone; data de nascimento;
-      foto; senha do seu banco; número completo de cartão ou código de segurança (CVV); dados de
-      localização; nem qualquer dado sensível na definição da LGPD — origem racial, convicção
-      religiosa, opinião política, saúde, vida sexual, biometria ou genética. Também não usamos
-      cookie de publicidade nem pixel de rede social. Usamos uma ferramenta de medição de uso, e ela
-      está descrita abaixo, em <strong>com quem compartilhamos</strong>: ela registra quais telas
-      foram abertas, não o que está escrito nelas.
+      foto; senha do seu banco; número completo de cartão ou código de segurança (CVV);
+      <strong>localização precisa</strong> — o app nunca pede essa permissão ao navegador e nunca lê
+      o GPS do aparelho, e a localização aproximada que se deduz do IP está declarada acima, em
+      <strong>dados técnicos do uso</strong>; nem qualquer dado sensível na definição da LGPD —
+      origem racial, convicção religiosa, opinião política, saúde, vida sexual, biometria ou
+      genética. Também não usamos cookie de publicidade nem pixel de rede social. Usamos uma
+      ferramenta de medição de uso, e ela está descrita abaixo, em
+      <strong>com quem compartilhamos</strong>: ela registra quais telas foram abertas, não o que
+      está escrito nelas.
     </p>
     <p>
       Uma exceção, dita com precisão, porque dizer "não pedimos CPF" seria mentira a partir do plano
@@ -251,13 +266,17 @@ import LegalShell from "../components/LegalShell.vue";
         e o <code>gclid</code> do Google, ficam de fora de propósito — eles são únicos por clique, e
         é com eles que se liga uma visita a um perfil de rede social. Recebe ainda o
         <strong>endereço da página de onde você veio</strong>, também sem nada depois do
-        <code>?</code>, e o <strong>identificador interno da sua conta</strong>. Junto com eles vão
-        o registro da visita a cada tela e sete marcos de uso, e nenhum outro: cadastro concluído,
-        transação criada, aviso de recurso pago exibido, convite ao plano Pro exibido, convite ao
-        plano Pro clicado, tela de planos aberta e início de assinatura. O tipo do lançamento vai
-        junto — receita, despesa, guardado —, e o nome do recurso ou do plano quando o marco for
-        sobre assinatura, mas <strong>nunca o valor nem a descrição</strong> de nada que você lança.
-        A captura automática de cliques e a gravação de tela, que a ferramenta oferece, estão
+        <code>?</code>, e o <strong>identificador interno da sua conta</strong>. A partir do
+        endereço de IP, que todo acesso à internet carrega, ele deduz ainda no servidor dele a
+        <strong>localização aproximada</strong> descrita lá em cima — país, estado, cidade e
+        coordenadas com raio de erro —, sem que o app envie nada disso e sem pedir permissão ao
+        navegador. Junto com eles vão o registro da visita a cada tela e sete marcos de uso, e
+        nenhum outro: cadastro concluído, transação criada, aviso de recurso pago exibido, convite
+        ao plano Pro exibido, convite ao plano Pro clicado, tela de planos aberta e início de
+        assinatura. O tipo do lançamento vai junto — receita, despesa, guardado —, e o nome do
+        recurso ou do plano quando o marco for sobre assinatura, mas
+        <strong>nunca o valor nem a descrição</strong> de nada que você lança. A captura automática
+        de cliques e a gravação de tela, que a ferramenta oferece, estão
         <strong>desligadas</strong>.
       </li>
     </ul>

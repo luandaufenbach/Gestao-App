@@ -159,6 +159,32 @@ module.exports = {
 	posthogKey: (process.env.POSTHOG_KEY || "").trim(),
 	posthogHost: (process.env.POSTHOG_HOST || "https://us.i.posthog.com").trim(),
 
+	/**
+	 * PostHog, lado LEITURA — o painel do dono (`GET /admin/analytics`).
+	 *
+	 * NÃO CONFUNDIR com `posthogKey` acima. São chaves de naturezas opostas:
+	 *
+	 *   posthogKey      `phc_…`  pública, só escreve, já vai no pacote do front
+	 *   posthogReadKey  `phx_…`  SEGREDA, lê tudo do projeto, nunca sai do servidor
+	 *
+	 * Trocar uma pela outra não dá erro de sintaxe: dá vazamento. Se esta
+	 * chave for parar numa variável `VITE_*`, ela entra no bundle e qualquer
+	 * visitante passa a ler o projeto inteiro do PostHog. Ela existe só aqui.
+	 *
+	 * Criada em Settings -> Personal API keys, com o escopo `query:read` e
+	 * nada além dele.
+	 *
+	 * O host é OUTRO: `us.posthog.com` é a API, `us.i.posthog.com` é só a porta
+	 * de entrada de eventos e não responde consulta.
+	 *
+	 * VAZIA = o painel mostra "não configurado" e o resto da tela continua
+	 * funcionando. Analytics é informativo; ninguém fica sem ver a operação
+	 * porque uma chave de terceiro faltou.
+	 */
+	posthogReadKey: (process.env.POSTHOG_READ_KEY || "").trim(),
+	posthogProjectId: (process.env.POSTHOG_PROJECT_ID || "").trim(),
+	posthogApiHost: (process.env.POSTHOG_API_HOST || "https://us.posthog.com").trim(),
+
 	isProduction: process.env.NODE_ENV === "production",
 	isTest: process.env.NODE_ENV === "test",
 };
