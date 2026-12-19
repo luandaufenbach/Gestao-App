@@ -36,6 +36,7 @@ import LegalShell from "../components/LegalShell.vue";
 <template>
   <LegalShell
     title="Termos de uso"
+    effective-date="6 de dezembro de 2026"
     counterpart-to="/privacy"
     counterpart-label="Ler também a Política de privacidade"
   >

@@ -44,6 +44,15 @@ defineProps({
   counterpartTo: { type: String, required: true },
   /** Rótulo do link para o documento irmão. */
   counterpartLabel: { type: String, required: true },
+  /**
+   * Data de vigência DESTE documento, por extenso.
+   *
+   * É prop, e não texto fixo aqui, porque os dois documentos mudam em datas
+   * diferentes. Com uma data só, corrigir a política anunciaria alteração nos
+   * termos que não houve — e a própria política promete, mais abaixo, que a
+   * data no alto da página acompanha a mudança.
+   */
+  effectiveDate: { type: String, required: true },
 });
 </script>
 
@@ -67,7 +76,7 @@ defineProps({
       <article class="legal__doc">
         <header class="legal__head">
           <h1 class="legal__title">{{ title }}</h1>
-          <p class="legal__meta">Vigência a partir de 6 de dezembro de 2026</p>
+          <p class="legal__meta">Vigência a partir de {{ effectiveDate }}</p>
         </header>
 
         <!--
