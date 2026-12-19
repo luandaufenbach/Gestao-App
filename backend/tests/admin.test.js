@@ -1,4 +1,4 @@
-import { describe, it, expect, beforeEach } from "vitest";
+import { describe, it, expect, beforeEach, vi } from "vitest";
 import request from "supertest";
 import mongoose from "mongoose";
 import { createRequire } from "node:module";
@@ -206,5 +206,36 @@ describe("o que o painel NÃO devolve", () => {
 		expect(serializado).not.toContain("SEGREDO");
 		expect(serializado).not.toContain("passwordHash");
 		expect(serializado).not.toContain("$2b$");
+	});
+});
+
+/**
+ * Este arquivo NÃO define `POSTHOG_READ_KEY`, e é justamente por isso que ele
+ * é o lugar deste teste: aqui a medição nasce desligada, como numa instalação
+ * que nunca configurou nada. O caminho configurado está em
+ * tests/adminAnalytics.test.js, que não caberia no mesmo módulo porque
+ * `config/env.js` lê o ambiente uma vez só.
+ */
+describe("medição sem chave do PostHog", () => {
+	it("diz que não está configurada, em vez de falhar", async () => {
+		const { body } = await request(app)
+			.get("/admin/analytics")
+			.set("Authorization", `Bearer ${dono.token}`)
+			.expect(200);
+
+		expect(body.configurado).toBe(false);
+		expect(body.erro).toBeUndefined();
+	});
+
+	it("não tenta a rede sem chave", async () => {
+		const espiao = vi.spyOn(globalThis, "fetch");
+
+		await request(app)
+			.get("/admin/analytics")
+			.set("Authorization", `Bearer ${dono.token}`)
+			.expect(200);
+
+		expect(espiao).not.toHaveBeenCalled();
+		espiao.mockRestore();
 	});
 });

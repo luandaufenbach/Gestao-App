@@ -255,3 +255,12 @@ export const cancelSubscription = () => http.delete("/subscriptions");
  * vem no usuário, sem sondar esta rota.
  */
 export const getAdminOverview = () => http.get("/admin/overview");
+
+/**
+ * Medição de uso, lida do PostHog pelo servidor.
+ *
+ * Chamada à PARTE do overview: são cinco consultas a um servidor nos Estados
+ * Unidos, e uma demora delas não pode segurar a tela da operação. O servidor
+ * mantém 10 minutos de cache, então recarregar a página não refaz as consultas.
+ */
+export const getAdminAnalytics = () => http.get("/admin/analytics");
