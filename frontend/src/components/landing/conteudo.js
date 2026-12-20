@@ -47,6 +47,36 @@ export const CRIAR_CONTA = { path: "/login", query: { mode: "register" } };
 export const RISCO = "Criar conta é grátis. Sem cartão de crédito. Você apaga tudo quando quiser.";
 
 /**
+ * A fatura de exemplo do herói, desenhada por `FaturaExemplo.vue`.
+ *
+ * Os números são INVENTADOS e o painel diz isso na legenda. O que não é
+ * inventado é o comportamento que eles ilustram: compras feitas em janeiro
+ * aparecendo numa fatura de fevereiro, porque é em fevereiro que elas são
+ * cobradas. Essa é a regra de `backend/src/utils/invoiceCycle.js`, e é o
+ * motivo de a página inteira liderar por aqui.
+ *
+ * `resto` existe para a soma não mentir: três linhas não fecham o total, e um
+ * painel que parecesse completo estaria errado na aritmética.
+ */
+export const FATURA_EXEMPLO = {
+	mes: "fevereiro",
+	fecha: "01/02",
+	vence: "05/02",
+	itens: [
+		{ descricao: "Mercado", quando: "28 de janeiro", valorInCents: 31240 },
+		{
+			descricao: "Tênis",
+			quando: "12 de janeiro",
+			parcela: "2 de 10",
+			valorInCents: 8990,
+		},
+		{ descricao: "Streaming", quando: "todo mês", valorInCents: 2790 },
+	],
+	resto: "e mais 14 lançamentos",
+	totalInCents: 234790,
+};
+
+/**
  * Os preços do Pro, em centavos.
  *
  * ── Por que estão COPIADOS aqui ───────────────────────────────────────────

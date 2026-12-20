@@ -108,6 +108,9 @@ const classes = computed(() => [
   white-space: nowrap;
   cursor: pointer;
   user-select: none;
+  /* Tira a espera de 300ms que o celular guarda para ver se vem um
+     segundo toque. Sem isso todo botão do app responde atrasado. */
+  touch-action: manipulation;
   text-decoration: none;
   transition:
     background var(--dur-fast) var(--ease-out),
