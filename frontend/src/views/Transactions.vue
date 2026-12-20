@@ -40,7 +40,12 @@
     <section class="tx__list">
       <div class="tx__listHead">
         <span class="tx__label">Transações</span>
-        <span class="tx__total">{{ filteredTransactions.length }}</span>
+        <span class="tx__total">
+          {{ filteredTransactions.length }}
+          <span v-if="filteredTransactions.length" class="tx__soma" :class="classeDaSoma">
+            {{ somaFormatada }}
+          </span>
+        </span>
       </div>
 
       <p v-if="loading" class="tx__state">Carregando...</p>
@@ -142,6 +147,7 @@ import { computed, onMounted, ref, watch } from "vue";
 import GaButton from "@/design-system/components/GaButton.vue";
 import GaIcon from "@/design-system/components/GaIcon.vue";
 import GaSelect from "@/design-system/components/GaSelect.vue";
+import { useFormatters } from "@/services/useFormatters";
 import TransactionRow from "../components/TransactionRow.vue";
 import NewTransactionalModal from "../components/NewTransactionalModal.vue";
 import EditTransactionModal from "../components/EditTransactionModal.vue";
@@ -155,6 +161,8 @@ import { definePageAction } from "../stores/pageAction";
 const { selectedYear, selectedMonth } = useMonthNavigation();
 const { transactions, loading, error, loadTransactions, remove } = useTransactions();
 const { categories, load: loadCategories } = useCategories();
+
+const { formatCurrency, isInflow } = useFormatters();
 
 const typeFilter = ref("all");
 const categoryFilter = ref("all");
@@ -207,6 +215,52 @@ const categoryOptions = computed(() => [
 
 // O FAB central da barra inferior abre o mesmo modal do botão primário da tela.
 definePageAction({ label: "Nova transação", run: () => (showModal.value = true) });
+
+/*
+ * A soma do que está na tela, ao lado da contagem.
+ *
+ * ── Por que não é um número só ───────────────────────────────────────────
+ *
+ * Com o filtro de tipo em "todos", a lista mistura entrada e saída, e somar
+ * tudo com o mesmo sinal daria um número que não quer dizer nada. Então:
+ * quando só há um lado, mostra o total DAQUELE lado, com o sinal dele; quando
+ * há os dois, mostra o SALDO (entradas menos saídas), que é a única leitura
+ * honesta de uma lista mista.
+ *
+ * ── Quem é entrada decide o `isInflow`, não este arquivo ─────────────────
+ *
+ * São cinco tipos, não dois: `debit`, `credit`, `income`, `savings` e
+ * `withdrawal`. O resgate (`withdrawal`) soma no disponível junto com a
+ * receita, e tratá-lo como saída — o que um `type === "income"` ingênuo faz —
+ * erraria o sinal de toda lista que tivesse um. A regra já existe em
+ * `useFormatters`, é a mesma que pinta o "+" verde na linha, e é de lá que ela
+ * tem que vir: duas definições de "entrada" divergem no primeiro tipo novo.
+ *
+ * Soma em centavos e formata no fim, como todo o resto: somar reais em ponto
+ * flutuante erra centavo em lista longa.
+ */
+const soma = computed(() => {
+  let entradas = 0;
+  let saidas = 0;
+  for (const t of filteredTransactions.value) {
+    if (isInflow(t.type)) entradas += t.valueInCents;
+    else saidas += t.valueInCents;
+  }
+  return { entradas, saidas, saldo: entradas - saidas };
+});
+
+const somaFormatada = computed(() => {
+  const { entradas, saidas, saldo } = soma.value;
+  if (!entradas) return `− ${formatCurrency(saidas)}`;
+  if (!saidas) return `+ ${formatCurrency(entradas)}`;
+  return `${saldo < 0 ? "−" : "+"} ${formatCurrency(Math.abs(saldo))}`;
+});
+
+const classeDaSoma = computed(() => {
+  const { entradas, saidas, saldo } = soma.value;
+  const positiva = !saidas || (entradas > 0 && saldo >= 0);
+  return positiva ? "tx__soma--entrada" : "tx__soma--saida";
+});
 
 const filteredTransactions = computed(() =>
   transactions.value.filter((t) => {
