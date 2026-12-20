@@ -92,6 +92,16 @@ export default defineConfig({
 				// offline desenharia o app inteiro na fonte de sistema.
 				globPatterns: ["**/*.{js,css,html,svg,png,woff2}"],
 				/**
+				 * A imagem de compartilhamento NÃO entra no precache.
+				 *
+				 * Ela existe só para o robô do WhatsApp, do Facebook e do Google
+				 * montarem a prévia do link: nenhuma tela do app a desenha. Sem
+				 * esta linha o `png` do globPatterns acima a captura, e todo
+				 * visitante baixaria 84 KB, em 4G, de uma imagem que ele jamais
+				 * vai ver.
+				 */
+				globIgnores: ["og-image.png"],
+				/**
 				 * Toda navegação cai no index.html guardado, que é o que faz o app
 				 * abrir offline. `navigateFallbackDenylist` protege o que não é
 				 * tela: sem isso, um GET para a API na mesma origem receberia HTML.

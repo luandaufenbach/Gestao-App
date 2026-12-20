@@ -10,6 +10,15 @@
 			content="Organize o seu dinheiro sem conectar ao banco: lançamentos, faturas de cartão com parcelas e a projeção do que ainda vai sair. Grátis para começar."
 		/>
 
+		<!--
+      A SPA responde no MESMO index.html para toda rota (ver o rewrite do
+      render.yaml). Sem canonical, /?utm_source=instagram e /#algo entram no
+      índice como páginas distintas e dividem entre si o pouco sinal que a
+      landing tem. Absoluta de propósito: relativa, cada URL se declararia
+      canônica de si mesma, que é não dizer nada.
+    -->
+		<link rel="canonical" href="https://gestaoapp.app.br/" />
+
 		<!-- O ícone antigo apontava para /vite.svg, arquivo que nunca existiu no
          projeto: a aba ficava com o ícone genérico de página em branco. -->
 		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
@@ -83,7 +92,138 @@
 			content="Organize o seu dinheiro sem conectar ao banco: lançamentos, faturas de cartão com parcelas e a projeção do que ainda vai sair. Grátis para começar."
 		/>
 		<meta property="og:url" content="https://gestaoapp.app.br" />
-		<meta name="twitter:card" content="summary" />
+
+		<!--
+      Sem imagem, o link no WhatsApp aparecia como um retângulo de texto cinza
+      — e WhatsApp é por onde o link se espalha depois do anúncio. 1200x630 é
+      a proporção que WhatsApp, Facebook e LinkedIn recortam sem cortar o
+      texto. URL absoluta: nenhum desses robôs resolve caminho relativo.
+
+      `summary_large_image` troca a miniatura quadrada pelo card de largura
+      inteira. Com `summary`, a imagem aparecia espremida num quadrado de 120px
+      e a frase ficava ilegível.
+    -->
+		<meta property="og:image" content="https://gestaoapp.app.br/og-image.png" />
+		<meta property="og:image:width" content="1200" />
+		<meta property="og:image:height" content="630" />
+		<meta
+			property="og:image:alt"
+			content="Gestão App — Você sabe quanto ganha. Sabe quanto ainda vai sair?"
+		/>
+		<meta name="twitter:card" content="summary_large_image" />
+		<meta name="twitter:image" content="https://gestaoapp.app.br/og-image.png" />
+
+		<!--
+      Dados estruturados (JSON-LD).
+      ─────────────────────────────────────────────────────────────────────
+      É a única parte desta página que um robô sem JavaScript consegue ler
+      INTEIRA: o <body> servido é só `<div id="app"></div>` e todo o texto da
+      landing nasce depois do Vue montar. Para o Google isso atrasa; para os
+      robôs dos assistentes de IA, que em geral não executam script, o site
+      seria uma página em branco sem este bloco.
+
+      Fica no `index.html` e não num componente justamente por isso: injetado
+      pelo Vue, ele só existiria para quem já roda JS — ou seja, para quem
+      menos precisa dele.
+
+      ── O que pode entrar aqui ────────────────────────────────────────────
+      Só fato verificável contra o código. Os preços vêm de
+      `backend/src/config/plans.js` (2490 e 17900 centavos) e estão copiados
+      em `components/landing/conteudo.js`. Mudou lá, muda aqui: preço
+      divergente em dado estruturado é propaganda enganosa, e o Google pune
+      marcação que não bate com a página.
+
+      Sem `aggregateRating`: não existe avaliação de usuário. Inventar nota é
+      o caminho mais rápido para perder o rich result e levar penalidade.
+
+      Sem `sameAs`: o perfil do Instagram não está registrado em lugar nenhum
+      do repositório, e apontar para a conta errada é sinal pior que nenhum.
+      Quando confirmar, é aqui que ele entra.
+    -->
+		<script type="application/ld+json">
+			{
+				"@context": "https://schema.org",
+				"@graph": [
+					{
+						"@type": "Organization",
+						"@id": "https://gestaoapp.app.br/#organizacao",
+						"name": "Gestão App",
+						"url": "https://gestaoapp.app.br/",
+						"logo": "https://gestaoapp.app.br/icons/icon-512.png"
+					},
+					{
+						"@type": "WebSite",
+						"@id": "https://gestaoapp.app.br/#site",
+						"name": "Gestão App",
+						"url": "https://gestaoapp.app.br/",
+						"inLanguage": "pt-BR",
+						"publisher": { "@id": "https://gestaoapp.app.br/#organizacao" }
+					},
+					{
+						"@type": "SoftwareApplication",
+						"@id": "https://gestaoapp.app.br/#app",
+						"name": "Gestão App",
+						"url": "https://gestaoapp.app.br/",
+						"applicationCategory": "FinanceApplication",
+						"applicationSubCategory": "Controle de gastos pessoais",
+						"operatingSystem": "Web",
+						"inLanguage": "pt-BR",
+						"image": "https://gestaoapp.app.br/og-image.png",
+						"publisher": { "@id": "https://gestaoapp.app.br/#organizacao" },
+						"description": "Organize o seu dinheiro sem conectar ao banco: lançamentos, faturas de cartão com parcelas e a projeção do que ainda vai sair.",
+						"featureList": [
+							"Lançamentos de entrada e saída",
+							"Faturas de cartão de crédito com parcelas",
+							"Projeção dos próximos meses",
+							"Cobranças recorrentes",
+							"Metas de economia",
+							"Relatórios de 3 a 12 meses"
+						],
+						"offers": [
+							{
+								"@type": "Offer",
+								"name": "Grátis",
+								"price": "0",
+								"priceCurrency": "BRL",
+								"description": "Lançar, organizar e fechar o mês. Sem limite de lançamentos e sem cartão de crédito."
+							},
+							{
+								"@type": "Offer",
+								"name": "Pro mensal",
+								"price": "24.90",
+								"priceCurrency": "BRL",
+								"priceSpecification": {
+									"@type": "UnitPriceSpecification",
+									"price": "24.90",
+									"priceCurrency": "BRL",
+									"referenceQuantity": {
+										"@type": "QuantitativeValue",
+										"value": 1,
+										"unitCode": "MON"
+									}
+								}
+							},
+							{
+								"@type": "Offer",
+								"name": "Pro anual",
+								"price": "179.00",
+								"priceCurrency": "BRL",
+								"priceSpecification": {
+									"@type": "UnitPriceSpecification",
+									"price": "179.00",
+									"priceCurrency": "BRL",
+									"referenceQuantity": {
+										"@type": "QuantitativeValue",
+										"value": 1,
+										"unitCode": "ANN"
+									}
+								}
+							}
+						]
+					}
+				]
+			}
+		</script>
 	</head>
 	<body>
 		<div id="app"></div>
