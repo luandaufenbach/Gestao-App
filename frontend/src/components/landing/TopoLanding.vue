@@ -11,7 +11,7 @@
           passando pela seção de preço de qualquer jeito.
         -->
         <a href="#precos" class="lp__topoLink">Preços</a>
-        <RouterLink to="/login" class="ga-btn ga-btn--ghost ga-btn--sm">Entrar</RouterLink>
+        <BotaoEntrar posicao="topo" variante="ghost" tamanho="sm" />
         <BotaoCriarConta posicao="topo" tamanho="sm" />
       </nav>
     </div>
@@ -27,6 +27,7 @@
  * está nas seções; o que ela oferece de navegação está aqui e no rodapé.
  */
 import BotaoCriarConta from "./BotaoCriarConta.vue";
+import BotaoEntrar from "./BotaoEntrar.vue";
 </script>
 
 <style scoped>

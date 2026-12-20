@@ -24,7 +24,7 @@
           -->
           <div class="lp__acoes">
             <BotaoCriarConta posicao="hero" />
-            <BotaoEntrar />
+            <BotaoEntrar posicao="hero" texto="Já tenho conta" />
           </div>
 
           <p class="lp__risco">{{ RISCO }}</p>

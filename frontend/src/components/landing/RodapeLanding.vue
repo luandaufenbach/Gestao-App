@@ -6,11 +6,15 @@
       <nav class="lp__rodapeLinks" aria-label="Documentos e acesso">
         <RouterLink to="/terms">Termos de uso</RouterLink>
         <RouterLink to="/privacy">Política de privacidade</RouterLink>
-        <RouterLink to="/login">Entrar</RouterLink>
+        <BotaoEntrar posicao="rodape" variante="link" />
       </nav>
     </div>
   </footer>
 </template>
+
+<script setup>
+import BotaoEntrar from "./BotaoEntrar.vue";
+</script>
 
 <style scoped>
 /* `.lp__container` repetida de propósito: ver o comentário em TopoLanding.vue. */
