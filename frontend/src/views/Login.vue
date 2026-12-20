@@ -187,9 +187,21 @@ const accountWasDeleted = computed(() => route.query.deleted === "1");
 
 const form = reactive({ name: "", email: "", password: "" });
 
+/*
+ * Trocar de formulário reescreve a URL junto.
+ *
+ * Sem isso o estado só existia na memória do componente: quem abrisse
+ * `/login?mode=register`, clicasse em "Entrar" e recarregasse — ou voltasse
+ * pelo app instalado, que restaura a última URL — era jogado de volta ao
+ * cadastro sem ter pedido. `replace` e não `push` porque trocar de aba do
+ * mesmo formulário não é um passo de navegação: com `push`, o "voltar" do
+ * celular ficaria preso alternando entre os dois.
+ */
 function toggleMode() {
-  mode.value = isRegister.value ? "login" : "register";
+  const novo = isRegister.value ? "login" : "register";
+  mode.value = novo;
   errorMessage.value = "";
+  router.replace({ query: { ...route.query, mode: novo } });
 }
 
 async function submit() {

@@ -35,6 +35,25 @@
 export const CRIAR_CONTA = { path: "/login", query: { mode: "register" } };
 
 /**
+ * O destino dos três links "Entrar"/"Já tenho conta".
+ *
+ * ── Por que ele CARREGA `mode=login` ──────────────────────────────────────
+ *
+ * Apontava para `/login` puro, e isso virou bug no dia em que a tela passou a
+ * escolher o formulário sozinha quando a URL não diz nada. A escolha dela é
+ * "nunca entrou neste aparelho? então é gente nova, abre em CRIAR CONTA" — o
+ * que é certo para quem chega sem intenção declarada (link direto, favorito),
+ * e errado aqui, porque clicar em "Já tenho conta" É a intenção declarada.
+ *
+ * O efeito era os dois botões da página caírem no MESMO formulário para todo
+ * visitante novo, que é exatamente quem vem de anúncio.
+ *
+ * A regra: quem sabe o que quer, diz. O palpite da tela é só para quem chega
+ * calado.
+ */
+export const ENTRAR = { path: "/login", query: { mode: "login" } };
+
+/**
  * A linha de quebra de objeção, colada embaixo de cada botão.
  *
  * As três afirmações são verificáveis: criar conta e usar o plano gratuito não
