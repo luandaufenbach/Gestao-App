@@ -1,8 +1,25 @@
 <template>
   <AuthShell
     :title="isRegister ? 'Criar conta' : 'Entrar'"
-    :subtitle="isRegister ? 'Comece a organizar suas finanças.' : 'Bem-vindo de volta.'"
+    :subtitle="
+      isRegister ? 'Comece pela fatura do cartão — é onde o dinheiro some.' : 'Bem-vindo de volta.'
+    "
   >
+    <!--
+      A promessa, só no modo de criar conta. Quem chega aqui vindo de anúncio
+      tocou num botão quatro segundos atrás e caía numa tela que não repetia
+      nada do que o anúncio prometeu — nome do produto, três campos e um botão.
+      Quem vem entrar já é cliente e não precisa ser convencido de novo.
+
+      Duas linhas, do jeito que o readme da skill define manchete: afirmação
+      simples + remate em itálico. Sobre cobalt o remate é zest.
+    -->
+    <template v-if="isRegister" #pitch>
+      <p class="login__pitch">
+        Sua fatura fecha e a surpresa vem depois.
+        <em>Aqui você vê antes.</em>
+      </p>
+    </template>
     <!--
       Aviso de volta da troca de senha. Sem ele a pessoa cai no login sem
       saber se a troca deu certo — e tenta trocar de novo com um token que
@@ -23,27 +40,36 @@
 
     <form class="login__form" @submit.prevent="submit">
       <GaField v-if="isRegister" v-slot="{ id }" label="Nome">
-        <input :id="id" v-model="form.name" type="text" autocomplete="name" required />
+        <input
+          :id="id"
+          v-model="form.name"
+          name="name"
+          type="text"
+          autocomplete="name"
+          autocapitalize="words"
+          enterkeyhint="next"
+          required
+        />
       </GaField>
 
       <GaField v-slot="{ id }" label="E-mail">
-        <input :id="id" v-model="form.email" type="email" autocomplete="email" required />
+        <input
+          :id="id"
+          v-model="form.email"
+          name="email"
+          type="email"
+          inputmode="email"
+          autocomplete="email"
+          autocapitalize="none"
+          autocorrect="off"
+          spellcheck="false"
+          enterkeyhint="next"
+          required
+        />
       </GaField>
 
       <div class="login__password">
-        <GaField
-          v-slot="{ id }"
-          label="Senha"
-          :hint="isRegister ? 'Mínimo de 8 caracteres, com pelo menos uma letra e um número.' : ''"
-        >
-          <input
-            :id="id"
-            v-model="form.password"
-            type="password"
-            :autocomplete="isRegister ? 'new-password' : 'current-password'"
-            required
-          />
-        </GaField>
+        <CampoSenha v-model="form.password" :registro="isRegister" />
 
         <!--
           O link só aparece no modo de entrar: quem está criando a conta
@@ -54,7 +80,9 @@
         </p>
       </div>
 
-      <p v-if="errorMessage" class="login__error">{{ errorMessage }}</p>
+      <p v-if="errorMessage" class="login__error" role="alert" aria-live="polite">
+        {{ errorMessage }}
+      </p>
 
       <!--
         Tamanho `lg` e largura inteira: é a ação principal da tela, e o
@@ -63,8 +91,17 @@
         o app já usava — a skill não define nenhum, e nada foi inventado aqui.
       -->
       <GaButton type="submit" variant="primary" size="lg" block :disabled="loading">
-        {{ loading ? "Aguarde..." : isRegister ? "Criar conta" : "Entrar" }}
+        {{ loading ? "Aguarde…" : isRegister ? "Criar conta" : "Entrar" }}
       </GaButton>
+
+      <!--
+        O anúncio prometia "Grátis para começar. Sem cartão." e a tela do
+        cadastro não repetia nenhum dos dois. A dúvida que trava o dedo em cima
+        do botão é essa, e ela precisa estar ONDE o dedo está — não no rodapé.
+      -->
+      <p v-if="isRegister" class="login__tranquiliza">
+        Grátis para começar. Sem cartão de crédito.
+      </p>
     </form>
 
     <template #footer>
@@ -73,26 +110,7 @@
         {{ isRegister ? "Entrar" : "Criar conta" }}
       </button>
 
-      <!--
-        ROADMAP 0.7: os dois documentos precisam estar alcançáveis ANTES do
-        cadastro, e esta é a única tela por onde todo visitante passa — o
-        cadastro é o MESMO componente, alternado por `isRegister`, então um
-        rodapé só cobre as duas telas do aceite.
-
-        A frase de aceite aparece apenas no modo de criar conta, porque é ali
-        que o aceite acontece; os links ficam sempre, porque ler antes de
-        decidir não deveria exigir clicar em "Criar conta" primeiro.
-
-        Os links são `inline-flex` com 44px de altura, e não texto corrido com
-        área clicável esticada por `::after` como os links acima: dois alvos
-        esticados lado a lado se sobrepõem, e o dedo acerta o documento errado.
-      -->
-      <p v-if="isRegister" class="login__legalIntro">Ao criar a conta você aceita:</p>
-      <p class="login__legal">
-        <RouterLink to="/terms" class="login__legalLink">Termos de uso</RouterLink>
-        <span class="login__legalSep" aria-hidden="true">·</span>
-        <RouterLink to="/privacy" class="login__legalLink">Política de privacidade</RouterLink>
-      </p>
+      <AuthLegal :aceite="isRegister" />
     </template>
   </AuthShell>
 </template>
@@ -120,7 +138,11 @@ import { RouterLink, useRouter, useRoute } from "vue-router";
 import GaButton from "@/design-system/components/GaButton.vue";
 import GaField from "@/design-system/components/GaField.vue";
 import GaNote from "@/design-system/components/GaNote.vue";
+import AuthLegal from "../components/AuthLegal.vue";
 import AuthShell from "../components/AuthShell.vue";
+import CampoSenha from "../components/CampoSenha.vue";
+import { trackEvent } from "../services/analytics";
+import { jaEntrouNesteAparelho, marcarQueEntrou } from "../services/aparelho";
 import { useAuth } from "../stores/auth";
 
 const router = useRouter();
@@ -128,17 +150,31 @@ const route = useRoute();
 const { login, register, loading } = useAuth();
 
 /**
- * `?mode=register` abre direto no formulário de criar conta.
+ * Qual dos dois formulários abre.
  *
- * Quem chega pela landing page já clicou em "Criar conta grátis": abrir no modo
- * de ENTRAR obrigaria a pessoa a procurar o botão que troca de modo, um passo a
- * mais no exato ponto em que a página de apresentação existe para não ter passo
- * nenhum. Mesma convenção de `?reset=1` e `?deleted=1`, logo abaixo.
+ * `?mode=register` e `?mode=login` mandam, e são o que a landing usa. Sem
+ * nenhum dos dois, o padrão ANTIGO era sempre ENTRAR — e isso custou caro.
  *
- * Só o valor exato "register" muda o modo; qualquer outra coisa cai no login,
- * que é o destino seguro.
+ * Na leitura final do primeiro teste pago, nove pessoas vindas de anúncio
+ * chegaram em `/login`; só quatro tinham clicado em "Criar conta grátis". As
+ * outras entraram pelos links "Entrar" do topo e do rodapé, que apontam para
+ * `/login` sem parâmetro nenhum — e caíram num formulário pedindo a senha de
+ * uma conta que não existia. Para quem chegou de anúncio há quatro segundos,
+ * isso é um beco sem saída.
+ *
+ * Agora o padrão segue o aparelho: quem nunca entrou aqui vê "criar conta";
+ * quem já entrou vê "entrar". O erro cai do lado do visitante novo, que é quem
+ * não tem como se recuperar dele — o cliente antigo acha o botão de trocar.
  */
-const mode = ref(route.query.mode === "register" ? "register" : "login");
+const mode = ref(
+  route.query.mode === "register"
+    ? "register"
+    : route.query.mode === "login"
+      ? "login"
+      : jaEntrouNesteAparelho()
+        ? "login"
+        : "register"
+);
 const errorMessage = ref("");
 
 const isRegister = computed(() => mode.value === "register");
@@ -159,6 +195,17 @@ function toggleMode() {
 async function submit() {
   errorMessage.value = "";
 
+  /*
+   * O buraco que o primeiro teste pago deixou sem resposta: nove pessoas
+   * chegaram nesta tela e nenhuma criou conta, e não havia como separar
+   * "tentou e o formulário recusou" de "olhou e foi embora". São estados que
+   * se consertam em lugares opostos. O par tentou/falhou responde isso.
+   *
+   * `motivo` leva o código HTTP, nunca a mensagem: o texto de erro de
+   * validação pode conter o e-mail digitado, e e-mail não sai desta máquina.
+   */
+  if (isRegister.value) trackEvent("cadastro_tentado");
+
   try {
     if (isRegister.value) {
       await register({ name: form.name, email: form.email, password: form.password });
@@ -166,10 +213,16 @@ async function submit() {
       await login({ email: form.email, password: form.password });
     }
 
+    marcarQueEntrou();
+
     // Volta para onde o usuário tentou ir antes de ser barrado pelo guard.
     const redirect = typeof route.query.redirect === "string" ? route.query.redirect : "/dashboard";
     router.replace(redirect);
   } catch (error) {
+    if (isRegister.value) {
+      trackEvent("cadastro_falhou", { motivo: error.status ?? "sem-resposta" });
+    }
+
     // displayMessage já concatena os detalhes de validação vindos do Zod.
     errorMessage.value = error.displayMessage ?? "Não foi possível concluir. Tente novamente.";
   }
@@ -177,6 +230,33 @@ async function submit() {
 </script>
 
 <style scoped>
+/* ── A promessa, sobre o fundo cobalt da casca ─────────────────────────── */
+
+/*
+ * Mora aqui e não no `AuthShell` porque é CONTEÚDO, não moldura: a casca serve
+ * às três telas de fora da sessão e só esta tem o que prometer. O CSS alcança
+ * o elemento mesmo ele sendo desenhado dentro do slot da casca — conteúdo de
+ * slot é compilado no escopo de quem o escreve, não no de quem o recebe.
+ */
+.login__pitch {
+  margin: 0;
+  font: var(--fw-medium) var(--fs-body-lg) / 1.35 var(--font-display);
+  letter-spacing: -0.015em;
+  color: rgba(255, 255, 255, 0.94);
+  text-wrap: balance;
+}
+
+/*
+ * O remate em itálico, na própria linha. Zest, e não branco, porque é a regra
+ * de manchete do readme: o remate é cobalt sobre claro e zest sobre azul.
+ * Contraste do #d4f55a sobre o cobalt do fundo passa folgado em 4.5:1.
+ */
+.login__pitch em {
+  display: block;
+  font-style: italic;
+  color: var(--zest-400);
+}
+
 .login__form {
   display: flex;
   flex-direction: column;
@@ -238,41 +318,12 @@ async function submit() {
   color: var(--feedback-danger);
 }
 
-/* ── Termos de uso e política de privacidade (ROADMAP 0.7) ─────────────── */
+/* ── A linha que tira o medo, embaixo do botão ─────────────────────────── */
 
-.login__legalIntro {
-  margin-top: var(--space-4);
+.login__tranquiliza {
+  margin-top: calc(var(--space-1) * -1);
+  text-align: center;
   font: var(--type-caption);
-  color: var(--text-tertiary);
-}
-
-.login__legal {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: center;
-  gap: 0 var(--space-2);
-  margin-top: var(--space-1);
-}
-
-.login__legalLink {
-  display: inline-flex;
-  align-items: center;
-  /* Os 44px da regra do celular vêm da própria altura do link. */
-  min-height: 44px;
-  padding: 0 var(--space-1);
-  font: var(--fw-medium) var(--fs-caption) / 1.4 var(--font-ui);
-  color: var(--text-secondary);
-  text-decoration: none;
-  border-radius: var(--radius-sm);
-}
-.login__legalLink:hover {
-  color: var(--text-link);
-  text-decoration: underline;
-  text-underline-offset: 3px;
-}
-
-.login__legalSep {
   color: var(--text-tertiary);
 }
 </style>
