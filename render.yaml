@@ -195,6 +195,43 @@ services:
       # https://eu.i.posthog.com
       - key: VITE_POSTHOG_HOST
         value: https://us.i.posthog.com
+    headers:
+      # A API já manda estes cabeçalhos pelo helmet; o site estático não mandava
+      # nenhum além do nosniff que o Render põe sozinho. Como o login mora aqui,
+      # a primeira visita de alguém era a única porta sem tranca.
+      #
+      # HSTS: o navegador recusa HTTP neste domínio pelo prazo abaixo. Sem ele,
+      # a PRIMEIRA visita ainda pode ser rebaixada para HTTP antes do redirect —
+      # e é nela que vão e-mail e senha. Mesmo valor da API, de propósito.
+      #
+      # Sem `preload`: entrar na lista do Chrome é fácil e sair leva meses.
+      - path: /*
+        name: Strict-Transport-Security
+        value: max-age=31536000; includeSubDomains
+
+      # Impede que o site seja carregado dentro de um iframe de terceiro, que é
+      # como se monta uma tela de login falsa por cima da verdadeira. Os dois
+      # cabeçalhos dizem a mesma coisa: o X-Frame-Options para navegador velho,
+      # o frame-ancestors para o resto.
+      - path: /*
+        name: X-Frame-Options
+        value: DENY
+      - path: /*
+        name: Content-Security-Policy
+        value: frame-ancestors 'none'
+
+      # Não vaza o caminho interno (ex.: /reset-password?token=…) no Referer ao
+      # sair para outro site.
+      - path: /*
+        name: Referrer-Policy
+        value: strict-origin-when-cross-origin
+
+      # O app nunca pede câmera, microfone nem localização. Declarar isso aqui
+      # faz o navegador negar sozinho, mesmo que um script de terceiro tente.
+      - path: /*
+        name: Permissions-Policy
+        value: geolocation=(), camera=(), microphone=()
+
     routes:
       # O router usa createWebHistory, então /transactions é uma rota do
       # navegador, não um arquivo. Sem este rewrite, abrir a URL direto ou dar
