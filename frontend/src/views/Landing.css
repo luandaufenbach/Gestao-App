@@ -50,11 +50,51 @@
 	padding-top: clamp(var(--space-10), 6vw, var(--space-16));
 }
 
-.lp__heroiCorpo {
+.lp__heroiCorpo,
+.lp__heroiTexto {
 	display: flex;
 	max-width: 880px;
 	flex-direction: column;
 	gap: var(--space-6);
+}
+
+/*
+ * Acima de 900px o painel vai para o lado do texto. Empilhado, ele deixava a
+ * metade direita da tela vazia e nascia abaixo da dobra num monitor comum — a
+ * prova ficava onde ninguém olhava. Lado a lado, a afirmação do título e a
+ * imagem que a sustenta são lidas de uma vez.
+ *
+ * O ponto de corte é 900px e não 768px porque entre os dois o texto fica com
+ * menos de 400px de coluna e a manchete quebra em quatro linhas.
+ */
+@media (min-width: 900px) {
+	.lp__heroiCorpo {
+		flex-direction: row;
+		align-items: center;
+		gap: var(--space-10);
+		max-width: 1100px;
+	}
+
+	.lp__heroiTexto {
+		/* `min-width: 0` deixa a coluna de texto encolher; sem ele o conteúdo
+		   define o tamanho e empurra o painel para fora. */
+		flex: 1 1 0;
+		min-width: 0;
+	}
+
+	.lp__heroiCorpo > .fatura {
+		flex: 0 1 400px;
+	}
+
+	/*
+	 * Em duas colunas o `6vw` passa a mentir: ele mede a TELA, mas a manchete
+	 * agora vive numa coluna de pouco mais da metade dela. A 1009px isso dava
+	 * 60px num espaço de 490px, e as duas linhas do título viravam quatro.
+	 * Este `clamp` escala pela fração que a coluna realmente ocupa.
+	 */
+	.lp__heroiTexto .lp__h1 {
+		font-size: clamp(34px, 3.4vw, 48px);
+	}
 }
 
 /*
@@ -66,6 +106,7 @@
 	margin: 0;
 	font: var(--fw-medium) clamp(34px, 6vw, 60px) / 1.05 var(--font-display);
 	letter-spacing: var(--ls-display);
+	text-wrap: balance;
 }
 
 .lp__h1 em,

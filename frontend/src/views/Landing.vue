@@ -6,28 +6,30 @@
       <!-- ── Herói ───────────────────────────────────────────────── -->
       <section class="lp__secao lp__heroi" data-secao="heroi">
         <div class="lp__container lp__heroiCorpo">
-          <h1 class="lp__h1">
-            Comprou em janeiro.
-            <em>Cai na fatura de fevereiro.</em>
-          </h1>
+          <div class="lp__heroiTexto">
+            <h1 class="lp__h1">
+              Comprou em janeiro.
+              <em>Cai na fatura de fevereiro.</em>
+            </h1>
 
-          <p class="lp__chamada">
-            O Gestão App põe cada compra na fatura em que ela vai ser cobrada, com as parcelas e as
-            contas que se repetem já somadas. Você vê o tamanho da fatura enquanto ela ainda está
-            sendo montada. <strong>Sem conectar ao seu banco.</strong>
-          </p>
+            <p class="lp__chamada">
+              O Gestão App põe cada compra na fatura em que ela vai ser cobrada, com as parcelas e
+              as contas que se repetem já somadas. Você vê o tamanho da fatura enquanto ela ainda
+              está sendo montada. <strong>Sem conectar ao seu banco.</strong>
+            </p>
 
-          <!--
-            O botão vem antes da projeção: com ela na frente ele nascia no pixel
-            838 num 375×812, cuja dobra é 812 — nascia fora da tela. Mexeu na
-            ordem? Meça: o botão tem que caber inteiro acima de 812px.
-          -->
-          <div class="lp__acoes">
-            <BotaoCriarConta posicao="hero" />
-            <BotaoEntrar posicao="hero" texto="Já tenho conta" />
+            <!--
+              O botão vem antes da projeção: com ela na frente ele nascia no pixel
+              838 num 375×812, cuja dobra é 812 — nascia fora da tela. Mexeu na
+              ordem? Meça: o botão tem que caber inteiro acima de 812px.
+            -->
+            <div class="lp__acoes">
+              <BotaoCriarConta posicao="hero" />
+              <BotaoEntrar posicao="hero" texto="Já tenho conta" />
+            </div>
+
+            <p class="lp__risco">{{ RISCO }}</p>
           </div>
-
-          <p class="lp__risco">{{ RISCO }}</p>
 
           <FaturaExemplo />
         </div>
