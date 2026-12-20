@@ -1,5 +1,5 @@
 <template>
-  <RouterLink to="/login" :class="classe" @click="trackEvent('entrar_clicado', { posicao })">
+  <RouterLink :to="ENTRAR" :class="classe" @click="trackEvent('entrar_clicado', { posicao })">
     {{ texto }}
   </RouterLink>
 </template>
@@ -40,14 +40,16 @@
  * aqui dentro um clique de intenção diferente — entrar numa conta que já
  * existe — contamina exatamente essa comparação.
  *
- * ── O que este evento revelou, e que o código ainda não conserta ──────────
+ * ── Por que o destino vem de `ENTRAR`, e não de uma string aqui ──────────
  *
- * `/login` sem `?mode=register` abre o formulário de ENTRAR. Quem vem de
- * anúncio e toca aqui cai numa tela pedindo a senha de uma conta que não tem —
- * o mesmo defeito que esta landing page existe para corrigir, de volta por uma
- * porta lateral. O rastreio mede o tamanho do buraco; não o tapa.
+ * Ficou `to="/login"` cru por um tempo, e quebrou no dia em que a tela passou
+ * a adivinhar o formulário quando a URL não diz nada: para todo visitante
+ * novo, este botão e o "Criar conta grátis" abriam a MESMA tela. Ver `ENTRAR`,
+ * em `conteudo.js`, ao lado de `CRIAR_CONTA` — os dois destinos moram juntos
+ * justamente para ninguém mexer num e esquecer do outro.
  */
 import { computed } from "vue";
+import { ENTRAR } from "./conteudo";
 import { trackEvent } from "@/services/analytics";
 
 const props = defineProps({

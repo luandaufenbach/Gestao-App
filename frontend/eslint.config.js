@@ -37,6 +37,24 @@ export default [
 			// O projeto usa nomes de um só termo já consolidados (navbar.vue).
 			"vue/multi-word-component-names": "off",
 			"vue/no-v-html": "error",
+
+			/*
+			 * Nome usado no template e não definido no script.
+			 *
+			 * O JavaScript do `<script setup>` já é checado: variável inexistente
+			 * ali é erro. O TEMPLATE não era. Um `:to="ENTRAR"` sem o import vira
+			 * `undefined` silencioso — o `RouterLink` aponta para "/", o build passa
+			 * e a tela abre; só o destino está errado.
+			 *
+			 * Foi assim que, em 20/12, os dois botões da landing passaram a levar o
+			 * visitante novo para o MESMO formulário. Nada acusou: nem o lint, nem o
+			 * build, nem a conferência por screenshot — que testou as duas telas de
+			 * destino forçando a URL, e por isso nunca clicou no link quebrado.
+			 *
+			 * A regra não vem no `vue/recommended`. Ligada à mão, e limpa em todo o
+			 * `src/` no dia em que entrou.
+			 */
+			"vue/no-undef-properties": "error",
 			"vue/require-default-prop": "off",
 
 			/**
