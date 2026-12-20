@@ -7,14 +7,14 @@
       <section class="lp__secao lp__heroi" data-secao="heroi">
         <div class="lp__container lp__heroiCorpo">
           <h1 class="lp__h1">
-            Você sabe quanto ganha.
-            <em>Sabe quanto ainda vai sair?</em>
+            Comprou em janeiro.
+            <em>Cai na fatura de fevereiro.</em>
           </h1>
 
           <p class="lp__chamada">
-            O Gestão App soma o que você lança e mostra o que já está comprometido nos próximos
-            meses — fatura do cartão, parcelas e as contas que se repetem.
-            <strong>Sem conectar ao seu banco.</strong>
+            O Gestão App põe cada compra na fatura em que ela vai ser cobrada, com as parcelas e as
+            contas que se repetem já somadas. Você vê o tamanho da fatura enquanto ela ainda está
+            sendo montada. <strong>Sem conectar ao seu banco.</strong>
           </p>
 
           <!--
@@ -29,23 +29,54 @@
 
           <p class="lp__risco">{{ RISCO }}</p>
 
-          <ProjecaoInterativa />
+          <FaturaExemplo />
         </div>
       </section>
 
-      <!-- ── Prova visual ────────────────────────────────────────── -->
-      <section class="lp__secao lp__secao--clara" data-secao="sem-planilha">
-        <div class="lp__container">
-          <h2 class="lp__h2">
-            Tudo num lugar só.
-            <em>Sem planilha.</em>
-          </h2>
-          <p class="lp__texto lp__texto--centro">
-            Saldo do mês, faturas em aberto, para onde o dinheiro foi e o que vem pela frente. Uma
-            tela, sem aba escondida e sem fórmula quebrada.
-          </p>
+      <!-- ── O detalhe da fatura ─────────────────────────────────── -->
+      <section class="lp__secao lp__secao--clara" data-secao="fatura">
+        <div class="lp__container lp__duas">
+          <div>
+            <h2 class="lp__h2 lp__h2--esquerda">
+              É por isso que a planilha nunca bate.
+              <em>Esta aqui bate.</em>
+            </h2>
 
-          <PainelDemo />
+            <p class="lp__texto">
+              Se o seu cartão fecha dia 1º e vence dia 5, nada do que você comprar em janeiro é
+              cobrado em janeiro. O app sabe disso: a compra entra na fatura que você vai
+              <strong>pagar</strong>, não na do mês em que ela aconteceu.
+            </p>
+
+            <p class="lp__texto">
+              Parece detalhe. É o motivo de a conta nunca bater quando se controla cartão na
+              planilha — e de a fatura do app fechar com a do banco, centavo a centavo.
+            </p>
+          </div>
+
+          <!--
+            O mesmo lançamento visto duas vezes: como a pessoa lembra dele e
+            como o app o arquiva. É o jeito mais curto de mostrar a regra sem
+            explicar a regra.
+          -->
+          <div class="lp__recibo">
+            <p class="lp__reciboLinha">
+              <span>Compra</span>
+              <strong>15 de janeiro</strong>
+            </p>
+            <p class="lp__reciboLinha">
+              <span>Fecha</span>
+              <strong>1º de fevereiro</strong>
+            </p>
+            <p class="lp__reciboLinha">
+              <span>Vence</span>
+              <strong>5 de fevereiro</strong>
+            </p>
+            <p class="lp__reciboDestaque">
+              <GaIcon name="arrow-right" :size="16" />
+              Fatura de <strong>fevereiro</strong>
+            </p>
+          </div>
         </div>
       </section>
 
@@ -97,53 +128,16 @@
               <p class="lp__cardTexto">{{ item.texto }}</p>
             </li>
           </ul>
-        </div>
-      </section>
-
-      <!-- ── O detalhe da fatura ─────────────────────────────────── -->
-      <section class="lp__secao" data-secao="fatura">
-        <div class="lp__container lp__duas">
-          <div>
-            <h2 class="lp__h2 lp__h2--esquerda">
-              Comprou em dezembro.
-              <em>Cai na fatura de janeiro.</em>
-            </h2>
-
-            <p class="lp__texto">
-              Se o seu cartão fecha dia 1º e vence dia 8, nada do que você comprar em dezembro é
-              cobrado em dezembro. O app sabe disso: a compra entra na fatura que você vai
-              <strong>pagar</strong>, não na do mês em que ela aconteceu.
-            </p>
-
-            <p class="lp__texto">
-              Parece detalhe. É o motivo de a conta nunca bater quando se controla cartão na
-              planilha — e de a fatura do app fechar com a do banco, centavo a centavo.
-            </p>
-          </div>
 
           <!--
-            O mesmo lançamento visto duas vezes: como a pessoa lembra dele e
-            como o app o arquiva. É o jeito mais curto de mostrar a regra sem
-            explicar a regra.
+            O painel veio da seção "Tudo num lugar só", que saiu em 20/12: o
+            argumento dela — trocar a planilha — é o que todo concorrente diz, e
+            gastava uma tela inteira antes de a página ter dito o que o produto
+            faz de diferente. O painel em si é a melhor imagem do produto que
+            existe, então ficou: aqui ele mostra as quatro capacidades juntas em
+            vez de ilustrar uma frase genérica.
           -->
-          <div class="lp__recibo">
-            <p class="lp__reciboLinha">
-              <span>Compra</span>
-              <strong>15 de dezembro</strong>
-            </p>
-            <p class="lp__reciboLinha">
-              <span>Fecha</span>
-              <strong>1º de janeiro</strong>
-            </p>
-            <p class="lp__reciboLinha">
-              <span>Vence</span>
-              <strong>8 de janeiro</strong>
-            </p>
-            <p class="lp__reciboDestaque">
-              <GaIcon name="arrow-right" :size="16" />
-              Fatura de <strong>janeiro</strong>
-            </p>
-          </div>
+          <PainelDemo />
         </div>
       </section>
 
@@ -306,7 +300,7 @@ import { useFormatters } from "@/services/useFormatters";
 import BotaoCriarConta from "../components/landing/BotaoCriarConta.vue";
 import BotaoEntrar from "../components/landing/BotaoEntrar.vue";
 import PainelDemo from "../components/landing/PainelDemo.vue";
-import ProjecaoInterativa from "../components/landing/ProjecaoInterativa.vue";
+import FaturaExemplo from "../components/landing/FaturaExemplo.vue";
 import RodapeLanding from "../components/landing/RodapeLanding.vue";
 import TopoLanding from "../components/landing/TopoLanding.vue";
 import {

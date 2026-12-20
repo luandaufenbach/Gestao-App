@@ -155,10 +155,9 @@ const carregando = ref(true);
 /** As seções da página de entrada, na linguagem de quem lê o painel. */
 const ROTULO_SECAO = {
   heroi: "Topo da página",
-  "sem-planilha": "Por que não planilha",
+  fatura: "A fatura",
   privacidade: "O que não fazemos",
   "quatro-coisas": "O que o app faz",
-  fatura: "A fatura",
   preco: "Preço",
   duvidas: "Dúvidas",
   fechamento: "Fechamento",
@@ -168,7 +167,8 @@ const ROTULO_SECAO = {
 const ROTULO_EVENTO = {
   cta_clicado: "Clicou em criar conta",
   entrar_clicado: "Clicou em “Já tenho conta”",
-  calculadora_usada: "Usou a calculadora",
+  cadastro_tentado: "Tentou criar conta",
+  cadastro_falhou: "O cadastro recusou",
   cadastro_concluido: "Criou conta",
   transacao_criada: "Lançou uma transação",
   planos_abertos: "Abriu a tela de planos",

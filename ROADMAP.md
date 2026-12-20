@@ -152,15 +152,38 @@ conserto em lugares opostos da página. Daí os três eventos abaixo.
 | `cta_clicado`       | `posicao`        | quis, e de que altura |
 | `calculadora_usada` | nenhuma          | mexeu na projeção     |
 
-**O mapa da landing**, na ordem em que `ordem` numera:
+A calculadora saiu da página em 20/12 e `calculadora_usada` não dispara mais.
+No lugar entraram dois eventos na tela de cadastro, que era o buraco: entre
+`cta_clicado` e `cadastro_concluido` não havia nada, e 9 pessoas sumiram ali.
+
+| evento             | propriedades           | o que responde               |
+| ------------------ | ---------------------- | ---------------------------- |
+| `cadastro_tentado` | nenhuma                | chegou a enviar o formulário |
+| `cadastro_falhou`  | `motivo` (código HTTP) | o servidor recusou           |
+
+`motivo` leva o código e nunca a mensagem: o texto de validação pode conter o
+e-mail digitado, e isso não vai para analytics.
+
+**O mapa da landing durante o teste de dezembro**, na ordem em que `ordem`
+numerava. É por esta tabela que se lê qualquer número desta seção:
 
 | 1       | 2              | 3             | 4               | 5        | 6       | 7         | 8            |
 | ------- | -------------- | ------------- | --------------- | -------- | ------- | --------- | ------------ |
 | `heroi` | `sem-planilha` | `privacidade` | `quatro-coisas` | `fatura` | `preco` | `duvidas` | `fechamento` |
 
-Os quatro CTA ficam em `topo` e `hero` (seção 1), `preco` (seção 6) e `final`
-(seção 8). A calculadora mora no herói, então `calculadora_usada` mede
-engajamento de primeira tela, não profundidade.
+**O mapa VIGENTE**, depois da remontagem de 20/12. São sete, e `fatura` subiu
+da 5ª para a 2ª:
+
+| 1       | 2        | 3             | 4               | 5       | 6         | 7            |
+| ------- | -------- | ------------- | --------------- | ------- | --------- | ------------ |
+| `heroi` | `fatura` | `privacidade` | `quatro-coisas` | `preco` | `duvidas` | `fechamento` |
+
+Os quatro CTA ficam em `topo` e `hero` (seção 1), `preco` (seção 5) e `final`
+(seção 7).
+
+**Número de dezembro não se compara com número de janeiro sem traduzir a
+`ordem` primeiro.** "Chegou à 5" queria dizer `fatura` e agora quer dizer
+`preco`.
 
 **Leia por `max(ordem)` por pessoa, nunca por contagem de cada seção.** Num
 flick de celular o `IntersectionObserver` perde entrada e uma seção do meio
@@ -278,6 +301,33 @@ aponta onde olhar primeiro; não prova o defeito.
 **Decidido: não recarregar a verba na página atual.** Outros R$ 150 contra o
 mesmo texto comprariam o mesmo teto de 0,8% com mais casas decimais. A próxima
 verba só depois de refazer a landing e a tela de cadastro.
+
+### O que foi refeito, em 20/12
+
+**A tela de cadastro abria no formulário errado.** Sem `mode` na URL ela abria
+em ENTRAR, pedindo a senha de uma conta que não existia, para gente que tinha
+acabado de chegar de um anúncio. Agora, se o aparelho nunca entrou, ela abre em
+CRIAR CONTA. A leitura do `localStorage` é protegida porque ele LANÇA em
+navegador embutido de aplicativo — que é de onde veio o tráfego inteiro.
+
+**A landing passou a liderar pela fatura.** Era "Você sabe quanto ganha / Sabe
+quanto ainda vai sair?", uma pergunta genérica de app de finanças. Agora é
+"Comprou em janeiro / Cai na fatura de fevereiro", que é a única coisa que o
+app faz e nenhum concorrente faz igual.
+
+**A calculadora saiu.** Zero usos em 366 visitas. Ela ocupava a primeira tela
+pedindo quatro números a quem tinha acabado de tocar num anúncio. No lugar
+ficou um painel estático mostrando a fatura PRONTA, com as compras de janeiro
+dentro da fatura de fevereiro: mesma mensagem, esforço nenhum.
+
+**A seção "Tudo num lugar só. Sem planilha." saiu.** O argumento é o que todo
+concorrente diz, e gastava uma tela inteira antes de a página explicar o que o
+produto faz de diferente. O painel de demonstração dela sobreviveu, ilustrando
+as capacidades.
+
+**O que isto NÃO conserta.** Nada disso foi testado contra tráfego pago ainda.
+A hipótese é que o problema era a oferta e o texto, que é o que a tabela de
+decisão apontou — não é fato. A próxima verba é que diz.
 
 ---
 
