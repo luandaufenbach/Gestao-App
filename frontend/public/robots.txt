@@ -1,0 +1,25 @@
+# gestaoapp.app.br
+#
+# O site é uma SPA: toda rota devolve o mesmo index.html. Sem as linhas abaixo,
+# um buscador indexa /dashboard, /account e /admin como cópias da landing —
+# páginas que, para quem não está logado, são só uma tela de carregamento.
+
+User-agent: *
+
+# Área logada. Não há conteúdo público aqui.
+Disallow: /dashboard
+Disallow: /transactions
+Disallow: /goals
+Disallow: /projection
+Disallow: /reports
+Disallow: /plans
+Disallow: /account
+Disallow: /admin
+Disallow: /design-system
+
+# Fluxos com token na URL. Indexar isto expõe o token no resultado da busca.
+Disallow: /reset-password
+Disallow: /verify-email
+Disallow: /forgot-password
+
+Sitemap: https://gestaoapp.app.br/sitemap.xml

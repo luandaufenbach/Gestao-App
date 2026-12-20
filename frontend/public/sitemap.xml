@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  Só as três páginas públicas. O resto do app exige login e está bloqueado no
+  robots.txt.
+
+  Sem <lastmod> de propósito: este arquivo é escrito à mão, e uma data fixa aqui
+  vira mentira no primeiro deploy que mudar a landing. Data ausente o buscador
+  ignora; data errada ele acredita.
+-->
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+	<url>
+		<loc>https://gestaoapp.app.br/</loc>
+	</url>
+	<url>
+		<loc>https://gestaoapp.app.br/privacy</loc>
+	</url>
+	<url>
+		<loc>https://gestaoapp.app.br/terms</loc>
+	</url>
+</urlset>
