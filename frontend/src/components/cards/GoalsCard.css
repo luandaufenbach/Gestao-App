@@ -71,11 +71,27 @@
 	outline: none;
 	box-shadow: var(--ring-focus);
 }
+/*
+ * No celular a seta passa a TER o tamanho mínimo, em vez de fingir que tem.
+ *
+ * Antes eram 28px de caixa com um `::after` de `inset: -8px` esticando a área
+ * para 44. Só que as duas setas são irmãs com `gap: var(--space-1)` — 4px — e
+ * cada área postiça avançava 8px na direção da outra. Elas se sobrepunham, e
+ * no empilhamento a de cima ganhava: medido com `elementFromPoint`, a área
+ * real da primeira seta era 18x26, menos até que a própria caixa.
+ *
+ * Área inventada que colide com a do vizinho não é área. Aqui a caixa cresce
+ * de verdade, o espaço entre as duas vai junto, e o `::after` some porque
+ * deixou de ter trabalho.
+ */
 @media (max-width: 767px) {
-	.goals__arrow::after {
-		content: "";
-		position: absolute;
-		inset: -8px;
+	.goals__nav {
+		gap: var(--space-2);
+	}
+
+	.goals__arrow {
+		width: var(--hit-min);
+		height: var(--hit-min);
 	}
 }
 

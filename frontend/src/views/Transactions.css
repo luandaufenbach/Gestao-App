@@ -97,7 +97,30 @@
 	color: var(--text-tertiary);
 }
 .tx__total {
+	display: inline-flex;
+	align-items: baseline;
+	gap: var(--space-2);
 	font-variant-numeric: tabular-nums;
+}
+
+/*
+ * A soma não é rótulo: é o número que a pessoa veio buscar ao filtrar. Sai do
+ * cinza terciário e da caixa alta do `.tx__total` para poder ser lida de
+ * relance, e some do `text-transform` porque "R$" maiusculizado não muda nada
+ * mas o `letter-spacing` de rótulo afasta os dígitos.
+ */
+.tx__soma {
+	font: var(--fw-semibold) var(--fs-body) / 1 var(--font-ui);
+	letter-spacing: -0.01em;
+	text-transform: none;
+}
+
+.tx__soma--saida {
+	color: var(--feedback-danger);
+}
+
+.tx__soma--entrada {
+	color: var(--feedback-success);
 }
 
 .tx__state {

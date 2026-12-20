@@ -26,6 +26,21 @@
     />
 
     <!--
+      `<details>` nativo, e não um botão com `v-if`: ele já vem com o estado
+      aberto/fechado, o foco e o anúncio para leitor de tela prontos, e começa
+      fechado para não competir com o gráfico.
+    -->
+    <details v-if="agrupadas.length" class="pie__outros">
+      <summary class="pie__outrosTitulo">O que está em “Outros” ({{ agrupadas.length }})</summary>
+      <ul class="pie__outrosLista">
+        <li v-for="item in agrupadas" :key="item.category">
+          <span>{{ item.category }}</span>
+          <span class="pie__outrosValor">{{ formatCurrency(item.totalInCents) }}</span>
+        </li>
+      </ul>
+    </details>
+
+    <!--
       O estado vazio mostrava o emoji 🍕 em 30px. A skill é explícita: emoji
       não entra na interface — muda de desenho em cada sistema e não segue a
       cor do CSS. No lugar, o ícone Lucide `chart-column`, que é o que o card
@@ -77,8 +92,26 @@ const hasData = computed(() => breakdown.value.length > 0);
  */
 const MAX_SLICES = 6;
 
+/** As categorias por valor, da maior para a menor. */
+const ordenadas = computed(() =>
+  [...breakdown.value].sort((a, b) => b.totalInCents - a.totalInCents)
+);
+
+/**
+ * O que foi para dentro de "Outros" — vazio quando nada foi agrupado.
+ *
+ * Existe porque agrupar a cauda ESCONDIA categoria. Quem gasta com uma
+ * categoria pequena filtra por ela na tela de transações, vem ao gráfico
+ * procurar e não a encontra em lugar nenhum: nem fatia, nem legenda. O limite
+ * de seis fatias continua (é o que mantém a rosca legível), mas agora o que
+ * ele juntou fica dito, embaixo, em quem perguntar.
+ */
+const agrupadas = computed(() =>
+  ordenadas.value.length <= MAX_SLICES ? [] : ordenadas.value.slice(MAX_SLICES - 1)
+);
+
 const donutItems = computed(() => {
-  const ordered = [...breakdown.value].sort((a, b) => b.totalInCents - a.totalInCents);
+  const ordered = ordenadas.value;
 
   const toItem = (item) => ({
     label: item.category,
@@ -146,6 +179,41 @@ defineExpose({ refetch });
 </script>
 
 <style scoped>
+.pie__outros {
+  margin-top: var(--space-3);
+}
+
+.pie__outrosTitulo {
+  cursor: pointer;
+  font: var(--type-caption);
+  color: var(--text-tertiary);
+  /* Alvo de toque: a seta do `summary` sozinha tem poucos pixels no celular. */
+  min-height: var(--hit-min);
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.pie__outrosLista {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  padding: var(--space-2) 0 var(--space-1);
+  list-style: none;
+}
+
+.pie__outrosLista li {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--space-3);
+  font: var(--type-small);
+  color: var(--text-secondary);
+}
+
+.pie__outrosValor {
+  font-variant-numeric: tabular-nums;
+}
+
 /*
  * MIGRADO para o design system gestaoApp (ROADMAP 1.4). Usado só pelo
  * dashboard, então a casca nova não alcança tela fora do escopo.
